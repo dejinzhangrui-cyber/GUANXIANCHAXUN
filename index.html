@@ -1,327 +1,2390 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>管道数据查询</title>
-<link rel="stylesheet" href="app.css">
-<script>
-  // APK 打包时可在下面填入腾讯云「域名管理」里的正式域名；网页版留空自动用当前网址
-  window.APP_CONFIG = { apiBase: '' };
-</script>
+<style>
+:root{
+  --green:#1a73e8; --green-d:#1558b0; --green-l:#e8f0fe;
+  --ink:#1a1a1a; --sub:#8a8a8a; --line:#ededed; --bg:#f5f6f7;
+  --card:#fff; --red:#f5222d; --blue:#1a73e8;
+  --nav-h:58px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+}
+header.top{
+  position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+}
+.online{display:flex;align-items:center;gap:4px;font-size:12px;color:#999;min-width:62px}
+.online .box{width:14px;height:14px;border:1.5px solid var(--green);border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;line-height:1;background:var(--green)}
+.htitle{font-size:17px;font-weight:600;position:absolute;left:50%;transform:translateX(-50%)}
+.hright{display:flex;align-items:center;gap:12px;min-width:62px;justify-content:flex-end}
+.tiny-btn{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--blue);cursor:pointer;background:none;border:0;padding:0}
+.tiny-btn svg{width:14px;height:14px}
+.more{font-size:20px;color:#666;letter-spacing:1px;cursor:pointer;line-height:1}
+.page{display:none;padding:14px 14px 24px}
+.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.formcard{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.frow{display:flex;align-items:center;gap:10px}
+.frow+.frow{margin-top:12px}
+.flabel{font-size:15px;color:#333;white-space:nowrap;font-weight:500}
+select.sel{
+  flex:1;height:44px;border:1px solid #e2e2e2;border-radius:8px;background:#fff;
+  padding:0 34px 0 12px;font-size:15px;color:#333;outline:none;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+select.sel:focus{border-color:var(--green)}
+.searchbox{flex:1;position:relative}
+.searchbox input{
+  width:100%;height:44px;border:1px solid #e2e2e2;border-radius:8px;padding:0 36px 0 34px;
+  font-size:15px;outline:none;background:#fff;
+}
+.searchbox input:focus{border-color:var(--green)}
+.searchbox>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#bbb}
+.searchbox .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#eee;color:#888;width:22px;height:22px;border-radius:50%;font-size:14px;display:none;cursor:pointer;line-height:1}
+.searchbox .clr.show{display:block}
+.btn-query{height:44px;padding:0 22px;background:var(--green);color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn-query:active{background:var(--green-d)}
+.btn-refresh{
+  width:100%;height:44px;margin-top:12px;background:var(--green);color:#fff;border:0;border-radius:8px;
+  font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn-refresh:active{background:var(--green-d)}
+.btn-refresh svg{width:17px;height:17px}
+.quick{margin-top:16px}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.qtitle{font-size:15px;color:#555;display:flex;align-items:center;gap:6px}
+.qtitle svg{width:16px;height:16px;color:#9a9a9a}
+.btn-clear{background:var(--red);color:#fff;border:0;border-radius:7px;padding:5px 14px;font-size:13px;cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.key{
+  height:44px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;font-size:16px;color:#333;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;
+}
+.key:active{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.result{margin-top:16px;background:#fff;border-radius:12px;min-height:220px;box-shadow:0 1px 3px rgba(0,0,0,.04);overflow:hidden}
+.result-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.result-head .rb{font-size:13px;color:#666}
+.result-head .rb b{color:var(--green);font-size:15px}
+.result-head .ract{display:flex;gap:8px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;font-size:12px;color:#666;cursor:pointer;display:flex;align-items:center;gap:4px}
+.mini svg{width:13px;height:13px}
+.empty{padding:52px 16px;text-align:center;color:#bbb}
+.empty svg{width:46px;height:46px;opacity:.45;margin-bottom:12px}
+.empty .e1{font-size:15px;color:#999}
+.empty .e2{font-size:12px;color:#bbb;margin-top:6px}
+/* 管线表单卡片（截图同款） */
+.pcards{padding:0}
+.pcard{padding:13px 14px;border-bottom:8px solid #f5f6f7}
+.pcard:last-child{border-bottom:0}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5;font-size:14px;min-height:34px}
+.prow:last-child{border-bottom:0}
+.prow.col{display:block}
+.pk{color:#8a8a8a;font-size:13px;width:64px;flex:none}
+.pk b{color:#555}
+.pv{color:#333;flex:1;word-break:break-all}
+.pv.blue{color:#576b95}
+.pv.wrap{white-space:normal;line-height:1.45}
+.pv.small{font-size:12px;color:#aaa;flex:none}
+.pbtn{font-size:12px;border-radius:5px;padding:4px 9px;white-space:nowrap;cursor:pointer;flex:none}
+.pbtn.green{background:#e8f0fe;color:#1a73e8;border:1px solid #b6d4fa}
+.pbtn.gray{background:#f7f7f7;color:#666;border:1px solid #e5e5e5}
+.pbtn.solid{background:var(--green);color:#fff}
+.pact{display:flex;gap:8px;padding-left:64px}
+.tail-txt{font-size:12px;color:#d97706;background:#fff7e6;border-radius:5px;padding:3px 8px}
+.welds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-left:0}
+.weld-chip{background:#f7f8fa;border:1px solid #e6e8eb;border-radius:6px;padding:6px 11px;font-size:13px;color:#444;cursor:pointer;white-space:nowrap}
+.weld-chip:active{background:var(--green-l);border-color:var(--green)}
+.weld-block{border-bottom:8px solid #f5f6f7;padding-bottom:8px;margin-bottom:8px}
+.weld-block:last-child{border-bottom:0}
+.weld-block-title{background:var(--green-l);color:var(--green);font-weight:600;font-size:13px;padding:8px 10px;border-radius:6px;margin:8px 0}
+/* 支架卡片附加样式 */
+.pv.purple{color:#8e44ad;font-weight:600}
+.pv.status-tag{color:#8e44ad;background:#f3e8f8;border-radius:5px;padding:3px 8px;flex:none}
+.prefkeys{display:flex;gap:8px;flex-wrap:wrap}
+.prefkey{background:#fff;border:1px solid #e3e3e3;border-radius:7px;padding:8px 12px;font-size:13px;color:#555;cursor:pointer;flex:1;text-align:center;min-width:70px}
+.prefkey:active{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.suphint{padding:10px 14px;font-size:12.5px;color:#8a8a8a;background:#fff;margin-top:10px;border-radius:10px;display:none}
+.suphint.show{display:block}
+.suphint b{color:var(--green)}
+/* 支架总览 */
+.overview{margin-top:14px}
+.ov-card{background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ov-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f5f5f5;font-size:13.5px;color:#555}
+.ov-row:last-child{border-bottom:0}
+.ov-row.head{font-weight:600;color:#333}
+.ov-row.sub{padding-left:22px}
+.ov-row b{font-weight:600}
+.ov-row b.blue{color:var(--blue)}
+.ov-row b.ok,.st.ok b{color:#07a653}
+.ov-row b.no,.st.no b{color:#f5222d}
+/* 阀门规格卡片 */
+.spec-hint{padding:12px 14px 0;font-size:13px;color:#888}
+.spec-card{padding:14px}
+.spec-head{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #f5f5f5;flex-wrap:wrap}
+.spec-dot{color:var(--green);font-size:11px}
+.spec-name{font-weight:600;font-size:14px;color:#333}
+.spec-code{font-size:12px;color:#888;background:#f5f5f5;border-radius:4px;padding:2px 6px}
+.spec-dn{margin-left:auto;font-size:13px;color:#666}
+.spec-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
+.st{display:flex;flex-direction:column;gap:2px}
+.st span{font-size:11px;color:#999}
+.st b{font-size:18px;color:#444;font-weight:600}
+.st em{font-size:10px;color:#bbb;font-style:normal}
+/* ===== 壁厚页 ===== */
+.wt-group{margin-bottom:14px}
+.wt-glabel{font-size:12px;color:#999;margin:0 2px 8px}
+.wt-dns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wt-dn{height:40px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#444;cursor:pointer}
+.wt-dn.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+.wt-schs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wt-sch{height:40px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#444;cursor:pointer}
+.wt-sch.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+.wt-sch.disabled{opacity:.35;cursor:not-allowed;background:#f5f5f5}
+.wt-result{background:#fff;border-radius:12px;padding:18px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.wt-res-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wt-cell span{font-size:12px;color:#999;display:block}
+.wt-cell b{font-size:26px;color:var(--green);font-weight:700}
+.wt-cell b i{font-size:13px;color:#888;font-style:normal;font-weight:400}
+.wt-actions{display:flex;gap:10px;margin-top:16px}
+.wt-actions button{flex:1;height:42px;border-radius:8px;border:0;font-size:14px;cursor:pointer}
+.wt-upload{background:var(--green);color:#fff}
+.wt-reset{background:#f2f2f2;color:#555}
+/* 弯头计算器 */
+.elbow{background:#fff;border-radius:12px;padding:16px;margin-top:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.elbow h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.elbow .badge15{background:var(--green);color:#fff;font-size:11px;border-radius:5px;padding:2px 8px}
+.elbow .esub{font-size:12px;color:#999;margin-bottom:14px}
+.elbow label{display:block;font-size:13px;color:#666;margin:12px 0 6px}
+.elbow select,.elbow input{width:100%;height:42px;border:1px solid #e2e2e2;border-radius:8px;padding:0 12px;font-size:14px;outline:none;background:#fff}
+.elbow select:focus,.elbow input:focus{border-color:var(--green)}
+.elbow .ebtns{display:flex;gap:10px;margin-top:16px}
+.elbow .ebtns button{flex:1;height:44px;border:0;border-radius:8px;font-size:15px;cursor:pointer}
+.elbow .calc{background:var(--green);color:#fff}
+.elbow .rset{background:#f2f2f2;color:#555}
+.elbow .eres{background:#f8fafc;border-radius:10px;padding:14px;margin-top:16px;display:none}
+.elbow .eres.show{display:block}
+.elbow .eres h4{margin:0 0 12px;font-size:14px;color:var(--green);display:flex;justify-content:space-between}
+.elbow .eres .rbadge{font-size:11px;background:#e8f0fe;color:var(--green);border-radius:5px;padding:2px 8px}
+.elbow .egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.elbow .ecard{background:#fff;border-radius:8px;padding:12px}
+.elbow .ecard span{font-size:12px;color:#999}
+.elbow .ecard b{display:block;font-size:22px;color:#333;margin-top:4px}
+.elbow .ecard b i{font-size:12px;color:#999;font-style:normal;font-weight:400}
+/* 阀门状态抽屉 */
+.vlv-summary{padding:12px 0 14px;font-size:14px;color:#444;line-height:1.7}
+.vlv-summary b{color:var(--green);font-size:16px}
+.vlv-tags{display:flex;gap:8px;margin-top:8px}
+.vlv-badge{font-size:11px;border-radius:5px;padding:3px 9px;font-weight:600;white-space:nowrap}
+.vlv-badge.ok{background:#eafaf0;color:#07a653}
+.vlv-badge.no{background:#f5f5f5;color:#999}
+.vlv-card{background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:10px}
+.vlv-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vlv-no{font-size:15px;font-weight:700;color:#222}
+.vlv-info{font-size:12px;color:#888;margin-top:7px}
+.vlv-sn{font-size:12px;color:#666;margin-top:6px}
+.vlv-link{text-align:right;font-size:12px;color:var(--green);margin-top:8px;font-weight:600}
+.vlv-foot{display:none;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #eee;background:#fff}
+.drawer.has-foot .vlv-foot{display:flex}
+.drawer.has-foot .df{display:none}
+.vlv-foot button{border:0;border-radius:7px;padding:9px 14px;font-size:13px;cursor:pointer}
+.vlv-copy{background:var(--green);color:#fff}
+.vlv-refresh{background:#f0f0f0;color:#555}
+.vlv-total{margin-left:auto;font-size:12px;color:#999}
+.wt-ver{color:#bbb;font-size:11px;text-align:center;margin-top:16px}
+/* ===== 工作量页 ===== */
+.wtabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;padding:0 14px}
+.wtab{flex:1;text-align:center;padding:13px 0;font-size:15px;color:#888;position:relative;cursor:pointer}
+.wtab.on{color:var(--green);font-weight:600}
+.wtab.on::after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:2px;background:var(--green);border-radius:2px}
+.date-range{display:flex;align-items:center;gap:8px}
+.date-range select{flex:1;min-width:0}
+.date-range .tilde{color:#999;font-size:13px;flex:none}
+.sum-head{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;font-size:16px;font-weight:600}
+.sum-head span{font-size:12px;color:#aaa;font-weight:400}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #f5f5f5;font-size:14px}
+.sum-row .sv{color:var(--green);font-size:16px;font-weight:600}
+.sum-row .sv i{font-size:12px;color:#999;font-style:normal;font-weight:400;margin-left:2px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:12px;margin-top:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.people .pc{text-align:center;padding:16px 4px;border-right:1px solid #f0f0f0}
+.people .pc:last-child{border-right:0}
+.people .pc .role{font-size:12px;color:#888;display:flex;align-items:center;justify-content:center;gap:4px}
+.people .pc b{display:block;font-size:24px;color:var(--green);margin-top:4px}
+.area-item{background:#fff;border-radius:10px;margin-top:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.area-head{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.area-head .badge{background:var(--green-l);color:var(--green);font-size:11px;border-radius:4px;padding:1px 7px}
+.area-tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.area-tag{background:#f5f5f5;color:#666;border-radius:6px;padding:5px 10px;font-size:12px}
+.fab{position:fixed;right:18px;bottom:calc(var(--nav-h) + 20px);width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:15;cursor:pointer}
+.fab svg{width:26px;height:26px}
+/* 总量页 */
+.workbench{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;border-radius:11px;padding:15px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(0,0,0,.08);margin-bottom:14px;font-size:15px;font-weight:600}
+.workbench .wb-badge{margin-left:auto;background:rgba(255,255,255,.25);border-radius:20px;padding:2px 11px;font-size:12px}
+.tot-sec-title{font-size:14px;color:#888;margin:4px 2px 10px;display:flex;align-items:center;gap:6px}
+.tot-card{background:#fff;border-radius:12px;padding:0 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tot-card .tt-head{display:flex;justify-content:space-between;align-items:center;padding:15px 0 12px;border-bottom:1px solid #f5f5f5;font-size:16px;font-weight:600}
+.tot-card .tt-head .scope{font-size:12px;color:#aaa;font-weight:400}
+.tot-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #f5f5f5;font-size:14px}
+.tot-row:last-child{border-bottom:0}
+.tot-row b{font-size:17px;color:#333;font-weight:600}
+.tot-row b i{font-size:12px;color:#aaa;font-style:normal;font-weight:400;margin-left:3px}
+.tot-row.done b{color:var(--green)}
+.tot-row.undone b{color:#e74c3c}
+.zone-card{background:#fff;border-radius:12px;padding:0 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.zone-head{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid #f5f5f5;font-size:15px;font-weight:600}
+.zone-head .ztag{background:#f0f0f0;color:#888;font-size:11px;font-weight:400;border-radius:5px;padding:2px 8px}
+#workTotal{min-height:200px}
+/* 导入入口 */
+.imp-box{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.imp-btn{width:100%;text-align:left;padding:12px 14px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.5}
+.imp-btn span{font-size:12px;font-weight:400}
+.imp-btn.fill{background:#f0f7ff;border:1px dashed #4a90e2;color:#1a73e8}
+.imp-btn.replace{background:#f0faf3;border:1px dashed #07c160;color:#06a34f}
+.imp-btn:active{filter:brightness(.96)}
+.edit-status{cursor:pointer;border-bottom:1px dashed var(--green)}
+.status-opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.status-opt{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer;background:#fff;color:#555}
+.status-opt.on{background:var(--green);color:#fff;border-color:var(--green)}
+#statusCustom{width:100%;box-sizing:border-box}
+#statusModal .mbtns{gap:8px}
+#statusModal .mbtns button{flex:1;width:100%;padding:11px}
+.sync-note{font-size:12px;color:#888;line-height:1.5;margin:10px 0 4px;text-align:center}
+#statusModal .mbox input{margin-bottom:0}
+.ve-field{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ve-field label{width:80px;flex:none;font-size:13px;color:#666;text-align:right}
+.ve-field input{flex:1;min-width:0;margin:0}
+#valEntryModal .mbtns button{width:100%;padding:11px}
+.valentry-box{background:#f7fbf8;border:1px solid #d8f0e0;border-radius:10px;padding:12px;margin-bottom:14px}
+/* 工作台 */
+.tabs-mini{display:flex;background:#fff;border-radius:9px;padding:4px;margin:12px 0;gap:4px}
+.tm{flex:1;text-align:center;padding:8px 4px;font-size:13px;color:#888;border-radius:6px;cursor:pointer}
+.tm.on{background:var(--green);color:#fff;font-weight:600}
+.desk-item{background:#fff;border-radius:10px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.di-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #f5f5f5;margin-bottom:6px}
+.di-head b{font-size:14px;color:#333}
+.di-type{font-size:11px;color:var(--green);background:var(--green-l);border-radius:4px;padding:2px 8px}
+.di-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px}
+.di-row span:first-child{color:#999;flex:none}
+.di-row span:last-child{color:#333;text-align:right;word-break:break-all}
+/* 报工作量 */
+.rep-input{height:40px;border:1px solid #e2e2e2;border-radius:8px;padding:0 11px;font-size:14px;outline:none;background:#fff;width:100%}
+.rep-input:focus{border-color:var(--green)}
+.rep-workers{margin-top:12px;padding-top:12px;border-top:1px dashed #eee}
+.rep-workers .frow+.frow{margin-top:10px}
+.rep-section-title{font-size:14px;font-weight:600;color:#333;margin:16px 2px 10px}
+.rep-row{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.rep-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #f5f5f5}
+.rep-row-head b{font-size:13px;color:var(--green)}
+.rep-del{border:0;background:none;color:#f5222d;font-size:12px;cursor:pointer;padding:4px 8px}
+.rep-toggle{font-size:12px;color:#999;cursor:pointer;padding:4px 8px}
+.rep-row.folded .rep-layout{display:none}
+.rep-row.folded{background:#fafafa}
+.rep-layout{display:flex;flex-direction:column;gap:9px}
+.rep-line{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rep-line-seq{grid-template-columns:64px 1fr}
+.rep-line-3{grid-template-columns:0.85fr 0.75fr 1.4fr;gap:6px}
+.rep-line-7{grid-template-columns:0.7fr 1.3fr 1fr 1fr 1fr 1.1fr 1fr;gap:3px}
+.rep-line-7 .rep-cell span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-line-7 .rep-input{height:36px;padding:0 3px;font-size:11px;text-align:center}
+.rep-cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rep-cell span{font-size:11px;color:#999}
+.rep-cell .rep-input{height:38px;font-size:13px}
+.rep-cell.c-seq .rep-input{text-align:center;padding:0 4px}
+.rep-cell.c-full{grid-column:1/-1}
+.rep-select{appearance:auto;padding:0 6px;background:#fff}
+.rep-cell.c-seq2 .rep-input{background:#f5f5f5;color:#999;text-align:center}
+.rep-line-seq{grid-template-columns:56px 1fr}
+.btn-addrow{width:100%;height:44px;border:1px dashed var(--green);background:var(--green-l);color:var(--green-d);border-radius:9px;font-size:15px;font-weight:600;cursor:pointer}
+.rep-history .desk-item{margin-bottom:8px}
+.ov-row b.warn{color:#fa8c16}
+.item{padding:13px 14px;border-bottom:1px solid #f2f2f2;cursor:pointer;position:relative}
+.item:last-child{border-bottom:0}
+.item:active{background:#fafafa}
+.item .i1{display:flex;align-items:center;gap:8px}
+.item .code{font-size:15px;font-weight:600;color:#222;flex:1;word-break:break-all}
+.item .tag{font-size:11px;background:var(--green-l);color:var(--green-d);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.item .tag.gray{background:#f2f2f2;color:#888}
+.item .tag.orange{background:#fff3e0;color:#e65100}
+.item .i2{font-size:12.5px;color:#8a8a8a;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.item .i2 span{white-space:nowrap}
+.item .arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#ccc;font-size:18px}
+.pager{padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#888;border-top:1px solid var(--line)}
+.pager button{height:32px;min-width:56px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:13px;color:#555;cursor:pointer}
+.pager button:disabled{opacity:.4}
+.pager input{width:46px;height:32px;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:13px;outline:none}
+.pager select{height:32px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff;outline:none}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff;border-radius:12px;padding:16px 10px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.stat b{display:block;font-size:23px;color:var(--green);font-weight:700;line-height:1.2}
+.stat span{font-size:12px;color:#888}
+.sec-title{font-size:14px;color:#555;font-weight:600;margin:18px 2px 10px;display:flex;align-items:center;gap:6px}
+.sec-title svg{width:15px;height:15px;color:var(--green)}
+.bar-card{background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.bar-row{padding:10px 0;border-bottom:1px solid #f5f5f5}
+.bar-row:last-child{border-bottom:0}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:10px}
+.bar-row .bl b{font-weight:600;color:#444;word-break:break-all}
+.bar-row .bl span{color:#888;white-space:nowrap}
+.bar-track{height:7px;background:#f0f0f0;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--green),#5b9bf8);border-radius:4px}
+.bar-fill.b2{background:linear-gradient(90deg,#409eff,#79bbff)}
+.bar-fill.b3{background:linear-gradient(90deg,#ff9d00,#ffc069)}
+nav.bottom{
+  position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+  background:#fff;border-top:1px solid var(--line);z-index:30;display:flex;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+nav.bottom .nv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#999;cursor:pointer;font-size:11px}
+nav.bottom .nv svg{width:23px;height:23px}
+nav.bottom .nv.on{color:var(--green)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.mask.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:0;top:12%;background:#fff;z-index:41;border-radius:16px 16px 0 0;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.slide{left:auto;right:0;top:0;bottom:0;width:min(460px,100%);border-radius:0;transform:translateX(100%)}
+.drawer.show{transform:none}
+.dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
+.dh .dt{font-size:16px;font-weight:600;flex:1;word-break:break-all}
+.dh .ds{font-size:12px;color:#999;font-weight:400;margin-top:4px}
+.close{border:0;background:#f2f2f2;color:#666;width:28px;height:28px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;flex:none}
+.dbody{overflow:auto;flex:1;padding:6px 18px 24px;-webkit-overflow-scrolling:touch}
+.dbody.sub{padding:10px 14px}
+.frow2{display:flex;border-bottom:1px solid #f4f4f4;padding:10px 0;gap:12px;font-size:13.5px}
+.fk{width:42%;color:#999;flex:none;word-break:break-all}
+.fv{flex:1;word-break:break-word;color:#333}
+.fv.none{color:#ccc}
+.df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px}
+.df button{flex:1;height:40px;border:0;border-radius:8px;font-size:14px;cursor:pointer}
+.df .copy{background:var(--green);color:#fff}
+.df .exp{background:#f2f2f2;color:#555}
+.weld{padding:11px 12px;border-bottom:1px solid #f2f2f2;cursor:pointer}
+.weld:active{background:#fafafa}
+.weld .w1{display:flex;justify-content:space-between;align-items:center}
+.weld .wcode{font-weight:600;font-size:14px}
+.weld .w2{font-size:12px;color:#999;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(10px);background:rgba(0,0,0,.78);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:60;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:14px;width:100%;max-width:320px;padding:20px}
+.mbox h3{margin:0 0 14px;font-size:16px;text-align:center}
+.mbox input{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:15px;outline:none}
+.mbox input:focus{border-color:var(--green)}
+.mbtns{display:flex;gap:10px;margin-top:16px}
+.mbtns button{flex:1;height:40px;border:0;border-radius:8px;font-size:14px;cursor:pointer}
+.mbtns .cancel{background:#f2f2f2;color:#555}
+.mbtns .ok{background:var(--green);color:#fff}
+/* 按页面分主题色：管线绿 / 支架蓝 / 阀门青 / 壁厚紫 */
+body.theme-pipeline{--green:#07c160;--green-d:#06ad56;--green-l:#eafaf0;--blue:#07a653;}
+body.theme-support{--green:#1a73e8;--green-d:#1558b0;--green-l:#e8f0fe;--blue:#1a73e8;}
+body.theme-valve {--green:#0891b2;--green-d:#0e7490;--green-l:#e0f7fa;--blue:#0891b2;}
+body.theme-wall  {--green:#07c160;--green-d:#06ad56;--green-l:#eafaf0;--blue:#07a653;}
+body.theme-work  {--green:#07c160;--green-d:#06ad56;--green-l:#eafaf0;--blue:#07a653;}
+@media(min-width:800px){.page{max-width:720px;margin:0 auto}header.top{padding:0 max(14px,calc(50% - 360px))}}
+</style>
 </head>
 <body>
 
-<!-- 加载遮罩 -->
-<div id="loading" class="loading">
-  <div class="loading-box">
-    <div class="loading-icon">⚙</div>
-    <div class="loading-title">管道数据查询</div>
-    <div class="loading-sub" id="loadingMsg">正在加载数据…</div>
-    <div class="loading-bar"><div class="loading-bar-in" id="loadingBar"></div></div>
+<header class="top">
+  <div class="online"><span class="box">✓</span><span id="who">在线</span><span id="syncDot" style="margin-left:6px;font-size:11px;color:#999" title="点击同步">○</span></div>
+  <div class="htitle" id="htitle">管线</div>
+  <div class="hright">
+    <button class="tiny-btn" id="checkUpdate" title="检查云端数据更新">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>更新
+    </button>
+    <button class="tiny-btn" id="setName">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>设置姓名
+    </button>
+    <span class="more" id="moreBtn">···</span>
+  </div>
+</header>
+
+<main id="main"></main>
+<nav class="bottom" id="nav"></nav>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><div><div class="dt" id="dt"></div><div class="ds" id="ds"></div></div><button class="close" id="dclose">×</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="df"><button class="copy" id="dCopy">复制全部字段</button><button class="exp" id="dExport">导出CSV</button></div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="mbox"><h3>设置姓名</h3><input id="nameInput" placeholder="输入姓名" maxlength="20">
+    <div class="mbtns"><button class="cancel" id="nameCancel">取消</button><button class="ok" id="nameOk">确定</button></div>
   </div>
 </div>
-
-<div id="app" class="app">
-
-  <!-- 顶部栏 -->
-  <header class="topbar">
-    <div class="top-left"><span class="online-box"><span class="tick">✓</span> 在线</span></div>
-    <div class="top-title" id="pageTitle">管线</div>
-    <div class="top-right" id="topRight">
-      <button class="name-btn" id="nameBtn">⚙️ 设置</button>
-    </div>
-  </header>
-
-  <!-- ============ 页面容器 ============ -->
-  <main class="pages">
-
-    <!-- 管线页 -->
-    <section class="page active" id="page-pipeline">
-      <div class="field-row">
-        <label>子项号：</label>
-        <select id="areaSelect" class="sel"><option value="">全部</option></select>
-      </div>
-      <div class="search-row">
-        <input id="kwInput" type="text" placeholder="输入管线号或点下方按键" autocomplete="off">
-        <button id="btnSearch" class="btn-green">查询</button>
-      </div>
-      <button id="btnRefresh" class="btn-refresh"><span class="refresh-ico">🔄</span> 刷新管线数据</button>
-      <button class="btn-import" data-import="pipeline">📥 导入新表格 · 更新管线数据并同步</button>
-
-      <div class="quick">
-        <div class="quick-head">
-          <span class="quick-title"><span class="kbd-ico">⌨</span> 快捷输入</span>
-          <button id="btnClear" class="btn-clear">清空</button>
-        </div>
-        <div class="keys" id="keys"></div>
-      </div>
-
-      <div class="result" id="pipeResult">
-        <div class="result-empty" id="pipeEmpty">
-          <div class="empty-ico">📋</div>
-          <div class="empty-main" id="pipeEmptyMain">输入管线号开始查询</div>
-          <div class="empty-sub">共 <span id="pipeCount2">—</span> 条管线数据</div>
-        </div>
-        <div id="pipeList" class="card-list"></div>
-      </div>
-    </section>
-
-    <!-- 支架页（蓝色主题） -->
-    <section class="page page-blue" id="page-support">
-      <div class="note-entry-bar">
-        <button id="openNoteConsole" class="btn-note-console">📒 备注控制台 <span id="noteCountBadge" class="note-badge">0</span></button>
-        <span class="note-entry-hint">支架后填备注并上传，电脑端可在控制台导出Excel</span>
-      </div>
-      <div class="quick-prefix" id="supportPrefix"></div>
-      <div class="search-row">
-        <input id="supportKw" type="text" placeholder="输入支架编号开始查询" autocomplete="off">
-        <button id="supportSearch" class="btn-blue">查支架</button>
-      </div>
-
-      <div class="result" id="supportResult">
-        <div class="result-empty" id="supportEmpty">
-          <div class="empty-ico">🔧</div>
-          <div class="empty-main">输入支架号开始查询</div>
-          <div class="empty-sub">共 <span id="supportCount">—</span> 条支架数据</div>
-        </div>
-        <div id="supportList" class="card-list"></div>
-      </div>
-
-      <button id="supportRefresh" class="btn-refresh-blue"><span class="refresh-ico">🔄</span> 刷新支架数据</button>
-      <button class="btn-import" data-import="support">📥 导入新表格 · 更新支架数据并同步</button>
-
-      <div class="overview">
-        <div class="overview-title">🔧 支架总览</div>
-        <div id="supportOverview"></div>
-      </div>
-    </section>
-
-    <!-- 阀门页（青色主题） -->
-    <section class="page page-teal" id="page-valve">
-      <div class="search-row">
-        <input id="valveKw" type="text" placeholder="输入阀门位号，如 565-GV-0026" autocomplete="off">
-        <button id="valveSearch" class="btn-teal">查阀门</button>
-      </div>
-      <div id="valvePrefix" class="quick-prefix teal-prefix"></div>
-      <button class="btn-import" data-import="valve">📥 导入新表格 · 更新阀门数据并同步</button>
-      <!-- 空状态 -->
-      <div id="valveEmpty">
-        <div class="ve-empty"><div class="ve-ico">🚪</div><div class="ve-main">输入阀门位号开始查询</div><div class="ve-sub">共 1,400 个阀门数据</div></div>
-        <button id="valveRefresh" class="btn-refresh-teal">🔄 刷新阀门数据</button>
-        <div class="ov-title">🚚 阀门到货总览</div>
-        <div class="ov-box" id="valveArrival"></div>
-        <div class="ov-title">🚪 阀门总量</div>
-        <div class="ov-box" id="valveInstall"></div>
-      </div>
-      <!-- 查询结果（按规格明细） -->
-      <div id="valveResult" style="display:none">
-        <div class="spec-head">📋 按规格明细（已安装 / 已到货 / 未到货）</div>
-        <div class="search-row spec-search">
-          <input id="valveSpecKw" type="text" placeholder="输入阀门代码或直径搜索" autocomplete="off">
-          <span class="spec-search-ico">🔍</span>
-        </div>
-        <div id="valveSpecList"></div>
-      </div>
-    </section>
-
-    <!-- 壁厚页（壁厚查询器 + 弯头计算器） -->
-    <section class="page page-wall" id="page-thick">
-      <!-- 功能1：壁厚规格查询 -->
-      <div class="wall-group">
-        <div id="dnSmall" class="dn-grid"></div>
-        <div class="wall-glabel">小口径 DN65–DN200</div>
-        <div id="dnMid" class="dn-grid"></div>
-        <div class="wall-glabel">大口径 DN250–DN1000</div>
-        <div id="dnLarge" class="dn-grid"></div>
-      </div>
-      <div class="wall-tip">💡 选择壁厚代码</div>
-      <div id="schGrid" class="sch-grid"></div>
-      <!-- 规格结果 -->
-      <div class="wall-result" id="wallResult">
-        <div class="wr-col"><div class="wr-label">公称直径</div><div class="wr-val" id="wrDn">DN32 <span>mm</span></div></div>
-        <div class="wr-col"><div class="wr-label">外径</div><div class="wr-val" id="wrOd">42.2 <span>mm</span></div></div>
-        <div class="wr-col"><div class="wr-label">壁厚代码</div><div class="wr-val" id="wrSch">SCH10S</div></div>
-        <div class="wr-col"><div class="wr-label">壁厚</div><div class="wr-val" id="wrThk">2.77 <span>mm</span></div></div>
-      </div>
-      <!-- 功能2：弯头计算器 -->
-      <div class="elbow-card">
-        <div class="elbow-title">⚙️ 弯头计算器 <span class="elbow-badge">1.5D</span></div>
-        <div class="elbow-sub">ASME B16.9 长半径 · 任意角度 · 支持自定义管径</div>
-        <div class="elbow-field">
-          <label>📋 选择标准公称尺寸（NPS）</label>
-          <select id="elbowNps" class="elbow-sel"></select>
-        </div>
-        <div class="elbow-field">
-          <label>✏️ 或手动输入公称尺寸</label>
-          <input id="elbowManual" type="text" placeholder="例如: 1-1/4, 2.5, 4, 6" autocomplete="off">
-        </div>
-        <div class="elbow-field">
-          <label>📐 弯头角度 (°)</label>
-          <input id="elbowAngle" type="number" value="90" placeholder="90">
-        </div>
-        <div class="elbow-btns">
-          <button id="elbowCalc" class="btn-elbow">计算</button>
-          <button id="elbowReset" class="btn-elbow reset">重置</button>
-        </div>
-        <div class="elbow-result" id="elbowResult">
-          <div class="er-head"><span>📊 计算结果</span><span class="er-r" id="erR">R = — mm</span></div>
-          <div class="er-grid">
-            <div class="er-box"><div class="er-l">🔹 中心到端面 A</div><div class="er-v" id="erA">— <span>mm</span></div></div>
-            <div class="er-box"><div class="er-l">📐 弧长 L</div><div class="er-v" id="erL">— <span>mm</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 工作量页（工作量 / 总量 两个子tab） -->
-    <section class="page page-work" id="page-work">
-      <button id="openWorkConsole" class="btn-work-console">🗂️ 工作台 · 数据管理 <span id="workCountBadge" class="note-badge">0</span></button>
-      <div class="work-tabs">
-        <button class="work-tab active" data-wtab="daily">工作量</button>
-        <button class="work-tab" data-wtab="total">总量</button>
-      </div>
-
-      <!-- 子tab1：工作量（日期范围汇总） -->
-      <div id="workDaily">
-        <div class="wk-title">📅 日期范围汇总</div>
-        <div class="date-range">
-          <input type="date" id="dateFrom" class="date-in">
-          <span class="date-sep">~</span>
-          <input type="date" id="dateTo" class="date-in">
-          <button id="dateQuery" class="btn-green">查询</button>
-        </div>
-        <div class="wk-card">
-          <div class="wk-card-head"><span>当日合计</span><span class="wk-date" id="wkDate">—</span></div>
-          <div id="wkDailyStat"></div>
-        </div>
-        <div class="people-row" id="wkPeople"></div>
-        <div id="wkGroups"></div>
-      </div>
-
-      <!-- 子tab2：总量（各工区总量） -->
-      <div id="workTotal" style="display:none">
-        <div class="wk-title">📋 各工区总量</div>
-        <div class="wk-card">
-          <div class="wk-card-head"><span>总合计</span><span class="wk-date">全部工区</span></div>
-          <div id="wkGrand"></div>
-        </div>
-        <div id="wkAreaList"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 底部导航 -->
-  <nav class="tabbar" id="tabbar">
-    <button class="tab-item" data-page="work"><span class="ti-ico">📊</span><span>工作量</span></button>
-    <button class="tab-item active" data-page="pipeline"><span class="ti-ico">🛢️</span><span>管线</span></button>
-    <button class="tab-item" data-page="support"><span class="ti-ico">🏗️</span><span>支架</span></button>
-    <button class="tab-item" data-page="valve"><span class="ti-ico">🎛️</span><span>阀门</span></button>
-    <button class="tab-item" data-page="thick"><span class="ti-ico">📏</span><span>壁厚</span></button>
-  </nav>
-
-</div>
-
-<!-- 详情弹层 -->
-<div id="detailMask" class="detail-mask"></div>
-<div id="detailPanel" class="detail-panel">
-  <div class="detail-head">
-    <div class="detail-title" id="detailTitle">详情</div>
-    <button id="detailClose" class="detail-close">✕</button>
-  </div>
-  <div class="detail-body" id="detailBody"></div>
-</div>
-
-<!-- 备注控制台弹层 -->
-<div id="noteMask" class="detail-mask"></div>
-<div id="notePanel" class="detail-panel note-panel">
-  <div class="detail-head">
-    <div class="detail-title" id="noteTitle">📒 支架备注控制台</div>
-    <button id="noteClose" class="detail-close">✕</button>
-  </div>
-  <div class="note-tools">
-    <button id="noteRefresh" class="nt-btn">🔄 刷新</button>
-    <button id="noteExport" class="nt-btn primary">⬇️ 导出Excel</button>
-  </div>
-  <div class="note-status" id="noteStatus">正在连接云端…</div>
-  <div class="note-body" id="noteBody"></div>
-</div>
-
-<!-- 工作量 · 数据管理控制台弹层 -->
-<div id="workMask" class="detail-mask"></div>
-<div id="workPanel" class="detail-panel work-panel">
-  <div class="wc-head">
-    <div class="wc-title">📊 控制台 · 数据管理</div>
-    <div class="wc-head-btns">
-      <button id="workExport" class="wc-export">⬇️ 导出 Excel</button>
-      <button id="workClose" class="wc-exit">退出控制台</button>
-    </div>
-  </div>
-  <div class="wc-filter">
-    <label>日期筛选:</label>
-    <input type="date" id="wfFrom" class="wc-date">
-    <span class="wc-sep">~</span>
-    <input type="date" id="wfTo" class="wc-date">
-    <button id="wfQuery" class="wc-btn blue">🔍 查询</button>
-    <button id="wfClear" class="wc-btn gray">清除筛选</button>
-  </div>
-  <div class="wc-filter">
-    <label>统一日期:</label>
-    <input type="date" id="wfUnify" class="wc-date">
-    <button id="wfApplyDate" class="wc-btn blue">应用到当前所有行</button>
-  </div>
-  <div class="wc-status" id="workStatus"></div>
-  <div class="wc-scroll" id="workScroll">
-    <table class="wc-table">
-      <thead id="workThead"></thead>
-      <tbody id="workTbody"></tbody>
-      <tfoot id="workTfoot"></tfoot>
-    </table>
+<div class="modal" id="statusModal">
+  <div class="mbox"><h3 id="statusTitle">支架备注</h3>
+    <input id="statusCustom" placeholder="输入备注内容" maxlength="80">
+    <div class="sync-note" id="statusSyncNote">💾 先保存本机，有网时自动上传云端（手机/电脑共享）</div>
+    <div class="mbtns"><button class="ok" id="statusOk">保存本机</button></div>
   </div>
 </div>
-
-<!-- 设置弹层（姓名 / 服务器地址 / 数据版本） -->
-<div id="cfgMask" class="detail-mask"></div>
-<div id="cfgPanel" class="detail-panel cfg-panel">
-  <div class="detail-head">
-    <div class="detail-title">⚙️ 设置</div>
-    <button id="cfgClose" class="detail-close">✕</button>
-  </div>
-  <div class="cfg-body">
-    <label class="cfg-label">姓名（备注 / 台账的录入人）</label>
-    <input id="cfgName" class="cfg-in" placeholder="例如：张三">
-    <label class="cfg-label">服务器地址</label>
-    <input id="cfgApi" class="cfg-in" placeholder="https://你的正式域名">
-    <div class="cfg-tip">网页版留空即可自动使用当前网址。<b>APK 首次使用必须填</b>：腾讯云控制台 → Pages → 项目 guanxianchaxun → 域名管理，复制那个不带 eo_token 的正式网址。</div>
-    <button id="cfgSave" class="btn-green cfg-save">保存设置</button>
-    <div class="cfg-divider"></div>
-    <div class="cfg-sec">📦 云端数据版本</div>
-    <div id="cfgVersion" class="cfg-ver">读取中…</div>
-    <div class="cfg-btns">
-      <button id="cfgCheck" class="nt-btn primary">🔄 检查并拉取最新数据</button>
-      <button id="cfgReset" class="nt-btn">恢复内置数据</button>
-    </div>
-    <div class="cfg-tip">所有手机打开 APP 时会自动检查新数据；也可以在这里手动点「检查并拉取」。</div>
+<div class="modal" id="valEntryModal">
+  <div class="mbox"><h3 id="veTitle">阀门录入</h3>
+    <div class="ve-field"><label>焊口号1</label><input id="veW1" placeholder="如 S05"></div>
+    <div class="ve-field"><label>焊口号2</label><input id="veW2" placeholder="如 F08"></div>
+    <div class="ve-field"><label>阀门序列号</label><input id="veSn" placeholder="如 BS250401170-7"></div>
+    <div class="ve-field"><label>安装日期</label><input id="veDate" type="date"></div>
+    <div class="sync-note">💾 先保存本机，有网时自动上传云端（手机/电脑共享）</div>
+    <div class="mbtns"><button class="ok" id="veSave">保存本机</button></div>
   </div>
 </div>
+<div id="toast"></div>
 
-<!-- 导入进度浮层 -->
-<div id="importMask" class="import-mask">
-  <div class="import-box">
-    <div class="import-title">📥 正在更新数据…</div>
-    <div class="import-sub" id="importMsg">准备中</div>
-    <div class="import-bar"><div class="import-bar-in" id="importBar"></div></div>
-  </div>
-</div>
-<input type="file" id="excelFile" accept=".xlsx,.xls" style="display:none">
+<script src="config.js"></script>
+<script src="data/pipelines.js"></script>
+<script src="data/supports.js"></script>
+<script src="data/valves.js"></script>
+<script src="data/walltable.js"></script>
+<script>
+/* 数据解压：把字典编码的 __COMPRESSED_* 还原成原 rows 格式。
+   若数据文件是未压缩的 DATA_*，此段自动跳过，兼容两种格式。 */
+(function(){
+  function inflate(c){
+    if(!c)return null;
+    const cols=c.columns,dicts=c.dicts,data=c.data,lens=c.lens;
+    const rows=[];
+    for(let j=0;j<lens.length;j++){
+      const row=new Array(lens[j]);
+      for(let i=0;i<lens[j];i++)row[i]=dicts[i][data[i][j]];
+      rows.push(row);
+    }
+    return {columns:cols,rows:rows};
+  }
+  if(window.__COMPRESSED_PIPELINES&&!window.DATA_PIPELINES)window.DATA_PIPELINES=inflate(window.__COMPRESSED_PIPELINES);
+  if(window.__COMPRESSED_SUPPORTS&&!window.DATA_SUPPORTS)window.DATA_SUPPORTS=inflate(window.__COMPRESSED_SUPPORTS);
+  if(window.__COMPRESSED_VALVES&&!window.DATA_VALVES)window.DATA_VALVES=inflate(window.__COMPRESSED_VALVES);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const P=window.DATA_PIPELINES,S=window.DATA_SUPPORTS,V=window.DATA_VALVES;
 
-<!-- 数据存储：EdgeOne Pages Function /api/notes 读写 KV，无需前端 SDK -->
-<script src="data/pipeline.js"></script>
-<script src="data/support.js"></script>
-<script src="data/valve.js"></script>
-<script src="data/wall.js"></script>
-<script src="vendor/pako.min.js"></script>
-<script src="app.js"></script>
+/* ============================================================
+   云同步层（腾讯云 EdgeOne Pages KV，通过边缘函数 /api/notes）
+   - 所有备注/尾项统一存在 NOTES 对象：{"pipe:<管线号>":"...", "sup:<支架号>":"...", "val:<规格key>":"..."}
+   - 本地缓存 localStorage('pipe_notes_all')，没网也能读写
+   - 有网时 GET 拉取云端备注、POST 上传本地备注
+   ============================================================ */
+const CFG_CLOUD=window.APP_CONFIG||{API_PATH:'/api/notes',CLOUD_ENABLED:true};
+const NOTES_KEY='pipe_notes_all',NOTES_TS_KEY='pipe_notes_ts';
+let NOTES={},NOTE_TS={};
+try{NOTES=JSON.parse(localStorage.getItem(NOTES_KEY)||'{}')||{};}catch(e){NOTES={};}
+try{NOTE_TS=JSON.parse(localStorage.getItem(NOTES_TS_KEY)||'{}')||{};}catch(e){NOTE_TS={};}
+let cloudReady=false,syncing=false,pending=false,lastSync=0;
+
+function saveNotesLocal(){
+  try{localStorage.setItem(NOTES_KEY,JSON.stringify(NOTES));localStorage.setItem(NOTES_TS_KEY,JSON.stringify(NOTE_TS));}catch(e){}
+}
+// 支架状态选项（手机A编辑→云KV→手机B/电脑共享）
+const SUP_STATUS={
+  product:{label:'成品支架',opts:['到货已领','到货未领','已到现场','已安装','已焊接','其他到货','未到货']},
+  homemade:{label:'自制支架',opts:['已预制','已下料','已到现场','已安装','已焊接']}
+};
+function getSupStatus(code){return getNote('st',code);}
+function getNote(kind,code){return NOTES[kind+':'+code]||'';}
+// 阀门录入数据：焊口号1/焊口号2/序列号/安装日期，按阀门识别代码存 JSON
+function getValveEntry(code){
+  try{const s=NOTES['vf:'+code];return s?JSON.parse(s):{};}catch(e){return {};}
+}
+function setValveEntry(code,obj){
+  const key='vf:'+code;
+  if(obj&&Object.keys(obj).some(function(k){return obj[k];}))NOTES[key]=JSON.stringify(obj);
+  else delete NOTES[key];
+  NOTE_TS[key]=Date.now();saveNotesLocal();pending=true;
+  toast('已保存，有网后上传');
+  setSyncUI('local','有 '+Object.keys(NOTE_TS).length+' 条待同步');
+  window.dispatchEvent(new Event('deskrefresh'));
+  if(cloudReady)syncToCloud();
+}
+function setNote(kind,code,val){
+  const key=kind+':'+code;
+  if(val&&val.trim())NOTES[key]=val.trim();else delete NOTES[key];
+  NOTE_TS[key]=Date.now();   // 每条备注独立时间戳，用于多端合并
+  saveNotesLocal();
+  pending=true;
+  renderResult(kind==='pipe'?'pipeline':((kind==='sup'||kind==='st')?'support':'valve'));
+  toast('已保存，有网后上传');
+  setSyncUI('local','有 '+Object.keys(NOTE_TS).length+' 条待同步');
+  window.dispatchEvent(new Event('deskrefresh'));
+  if(cloudReady)syncToCloud();
+}
+// 按时间戳合并云端与本地：每条各自取新的，绝不整体覆盖
+function mergeCloudNotes(cNotes,cTs){
+  cNotes=cNotes||{};cTs=cTs||{};
+  const keys={};Object.keys(NOTES).forEach(function(k){keys[k]=1;});Object.keys(cNotes).forEach(function(k){keys[k]=1;});Object.keys(NOTE_TS).forEach(function(k){keys[k]=1;});
+  const merged={},mTs={};
+  Object.keys(keys).forEach(function(k){
+    const lv=NOTES[k],cv=cNotes[k],lt=NOTE_TS[k]||0,ct=cTs[k]||0;
+    if(lt>ct){ // 本地更新，保留本地
+      if(lv!=null&&lv!==''){merged[k]=lv;mTs[k]=lt;}else pending=true; // 本地删除也要上传
+    }else if(ct>lt){ // 云端更新
+      if(cv!=null&&cv!==''){merged[k]=cv;mTs[k]=ct;}
+    }else{ // 时间相同，用有值的
+      const v=lv||cv;if(v!=null&&v!==''){merged[k]=v;mTs[k]=lt||ct;}
+    }
+  });
+  NOTES=merged;NOTE_TS=mTs;saveNotesLocal();
+  ['pipeline','support','valve'].forEach(function(k){if(typeof renderResult==='function')renderResult(k);});
+  if(typeof renderDesk==='function')renderDesk();
+}
+function setSyncUI(state,msg){
+  const el=$('#syncDot');if(!el)return;
+  const map={off:['○','#bbb','本地模式'],local:['◐','#999','仅本地'],syncing:['◌','#f5a623','同步中'],ok:['●','#07c160','已同步'],err:['●','#f5222d','同步失败']};
+  const m=map[state]||map.local;
+  el.textContent=m[0];el.style.color=m[1];el.title=(msg||m[2]);
+}
+function apiUrl(){
+  let p=CFG_CLOUD.API_PATH||'/api/notes';
+  // file:// 本地打开时相对路径不可用，允许在 config 里填完整线上地址
+  if(!/^https?:\/\//i.test(p)){
+    if(location.protocol==='file:')return '';
+    p=location.origin+p;
+  }
+  return p;
+}
+async function initCloud(){
+  if(!CFG_CLOUD.CLOUD_ENABLED){setSyncUI('local','云同步已关闭，数据仅存本机');return;}
+  if(!apiUrl()){setSyncUI('local','本地打开模式 · 发布到网页后自动同步');return;}
+  try{
+    setSyncUI('syncing','正在连接云端');
+    const res=await fetch(apiUrl(),{method:'GET',cache:'no-store'});
+    const data=await res.json();
+    if(!data.ok)throw new Error(data.error||'云端返回错误');
+    cloudReady=true;
+    mergeCloudNotes(data.notes,data.ts); // 合并而非覆盖，保住离线写的备注
+    if(pending)await syncToCloud();
+    else setSyncUI('ok','已连接云端 · 点击手动同步');
+  }catch(e){
+    cloudReady=false;setSyncUI('err','云连接失败：'+(e&&e.message?e.message:e));
+  }
+}
+async function pullFromCloud(){
+  if(!cloudReady)return;
+  try{
+    const res=await fetch(apiUrl(),{method:'GET',cache:'no-store'});
+    const data=await res.json();
+    if(data.ok&&data.notes&&typeof data.notes==='object'){
+      mergeCloudNotes(data.notes,data.ts);
+    }
+  }catch(e){setSyncUI('err','拉取失败');}
+}
+async function syncToCloud(){
+  if(!cloudReady||syncing)return;
+  syncing=true;setSyncUI('syncing','正在上传');
+  try{
+    const r=await fetch(apiUrl(),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({notes:NOTES,ts:NOTE_TS,updatedBy:localStorage.getItem('pipe_name')||'匿名'})
+    });
+    const d=await r.json();
+    if(!d.ok)throw new Error(d.error||'上传失败');
+    pending=false;lastSync=Date.now();
+    setSyncUI('ok','已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){
+    setSyncUI('err','上传失败：'+(e&&e.message?e.message:e));
+  }finally{syncing=false;}
+}
+function manualSync(){
+  if(!CFG_CLOUD.CLOUD_ENABLED){toast('云同步已关闭');return;}
+  if(!apiUrl()){toast('本地打开模式，发布到网页后自动同步');return;}
+  if(!cloudReady){initCloud().then(function(){if(cloudReady&&pending)syncToCloud();});return;}
+  pullFromCloud().then(function(){if(pending)syncToCloud();});
+}
+const $=function(s,el){return (el||document).querySelector(s);};
+const $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+const esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+const ICON={
+  work:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  pipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h7a3 3 0 0 1 3 3v2a3 3 0 0 0 3 3h5"/><path d="M3 16h4"/><circle cx="13" cy="8" r="1.3"/><circle cx="10" cy="16" r="1.3"/></svg>',
+  support:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20h18M6 20V7l6-4 6 4v13M9 20v-7h6v7"/></svg>',
+  valve:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h18M3 15h18M12 4v5M12 15v5"/><path d="M8 9l8 6M16 9l-8 6"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>',
+  wall:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18v12H3zM7 6v12M11 6v12M15 6v12M19 6v12"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h12"/></svg>',
+  empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  export:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
+
+/* ===== 数据聚合（可重建，供导入后刷新） ===== */
+// 短号：把 005-ATM-0025-GCB2B01SN-01 / 3312-554-CWR-0129 归一为 005-ATM-0025 / 554-CWR-0129
+function shortLine(s){
+  s=String(s||'').trim();
+  const m=s.match(/^(?:\d+-)?(\d{3}-[A-Za-z0-9]+-\d+)/);
+  return m?m[1]:s;
+}
+function areaOptions(rows,col){const m={};rows.forEach(function(r){const v=r[col];if(v)m[v]=1;});return Object.keys(m).sort();}
+let PIPE=[],SUP_BY_LINE={},VAL_BY_LINE={},SUP=[],VAL=[],SPECS=[],WALL=[],AREA_PIPE=[],AREA_SUP=[],AREA_VAL=[];
+function rebuildAggregates(){
+  const pipeMap={};
+  P.rows.forEach(function(r,i){
+    const key=r[12]||'(空)';
+    if(!pipeMap[key])pipeMap[key]={key:key,code:(r[13]||r[12]||''),area:r[6]||'',medium:r[2]||'',grade:r[15]||'',
+      drawing:r[8]||'',version:r[11]||'',ratio:(r[24]!=null&&r[24]!=='')?r[24]:'',weldSet:{},welds:[],ids:[]};
+    const g=pipeMap[key];g.ids.push(i);
+    const w=r[19];if(w&&!g.weldSet[w]){g.weldSet[w]=1;g.welds.push(w);}
+  });
+  PIPE=Object.keys(pipeMap).map(function(k){const g=pipeMap[k];delete g.weldSet;g.short=shortLine(g.code);return g;});
+  SUP_BY_LINE={};VAL_BY_LINE={};
+  S.rows.forEach(function(r,i){const L=shortLine(r[3]);if(L){(SUP_BY_LINE[L]=SUP_BY_LINE[L]||[]).push(i);}});
+  // 阀门按「图纸管线号r5」建索引，同时兼容完整管线号r4（去前缀），双键提高匹配率
+  V.rows.forEach(function(r,i){
+    const keys={};
+    const l5=shortLine(r[5]);if(l5)keys[l5]=1;
+    const l4=shortLine((String(r[4]||'').replace(/^\d+-/,''))||r[4]);if(l4)keys[l4]=1;
+    Object.keys(keys).forEach(function(L){if(L)(VAL_BY_LINE[L]=VAL_BY_LINE[L]||[]).push(i);});
+  });
+  SUP=S.rows.map(function(r,i){return {code:r[11]||'',row:r,idx:i,area:r[1]||'',line:r[3]||''};});
+  VAL=V.rows.map(function(r,i){return {code:r[11]||'',row:r,idx:i,area:r[2]||'',line:r[4]||''};});
+  const specMap={};
+  V.rows.forEach(function(r,i){
+    const name=r[10]||'',code=r[13]||r[11]||'',dn=r[15]||'';
+    const key=name+'|'+code+'|'+dn;
+    if(!specMap[key])specMap[key]={key:key,name:name,code:code,idcode:r[11]||'',dn:dn,ids:[]};
+    specMap[key].ids.push(i);
+  });
+  SPECS=Object.keys(specMap).map(function(k){return specMap[k];});
+  const wallMap={};
+  P.rows.forEach(function(r,i){
+    const od=r[34],th=r[35];
+    if((od==null||od==='')&&(th==null||th===''))return;
+    const key=(od||'-')+' × '+(th||'-');
+    if(!wallMap[key])wallMap[key]={code:key,od:od,th:th,ids:[]};
+    wallMap[key].ids.push(i);
+  });
+  WALL=Object.keys(wallMap).map(function(k){return wallMap[k];});
+  AREA_PIPE=areaOptions(P.rows,6);AREA_SUP=areaOptions(S.rows,1);AREA_VAL=areaOptions(V.rows,2);
+}
+rebuildAggregates();
+
+/* ===== 配置 ===== */
+const CFG={
+  pipeline:{title:'管线',key:'pipeline',areaOpts:AREA_PIPE,placeholder:'输入管线号或点下方按键',emptyTotal:PIPE.length,emptyUnit:'条管线数据',list:PIPE,
+    blob:function(x){return [x.code,x.key,x.area,x.medium,x.grade,x.drawing,x.welds.join(' ')].join(' ').toLowerCase();},
+    filter:function(x,area,q){return (!area||x.area===area)&&(!q||this.blob(x).indexOf(q)>-1);},
+    render:renderPipeCard,
+    onClick:null},
+  support:{title:'支架',key:'support',areaOpts:AREA_SUP,placeholder:'输入支架号开始查询',emptyTotal:SUP.length,emptyUnit:'条支架数据',list:SUP,
+    blob:function(x){return [x.code,x.area,x.line,x.row[10]||'',x.row[36]||'',x.key].join(' ').toLowerCase();},
+    filter:function(x,area,q){return (!area||x.area===area)&&(!q||this.blob(x).indexOf(q)>-1);},
+    render:renderSupCard,
+    onClick:null},
+  valve:{title:'阀门',key:'valve',areaOpts:[],placeholder:'输入阀门代码或直径搜索',emptyTotal:SPECS.length,emptyUnit:'种规格',list:SPECS,
+    blob:function(x){return [x.name,x.code,x.idcode,x.dn].join(' ').toLowerCase();},
+    filter:function(x,area,q){return !q||this.blob(x).indexOf(q)>-1;},
+    render:renderSpecCard,
+    onClick:null},
+  wall:{title:'壁厚',key:'wall',areaOpts:[],placeholder:'输入外径或壁厚，如 89 或 6',emptyTotal:WALL.length,emptyUnit:'种规格',list:WALL,
+    blob:function(x){return x.code.toLowerCase();},
+    filter:function(x,area,q){return !q||this.blob(x).indexOf(q)>-1;},
+    render:function(x){return '<div class="i1"><span class="code">外径 '+esc(x.od||'-')+' × 壁厚 '+esc(x.th||'-')+'</span><span class="tag">'+x.ids.length+' 道</span></div><div class="i2"><span>单位 mm</span><span>点击查看详情</span></div>';},
+    onClick:function(x){openWelds({code:x.code,ids:x.ids});}}
+};
+
+/* ===== 构建页面 ===== */
+const nav=$('#nav'),main=$('#main');
+const NAVS=[['work','工作量'],['desk','工作台'],['pipeline','管线'],['support','支架'],['valve','阀门'],['wall','壁厚']];
+nav.innerHTML=NAVS.map(function(n){return '<div class="nv" data-k="'+n[0]+'">'+(ICON[n[0]]||ICON.pipe)+'<span>'+n[1]+'</span></div>';}).join('');
+function bars(rows,col,cls){
+  const m={};rows.forEach(function(r){const v=r[col];if(v!=null&&v!=='')m[v]=(m[v]||0)+1;});
+  const arr=Object.keys(m).map(function(k){return [k,m[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,10);
+  const max=arr.length?arr[0][1]:1;
+  return arr.map(function(a){return '<div class="bar-row"><div class="bl"><b>'+esc(a[0])+'</b><span>'+a[1].toLocaleString()+'</span></div><div class="bar-track"><div class="bar-fill b'+cls+'" style="width:'+(a[1]/max*100)+'%"></div></div></div>';}).join('');
+}
+/* ===== 工作量页（日期范围汇总） ===== */
+function fmtDate(d){const s=String(d||'').replace(/\//g,'-').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:'';}
+const ALL_DATES=(function(){
+  const set={};
+  P.rows.forEach(function(r){const d=fmtDate(r[43]);if(d)set[d]=1;});
+  S.rows.forEach(function(r){const d=fmtDate(r[33])||fmtDate(r[15]);if(d&&d!=='2026-01-01')set[d]=1;});
+  V.rows.forEach(function(r){const d=fmtDate(r[19])||fmtDate(r[20])||fmtDate(r[21]);if(d)set[d]=1;});
+  return Object.keys(set).sort();
+})();
+const DEFAULT_DATE=(function(){
+  // 取管线焊口最多的那一天作为默认，保证首屏有数据；没有则用最新日期
+  const cnt={};P.rows.forEach(function(r){const d=fmtDate(r[43]);if(d)cnt[d]=(cnt[d]||0)+1;});
+  const keys=Object.keys(cnt);
+  if(!keys.length)return ALL_DATES.length?ALL_DATES[ALL_DATES.length-1]:'';
+  keys.sort(function(a,b){return cnt[b]-cnt[a];});
+  return keys[0];
+})();
+const dateOptions=ALL_DATES.map(function(d){return '<option value="'+d+'">'+d.replace(/-/g,'/')+'</option>';}).join('');
+function fnum(s){const v=parseFloat(s);return isNaN(v)?null:v;}
+const STD_INCH=[0.125,0.25,0.375,0.5,0.75,1,1.25,1.5,2,2.5,3,3.5,4,5,6,8,10,12,14,16,18,20,24];
+// 寸数直接取「尺寸」列(r33)，不用外径换算
+function sizeInch(r){
+  if(!r||r.length<=33||r[33]==null||r[33]==='')return 0;
+  const s=String(r[33]).trim();
+  if(s.indexOf('/')>-1){const p=s.split('/');return (parseFloat(p[0])||0)/(parseFloat(p[1])||1);}
+  return fnum(s)||0;
+}
+function calcWork(from,to){
+  const inR=function(d){d=fmtDate(d);return !!d&&d>=from&&d<=to;};
+  let pipeInch=0,inch2=0,reweldInch=0,pipeCnt=0;
+  const welders={};
+  P.rows.forEach(function(r){
+    if(!inR(r[43]))return;
+    const inch=sizeInch(r);pipeInch+=inch;pipeCnt++;
+    const od=fnum(r[34]);if(od!=null&&od<=60.3)inch2+=inch;
+    // 返修标记：r95-104 返修焊工/焊接日期 任一非空
+    let re=false;for(let k=95;k<=104;k++){if(r[k]!=null&&r[k]!==''&&r[k]!=='/'&&String(r[k]).toUpperCase()!=='Y'){re=true;break;}}
+    if(re)reweldInch+=inch;
+    const w=r[51]||r[52];if(w)welders[w]=(welders[w]||0)+1;
+  });
+  let supCnt=0,supKg=0;const supWelders={};
+  S.rows.forEach(function(r){
+    if(!inR(r[33])&&!inR(r[15]))return;
+    supCnt+=fnum(r[16])||1;supKg+=fnum(r[20])||0;
+    const w=r[14];if(w&&String(w)!=='0')supWelders[w]=(supWelders[w]||0)+1;
+  });
+  let valveCnt=0;
+  V.rows.forEach(function(r){
+    const d=r[19]||r[20]||r[21];if(!inR(d))return;
+    valveCnt+=fnum(r[22])||1;
+  });
+  // 区域分组：按管线区域统计焊口数，取前几个
+  const byArea={};
+  P.rows.forEach(function(r){if(!inR(r[43]))return;const a=r[6]||'其他';byArea[a]=(byArea[a]||0)+1;});
+  const areas=Object.keys(byArea).sort(function(a,b){return byArea[b]-byArea[a]}).slice(0,6);
+  return {pipeInch:pipeInch,inch2:inch2,reweldInch:reweldInch,pipeCnt:pipeCnt,supCnt:supCnt,supKg:supKg,valveCnt:valveCnt,
+    welders:Object.keys(welders).length,supWelders:Object.keys(supWelders).length,areas:areas.map(function(a){return {name:a,cnt:byArea[a]};})};
+}
+/* ===== 报工作量页：按管道焊接工作记录.xlsx 15列表头，加号加行 ===== */
+const WORK_COLS=['序号','管线号','页码','管段号','焊口号','管径','壁厚','焊接类型','焊工号','材料名称1','材质1','炉批号1','材料名称2','材质2','炉批号2'];
+const CAT_PIPE=['管道安装','管道预制'];
+const CAT_SUP=['支架安装','支架预制'];
+const NOTE_PRESETS=['丢失重焊','增加口','图纸变更','碰头无焊口'];
+// 管径外径预设（从壁厚表 DN15 起，去掉 DN6/DN8/DN10）
+const OD_LIST=(function(){
+  const T=window.WALL_TABLE||{};
+  return (T.rows||[]).filter(function(r){return ['DN6','DN8','DN10'].indexOf(r.dn)<0&&r.od;})
+    .map(function(r){return {od:r.od,dn:r.dn,nps:r.nps,w:r.w||{}};});
+})();
+// 材料名称预设（英文缩写 / 中文）
+const MAT_PRESETS=[['P','管子'],['FSW','承插法兰'],['E90','90°弯头'],['T','等径三通'],['T45','等径45°斜插三通'],['RC','同心大小头'],['CNIP','同心承插大小头'],['CPL','管接头'],['NIP','螺纹帽'],['LALET','45°管台'],['P45','45°加强板'],['FWN','对焊法兰'],['FNIP','内螺纹法兰'],['E45','45°弯头'],['TR','异径三通'],['TR45','异径45°斜插三通'],['RE','偏心大小头'],['ENIP','偏心承插大小头'],['CAP','管帽'],['V','阀门'],['SOLET','承插管台'],['P90','90°加强板'],['WOLET','对焊管台']];
+const MAT_GRADES=['A350-LF2 CL.1','A333-6','A420-WPL6'];
+// 三种行类型：weld 焊口 / sup 支架 / valve 阀门
+function repCell(key,label,listId,cls,type){
+  type=type||'text';
+  return '<label class="rep-cell'+(cls?' '+cls:'')+'"><span>'+esc(label)+'</span><input class="rep-input" data-k="'+key+'" type="'+type+'"'+(listId?' list="'+listId+'" autocomplete="off"':'')+' placeholder="'+esc(label)+'"></label>';
+}
+function repCatCell(key,cats){
+  return '<label class="rep-cell"><span>施工分类</span><select class="rep-input rep-select" data-k="'+key+'">'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select></label>';
+}
+function repNoteCell(key){
+  return '<label class="rep-cell"><span>备注</span><input class="rep-input" data-k="'+key+'" list="repdlNOTE" autocomplete="off" placeholder="备注"></label>';
+}
+function repNewRow(type,folded,idx){
+  type=type||'weld';idx=idx||(document.querySelectorAll('#repRows .rep-row').length+1);
+  let body='';
+  if(type==='weld'){
+    body='<div class="rep-line rep-line-seq">'+repCell('页码','页码','','c-page')+repCell('管线号','管线号','','c-line')+'</div>'+
+      '<div class="rep-line rep-line-7">'+repCell('管段号','管段号')+repCell('焊口号','焊口号')+repCell('管径','管径','repdlOD')+repCell('壁厚','壁厚','repdlWT')+repCell('焊接类型','焊接类型')+repCell('焊工号','焊工号')+repCell('序号','序号','','c-seq2')+'</div>'+
+      '<div class="rep-line rep-line-3">'+repCell('材料名称1','材料名称1','repdlMAT')+repCell('材质1','材质1','repdlGRADE')+repCell('炉批号1','炉批号1')+'</div>'+
+      '<div class="rep-line rep-line-3">'+repCell('材料名称2','材料名称2','repdlMAT')+repCell('材质2','材质2','repdlGRADE')+repCell('炉批号2','炉批号2')+'</div>'+
+      '<div class="rep-line">'+repCatCell('分类',CAT_PIPE)+repNoteCell('备注')+'</div>';
+  }else if(type==='sup'){
+    body='<div class="rep-line">'+repCell('管线号','管线号','','c-full')+'</div>'+
+      '<div class="rep-line">'+repCatCell('分类',CAT_SUP)+repCell('支架号','支架号')+'</div>'+
+      '<div class="rep-line">'+repCell('焊工号','焊工号')+repCell('重量kg','重量kg')+'</div>'+
+      '<div class="rep-line">'+repNoteCell('备注')+'</div>';
+  }else{
+    body='<div class="rep-line">'+repCell('管线号','管线号','','c-full')+'</div>'+
+      '<div class="rep-line">'+repCell('阀门位号','阀门位号')+'</div>'+
+      '<div class="rep-line">'+repNoteCell('备注')+'</div>';
+  }
+  const tname={weld:'焊口',sup:'支架',valve:'阀门'}[type];
+  return '<div class="rep-row'+(folded?' folded':'')+'" data-type="'+type+'"><div class="rep-row-head"><b>第 '+idx+' 行 · '+tname+' · 序号 '+idx+'</b>'+
+    (folded?'<span class="rep-toggle">点开填写</span>':'<button class="rep-del" title="删除此行">删除</button>')+
+    '</div><div class="rep-layout">'+body+'</div></div>';
+}
+// 英寸换算：管径(外径) -> 英寸
+function odToInch(od){
+  const s=String(od||'').trim();if(!s)return 0;
+  const row=OD_LIST.filter(function(o){return String(o.od)===s||String(o.od)===parseFloat(s).toFixed(1);})[0];
+  if(!row||!row.nps)return 0;
+  const m=String(row.nps).match(/(\d+)\/(\d+)/);
+  if(m)return parseFloat(m[1])/parseFloat(m[2]);
+  const f=parseFloat(row.nps);return isNaN(f)?0:f;
+}
+// 当天汇总
+function calcRepSummary(rows){
+  const sum={pipeInst:0,pipePre:0,supCnt:0,supKg:0,valveCnt:0,inch2:0,reweld:0};
+  rows.forEach(function(r){
+    const d=r.data||{},cat=r.cat||'';
+    const inch=odToInch(d['管径']);
+    if(r.type==='weld'){
+      if(cat==='管道预制')sum.pipePre+=inch;else sum.pipeInst+=inch;
+      if(parseFloat(d['管径'])<60.3)sum.inch2+=inch;
+      if((d['备注']||'').indexOf('丢失重焊')>=0)sum.reweld+=inch;
+    }else if(r.type==='sup'){
+      if(d['支架号'])sum.supCnt++;
+      sum.supKg+=parseFloat(d['重量kg'])||0;
+      if((d['备注']||'').indexOf('丢失重焊')>=0)sum.reweld+=inch;
+    }else if(r.type==='valve'){
+      if(d['阀门位号'])sum.valveCnt++;
+      if((d['备注']||'').indexOf('丢失重焊')>=0)sum.reweld+=inch;
+    }
+  });
+  return sum;
+}
+function renderRepSummary(){
+  const box=$('#repSummary');if(!box)return;
+  const rows=collectRepRows();
+  const s=calcRepSummary(rows);
+  const parts=[];
+  if(s.pipeInst)parts.push('管道安装 '+(+s.pipeInst.toFixed(2))+'寸');
+  if(s.pipePre)parts.push('管道预制 '+(+s.pipePre.toFixed(2))+'寸');
+  if(s.supCnt)parts.push('支架安装 '+s.supCnt+'个');
+  if(s.supKg)parts.push('重量 '+(+s.supKg.toFixed(2))+'kg');
+  if(s.valveCnt)parts.push('安装阀门 '+s.valveCnt+'个');
+  if(s.inch2)parts.push('含2寸以下 '+(+s.inch2.toFixed(2))+'寸');
+  if(s.reweld)parts.push('含丢失重焊 '+(+s.reweld.toFixed(2))+'寸');
+  const note=($('#repTotalNote')&&$('#repTotalNote').value||'').trim();
+  box.innerHTML='<div class="sum-head">当天汇总<span>'+($('#repDateLabel')?$('#repDateLabel').textContent:'')+'</span></div>'+
+    (parts.length?'<div class="sum-row"><span class="sv" style="font-size:13px">'+esc(parts.join(' · '))+'</span></div>':'<div class="sum-row"><span style="color:#999">暂无数据</span></div>')+
+    (note?'<div class="sum-row"><span>总备注</span><span class="sv">'+esc(note)+'</span></div>':'');
+}
+function collectRepRows(){
+  const out=[];
+  $$('#repRows .rep-row').forEach(function(row){
+    const data={};
+    row.querySelectorAll('[data-k]').forEach(function(inp){data[inp.dataset.k]=String(inp.value||'').trim();});
+    if(Object.keys(data).some(function(k){return data[k];}))out.push({type:row.dataset.type,cat:data['分类']||'',data:data});
+  });
+  return out;
+}
+/* ===== 工作台：汇总所有录入数据（阀门录入/支架备注/阀门备注） ===== */
+const deskHTML='<div class="page" data-k="desk">'+
+  '<div class="workbench">📁 工作台 · 数据录入汇总 <span class="wb-badge" id="deskCount">0</span></div>'+
+  '<div class="formcard" style="margin-top:14px"><div class="qtitle" style="margin-bottom:8px">📥 所有录入数据（有网自动同步，多设备共享）</div>'+
+    '<div class="frow"><div class="searchbox">'+ICON.search+'<input class="q" id="deskQ" placeholder="搜索阀门/支架代码" autocomplete="off"><button class="clr" id="deskClr">×</button></div></div>'+
+  '</div>'+
+  '<div class="tabs-mini"><div class="tm on" data-t="vf">阀门录入</div><div class="tm" data-t="sup">支架备注</div><div class="tm" data-t="val">阀门备注</div></div>'+
+  '<div id="deskList"></div>'+
+  '<button class="btn-refresh" id="deskExport" style="margin-top:14px">'+ICON.export+'导出表格（按阀门数据库格式）</button>'+
+'</div>';
+function collectEntries(kind,q){
+  const out=[];
+  Object.keys(NOTES).forEach(function(key){
+    const p=key.indexOf(':');if(p<0)return;
+    const k=key.slice(0,p),code=key.slice(p+1);
+    const val=NOTES[key];if(!val)return;
+    if(kind==='vf'&&k==='vf'){
+      let e={};try{e=JSON.parse(val);}catch(x){}
+      if(q&&code.toLowerCase().indexOf(q)<0&&JSON.stringify(e).toLowerCase().indexOf(q)<0)return;
+      out.push({code:code,type:'阀门',val:e});
+    }else if(kind!=='vf'&&k===kind){
+      if(q&&code.toLowerCase().indexOf(q)<0&&String(val).toLowerCase().indexOf(q)<0)return;
+      out.push({code:code,type:(kind==='sup'?'支架':'阀门'),val:val});
+    }
+  });
+  return out.sort(function(a,b){return a.code.localeCompare(b.code);});
+}
+let deskTab='vf';
+function renderDesk(){
+  const page=$('.page[data-k="desk"]');if(!page)return;
+  const q=($('#deskQ').value||'').trim().toLowerCase();
+  const total=['vf','sup','val'].reduce(function(s,k){return s+collectEntries(k,'').length;},0);
+  $('#deskCount').textContent=total;
+  const list=collectEntries(deskTab,q);
+  const box=$('#deskList');
+  if(!list.length){box.innerHTML='<div class="empty"><div class="e1">暂无'+(deskTab==='vf'?'阀门录入':(deskTab==='sup'?'支架备注':'阀门备注'))+'</div><div class="e2">在对应页面录入后，数据会汇总到这里</div></div>';return;}
+  if(deskTab==='vf'){
+    box.innerHTML=list.map(function(x){
+      const e=x.val||{};
+      return '<div class="desk-item"><div class="di-head"><b>'+esc(x.code)+'</b><span class="di-type">阀门</span></div>'+
+        '<div class="di-row"><span>焊口号1</span><span>'+esc(e.w1||'-')+'</span></div>'+
+        '<div class="di-row"><span>焊口号2</span><span>'+esc(e.w2||'-')+'</span></div>'+
+        '<div class="di-row"><span>阀门序列号</span><span>'+esc(e.sn||'-')+'</span></div>'+
+        '<div class="di-row"><span>安装日期</span><span>'+esc(e.date||'-')+'</span></div></div>';
+    }).join('');
+  }else{
+    box.innerHTML=list.map(function(x){
+      return '<div class="desk-item"><div class="di-head"><b>'+esc(x.code)+'</b><span class="di-type">'+x.type+'</span></div>'+
+        '<div class="di-row"><span>备注</span><span>'+esc(x.val||'-')+'</span></div></div>';
+    }).join('');
+  }
+}
+const workHTML='<div class="page" data-k="work">'+
+  '<div class="workbench">📁 工作台 · 数据管理 <span class="wb-badge">3</span></div>'+
+  '<div class="wtabs"><div class="wtab on" data-wtab="day">工作量</div><div class="wtab" data-wtab="total">总量</div><div class="wtab" data-wtab="report">报工作量</div></div>'+
+  '<div id="workDay">'+
+  '<div class="formcard">'+
+    '<div class="qtitle" style="margin-bottom:10px">📅 日期范围汇总</div>'+
+    '<div class="frow date-range"><select class="sel wfrom">'+dateOptions+'</select><span class="tilde">~</span><select class="sel wto">'+dateOptions+'</select><button class="btn-query wquery">查询</button></div>'+
+  '</div>'+
+  '<div class="formcard" style="margin-top:12px" id="workSum"></div>'+
+  '<div class="people" id="workPeople"></div>'+
+  '<div id="workAreas"></div>'+
+  '</div>'+
+  '<div id="workTotal" style="display:none"></div>'+
+  '<div id="workReport" style="display:none">'+
+    '<div class="formcard">'+
+      '<div class="frow" style="justify-content:space-between"><span class="flabel">报表日期 <b id="repDateLabel"></b></span><button class="btn-query" id="repChangeDate" style="padding:0 14px;height:36px">改日期</button></div>'+
+      '<input type="date" id="repDate" style="display:none">'+
+      '<div class="frow" style="margin-top:10px"><span class="flabel" style="width:70px">历史日期</span><select class="sel" id="repHistoryDate"><option value="">— 选历史日期查看 —</option></select></div>'+
+      '<div class="rep-workers" style="border-top:0;margin-top:12px;padding-top:0">'+
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+
+          '<label class="rep-cell"><span>施工区域 *</span><input class="rep-input" id="repArea" placeholder="必填"><datalist id="dlArea"></datalist></label>'+
+          '<label class="rep-cell"><span>管工(登录人)</span><input class="rep-input" id="repWelder" readonly style="background:#f5f5f5"></label>'+
+          '<label class="rep-cell"><span>焊工</span><input class="rep-input rep-worker" data-w="焊工" placeholder="输入或选历史"><datalist id="dl焊工"></datalist></label>'+
+        '</div>'+
+        '<div class="frow" style="margin-top:8px"><label class="rep-cell" style="flex:1"><span>普工</span><input class="rep-input rep-worker" data-w="普工" placeholder="输入或选历史"><datalist id="dl普工"></datalist></label></div>'+
+        '<div style="font-size:11px;color:#999;margin-top:8px">上次输入的人名已记住，可直接修改</div>'+
+      '</div>'+
+    '</div>'+
+    '<div id="repSummary" class="formcard" style="margin-top:12px"></div>'+
+    '<div class="rep-section-title">焊口明细 <span id="repRowCount">0</span> 行</div>'+
+    '<div id="repDatalists" style="display:none"><datalist id="repdlOD"></datalist><datalist id="repdlWT"></datalist><datalist id="repdlMAT"></datalist><datalist id="repdlGRADE"></datalist><datalist id="repdlNOTE"></datalist><datalist id="repdlArea"></datalist></div>'+
+    '<div id="repRows"></div>'+
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">'+
+      '<button class="btn-addrow" data-add="weld">＋ 加一行焊口</button>'+
+      '<button class="btn-addrow" data-add="sup" style="border-color:var(--green);color:var(--green-d)">＋ 加一行支架</button>'+
+      '<button class="btn-addrow" data-add="valve" style="border-color:#7c3aed;color:#7c3aed">＋ 加一行阀门</button>'+
+    '</div>'+
+    '<div style="margin-top:12px"><div style="font-size:13px;margin-bottom:5px">总备注</div><input class="rep-input" id="repTotalNote" list="repdlNOTE" placeholder="总备注"></div>'+
+    '<div class="sync-note" style="margin:14px 0">💾 先保存本机，有网时自动上传云端（手机/电脑共享，后台可导出）</div>'+
+    '<button class="btn-refresh" id="repSubmit">'+ICON.export+'<span id="repSubmitTxt">上传报表</span></button>'+
+    '<div class="rep-history"><div class="qtitle" style="margin:18px 0 8px">📋 我已上报的报表</div><div id="repHistory"></div></div>'+
+  '</div>'+
+  '<div class="fab" id="workFab" title="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg></div>'+
+'</div>';
+function renderWork(mode){
+  const page=$('.page[data-k="work"]');if(!page)return;
+  const dayBox=$('#workDay',page),totBox=$('#workTotal',page),repBox=$('#workReport',page);
+  if(dayBox)dayBox.style.display=(mode==='day')?'':'none';
+  if(totBox)totBox.style.display=(mode==='total')?'':'none';
+  if(repBox)repBox.style.display=(mode==='report')?'':'none';
+  if(mode==='total'){renderTotal(page);return;}
+  if(mode==='report'){if(typeof loadStaticReports==='function')loadStaticReports();return;}
+  const from=$('.wfrom',page).value||DEFAULT_DATE,to=$('.wto',page).value||DEFAULT_DATE;
+  const d=calcWork(from<=to?from:to,from<=to?to:from);
+  const totalMode=(mode==='total');
+  const dateLabel=totalMode?'全部数据':(from===to?from.replace(/-/g,'-'):from+' ~ '+to);
+  function row(label,val,unit){return '<div class="sum-row"><span>'+label+'</span><span class="sv">'+val+(unit?'<i>'+unit+'</i>':'')+'</span></div>';}
+  const sum=
+    '<div class="sum-head">'+(totalMode?'总量合计':'当日合计')+'<span>'+dateLabel+'</span></div>'+
+    row('管道安装',(totalMode?P.rows.length:d.pipeCnt).toLocaleString(),'道')+
+    row('安装寸数',(totalMode?P.rows.reduce(function(s,r){return s+sizeInch(r);},0):d.pipeInch).toFixed(2),'寸')+
+    row('支架安装',(totalMode?S.rows.length:d.supCnt).toLocaleString(),'个')+
+    row('安装重量',(totalMode?S.rows.reduce(function(s,r){return s+(fnum(r[20])||0);},0):d.supKg).toFixed(2),'kg')+
+    row('阀门安装',(totalMode?V.rows.length:d.valveCnt).toLocaleString(),'台')+
+    row('包含2寸以下',d.inch2.toFixed(0),'寸')+
+    row('包含丢失重焊寸',d.reweldInch.toFixed(0),'寸');
+  $('#workSum',page).innerHTML=sum;
+  const ppl=$('#workPeople',page);
+  ppl.innerHTML='<div class="pc"><div class="role">👷 管工</div><b>'+PIPE.length+'</b></div>'+
+    '<div class="pc"><div class="role">🔧 焊工</div><b>'+(totalMode?new Set(P.rows.map(function(r){return r[51]||r[52];}).filter(Boolean)).size:d.welders)+'</b></div>'+
+    '<div class="pc"><div class="role">👷 普工</div><b>'+(totalMode?new Set(S.rows.map(function(r){return r[14];}).filter(function(w){return w&&w!=='0';})).size:d.supWelders)+'</b></div>';
+  const areas=$('#workAreas',page);
+  areas.innerHTML=d.areas.map(function(a){
+    return '<div class="area-item"><div class="area-head">📍 '+esc(a.name)+'<span class="badge">'+a.cnt+'</span></div>'+
+      '<div class="area-tags"><span class="area-tag">焊 '+esc((weldersForArea(a.name)||'—'))+'</span></div></div>';
+  }).join('');
+}
+/* 总量页：十四化建总量 + 各工区总量（按焊口寸数） */
+function calcTotals(){
+  let total=0,done=0,undone=0;
+  const zones={};
+  P.rows.forEach(function(r){
+    const inch=sizeInch(r);
+    if(!inch)return;
+    total+=inch;
+    const isDone=!!fmtDate(r[43]);
+    if(isDone)done+=inch;else undone+=inch;
+    const zone=r[6]||'其他';
+    if(!zones[zone])zones[zone]={total:0,done:0,undone:0,code:(r[7]||'')};
+    zones[zone].total+=inch;
+    if(isDone)zones[zone].done+=inch;else zones[zone].undone+=inch;
+  });
+  const list=Object.keys(zones).map(function(k){return {name:k,code:zones[k].code,total:zones[k].total,done:zones[k].done,undone:zones[k].undone};})
+    .sort(function(a,b){return b.total-a.total;});
+  return {total:total,done:done,undone:undone,zones:list};
+}
+function renderTotal(page){
+  const t=calcTotals();
+  const n=function(v){return v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  let html='<div class="tot-sec-title">📋 各工区总量</div>'+
+    '<div class="tot-card">'+
+      '<div class="tt-head"><span>总合计</span><span class="scope">全部工区</span></div>'+
+      '<div class="tot-row"><span>十四化建总量</span><b>'+n(t.total)+'<i>寸</i></b></div>'+
+      '<div class="tot-row done"><span>✅ 焊接完成</span><b>'+n(t.done)+'<i>寸</i></b></div>'+
+      '<div class="tot-row undone"><span>❌ 焊接未完成</span><b>'+n(t.undone)+'<i>寸</i></b></div>'+
+    '</div>';
+  t.zones.forEach(function(z){
+    html+='<div class="zone-card">'+
+      '<div class="zone-head">📍 '+esc(z.name)+'<span class="ztag">工区'+esc(z.code)+' · '+P.rows.filter(function(r){return r[6]===z.name;}).length+'</span></div>'+
+      '<div class="tot-row"><span>总量</span><b>'+n(z.total)+'<i>寸</i></b></div>'+
+      '<div class="tot-row done"><span>✅ 焊接完成</span><b>'+n(z.done)+'<i>寸</i></b></div>'+
+      '<div class="tot-row undone"><span>❌ 焊接未完成</span><b>'+n(z.undone)+'<i>寸</i></b></div>'+
+    '</div>';
+  });
+  $('#workTotal',page).innerHTML=html;
+}
+function weldersForArea(area){
+  const page=$('.page[data-k="work"]');if(!page)return '';
+  const from=$('.wfrom',page).value||DEFAULT_DATE,to=$('.wto',page).value||DEFAULT_DATE;
+  const set={};P.rows.forEach(function(r){const d=fmtDate(r[43]);if(d>=from&&d<=to&&r[6]===area&&r[51])set[r[51]]=1;});
+  return Object.keys(set).slice(0,2).join('、')||'—';
+}
+/* 管线结果卡片：截图同款表单式展示 */
+function renderPipeCard(x){
+  const supN=(SUP_BY_LINE[x.short]||[]).length, valN=(VAL_BY_LINE[x.short]||[]).length;
+  const tail=getNote('pipe',x.code);
+  const welds=x.welds.map(function(w){return '<span class="weld-chip" data-act="weld" data-w="'+esc(w)+'">'+esc(w)+' 🔍</span>';}).join('');
+  return '<div class="pcard" data-code="'+esc(x.code)+'" data-short="'+esc(x.short)+'">'+
+    '<div class="prow"><span class="pk">子项号</span><span class="pv blue">'+esc(x.area)+'</span></div>'+
+    '<div class="prow"><span class="pk">管线号</span><span class="pv blue">'+esc(x.code)+'</span>'+
+      '<span class="pbtn green" data-act="sup" data-code="'+esc(x.short)+'">📊 所有支架状态</span></div>'+
+    '<div class="prow"><span class="pk">单线图号</span><span class="pv wrap">'+esc(x.drawing||'-')+'</span></div>'+
+    '<div class="prow"><div class="pact"><span class="pbtn gray" data-act="copy" data-v="'+esc(x.drawing)+'">📋 复制</span><span class="pbtn gray" data-act="drawing" data-code="'+esc(x.code)+'">📐 图纸</span></div></div>'+
+    '<div class="prow"><span class="pk">阀门</span><span class="pbtn green" data-act="val" data-code="'+esc(x.short)+'" data-n="'+valN+'">🚪 所有阀门状态</span><span class="pv small">本图号全部阀门录入状态 ('+valN+')</span></div>'+
+    '<div class="prow"><span class="pk">图纸版本</span><span class="pv">'+esc(x.version||'-')+'</span></div>'+
+    '<div class="prow"><span class="pk">探伤比例</span><span class="pv">'+esc(x.ratio||'-')+'%</span></div>'+
+    '<div class="prow"><span class="pk">保温厚度</span><span class="pv">—</span></div>'+
+    '<div class="prow"><span class="pbtn solid" data-act="tail" data-code="'+esc(x.code)+'">＋ 添加尾项</span>'+(tail?'<span class="tail-txt">'+esc(tail)+'</span>':'')+'</div>'+
+    '<div class="prow col"><span class="pk">已焊接焊口 <b>'+x.welds.length+'</b></span><div class="welds">'+welds+'</div></div>'+
+  '</div>';
+}
+/* 支架结果卡片：截图同款表单式展示 */
+function renderSupCard(x){
+  const r=x.row, drawing=r[2]||'';
+  const m=drawing.match(/(?:12600|13240|13260)-\d+-\d+/);
+  const sub=m?m[0]:(x.area||'-');
+  // 状态只读：完全来自表格数据，不可编辑
+  const status=(r[36]||'')+'支架'+(r[20]?'-'+r[20]+'KG':'')+(r[37]&&r[37]!==r[36]?'-'+r[37]:'')+(r[22]?'，'+r[22]:'');
+  const tail=getNote('sup',x.code);
+  return '<div class="pcard sup-card" data-code="'+esc(x.code)+'">'+
+    '<div class="prow"><span class="pk">管线号</span><span class="pv blue">'+esc(x.line||'-')+'</span></div>'+
+    '<div class="prow"><span class="pk">子项号</span><span class="pv">'+esc(sub)+'</span></div>'+
+    '<div class="prow"><span class="pk">单线图号</span><span class="pv wrap">'+esc(drawing||'-')+'</span>'+(drawing?'<span class="pbtn gray" data-act="supcopy" data-v="'+esc(drawing)+'">📐 图纸</span>':'')+'</div>'+
+    '<div class="prow"><span class="pk">支架号</span><span class="pv purple">'+esc(x.code)+'</span></div>'+
+    '<div class="prow"><span class="pk">📊 状态</span><span class="pv status-tag">'+esc(status||'-')+'</span></div>'+
+    '<div class="prow"><span class="pk">✏️ 备注</span><span class="pv">'+(tail?esc(tail):'暂无备注')+'</span><span class="pbtn solid" data-act="suptail" data-code="'+esc(x.code)+'">✏️ 备注</span></div>'+
+  '</div>';
+}
+/* 阀门规格卡片：截图同款 总量/已安装/已到货/未到货 */
+function renderSpecCard(x){
+  let installed=0,arrived=0,notArrived=0;
+  x.ids.forEach(function(i){
+    const r=V.rows[i];
+    if(String(r[18])==='已安装'||r[19]||r[20])installed++;
+    if(r[11]||r[8])arrived++;else notArrived++;
+  });
+  const total=x.ids.length;
+  const note=getNote('val',x.key);
+  return '<div class="pcard spec-card" data-key="'+esc(x.key)+'">'+
+    '<div class="spec-head"><span class="spec-dot">◆</span><span class="spec-name">'+esc(x.name)+'</span><span class="spec-code">'+esc(x.code)+'</span><span class="spec-dn">'+esc(x.dn)+'</span></div>'+
+    '<div class="spec-stats">'+
+      '<div class="st"><span>总量</span><b>'+total+'</b><em>台</em></div>'+
+      '<div class="st ok"><span>✅ 已安装</span><b>'+installed+'</b><em>台</em></div>'+
+      '<div class="st arrived"><span>📦 已到货</span><b>'+arrived+'</b><em>台</em></div>'+
+      '<div class="st no"><span>❌ 未到货</span><b>'+notArrived+'</b><em>台</em></div>'+
+    '</div>'+
+    '<div class="prow" style="margin-top:10px"><span class="pk">✏️ 备注</span><span class="pv">'+(note?esc(note):'暂无备注')+'</span><span class="pbtn solid" data-act="valnote" data-key="'+esc(x.key)+'" style="flex:none">✏️ 备注</span></div>'+
+  '</div>';
+}
+function valveOverview(){
+  const total=V.rows.length;
+  const arrived=V.rows.filter(function(r){return r[11]||r[8];}).length;
+  const notArr=total-arrived;
+  const installed=V.rows.filter(function(r){return String(r[18])==='已安装'||r[19]||r[20];}).length;
+  const notIns=total-installed;
+  function row(label,val,cls){return '<div class="ov-row"><span>'+label+'</span><b class="'+(cls||'')+'">'+val.toLocaleString()+' 台</b></div>';}
+  return '<div class="overview">'+
+    '<div class="qtitle" style="margin-bottom:8px">🚚 阀门到货总览</div>'+
+    '<div class="ov-card">'+
+      '<div class="ov-row head"><span>全部到货情况</span><b class="blue">已到 '+arrived.toLocaleString()+' 台</b></div>'+
+      row('✅ 已到货',arrived,'ok')+row('❌ 未到货',notArr,'no')+
+    '</div>'+
+    '<div class="qtitle" style="margin:14px 0 8px">📦 阀门总量</div>'+
+    '<div class="ov-card">'+
+      '<div class="ov-row head"><span>安装状态总览</span><b class="blue">共 '+total.toLocaleString()+' 台</b></div>'+
+      row('✅ 已安装',installed,'ok')+row('❌ 未安装',notIns,'no')+
+    '</div></div>';
+}
+/* ===== 壁厚页（完整独立布局） ===== */
+function wallPageHTML(){
+  const T=window.WALL_TABLE;
+  const dns=T.dnGroups.map(function(g){
+    return '<div class="wt-group"><div class="wt-glabel">'+esc(g.label)+'</div><div class="wt-dns">'+
+      g.items.map(function(dn){return '<div class="wt-dn" data-dn="'+dn+'">'+dn+'</div>';}).join('')+'</div></div>';
+  }).join('');
+  const schs='<div class="wt-schs">'+T.codes.map(function(c){return '<div class="wt-sch" data-sch="'+c+'">'+c+'</div>';}).join('')+'</div>';
+  const npsOpts=T.elbowNps.map(function(e){return '<option value="'+e.nps+'">'+e.nps+'" ('+e.dn+')</option>';}).join('');
+  return '<div class="page" data-k="wall">'+
+    '<div class="formcard" style="padding-bottom:6px">'+
+      '<div class="wt-glabel" style="margin-bottom:10px">公称直径选择</div>'+dns+
+      '<div class="wt-glabel" style="margin:12px 2px 8px">💡 选择壁厚代码</div>'+schs+
+    '</div>'+
+    '<div class="wt-result" id="wtResult">'+
+      '<div class="wt-res-grid">'+
+        '<div class="wt-cell"><span>公称直径</span><b id="wtDN">—</b></div>'+
+        '<div class="wt-cell"><span>外径</span><b id="wtOD">—</b></div>'+
+        '<div class="wt-cell"><span>壁厚代码</span><b id="wtSCH" style="font-size:20px">—</b></div>'+
+        '<div class="wt-cell"><span>壁厚</span><b id="wtTH">—</b></div>'+
+      '</div>'+
+      '<div class="wt-actions"><button class="wt-upload" id="wtUploadBtn">📁 更换壁厚表</button><button class="wt-reset" id="wtResetBtn">重置</button></div>'+
+      '<div style="font-size:11px;color:#999;margin-top:8px;line-height:1.5">支持 CSV / JSON / TXT。CSV 格式：第一行为表头（DN,NPS,OD,SCH5S,SCH10S…），后续每行一条规格。Excel 请先另存为 CSV。</div>'+
+      '<input type="file" id="wtFile" accept=".json,.csv,.txt" style="display:none">'+
+    '</div>'+
+    '<div class="elbow">'+
+      '<h3>🔧 弯头计算器 <span class="badge15" id="elbowRatio">1.5D</span></h3>'+
+      '<div class="esub">ASME B16.9 长半径 · 任意角度 · 支持自定义管径</div>'+
+      '<label>📋 选择标准公称尺寸（NPS）</label>'+
+      '<select id="elNps"><option value="">请选择</option>'+npsOpts+'</select>'+
+      '<label>✏️ 或手动输入公称尺寸（英寸）</label>'+
+      '<input id="elManual" type="text" placeholder="例如: 1-1/4, 2.5, 4, 6">'+
+      '<label>📐 弯头角度 (°)</label>'+
+      '<input id="elAngle" type="number" value="90" min="1" max="180">'+
+      '<div class="ebtns"><button class="calc" id="elCalc">计算</button><button class="rset" id="elReset">重置</button></div>'+
+      '<div class="eres" id="elRes">'+
+        '<h4>📊 计算结果 <span class="rbadge" id="elR">R = — mm</span></h4>'+
+        '<div class="egrid">'+
+          '<div class="ecard"><span>◆ 中心到端面 A</span><b id="elA">— <i>mm</i></b></div>'+
+          '<div class="ecard"><span>⌒ 弧长 L</span><b id="elL">— <i>mm</i></b></div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+const KEYS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'.split('');
+function supportOverview(){
+  const total=S.rows.length;
+  const cnt={product:{},homemade:{}};
+  let productTotal=0,homemadeTotal=0;
+  S.rows.forEach(function(r){
+    const isP=String(r[36]).indexOf('成品')>-1;
+    const g=isP?'product':'homemade';
+    if(isP)productTotal++;else homemadeTotal++;
+    // 状态只读：按表格静态字段推断（安装日期→已安装，焊接日期→已焊接）
+    const installed=r[33]!=null&&r[33]!=='';
+    const welded=r[15]!=null&&r[15]!==''&&String(r[15])!=='/';
+    let st=installed?'已安装':(welded?'已焊接':'');
+    if(!st)st='其他';
+    cnt[g][st]=(cnt[g][st]||0)+1;
+  });
+  function row(label,val,cls,sub){return '<div class="ov-row'+(sub?' sub':'')+'"><span>'+label+'</span><b class="'+(cls||'')+'">'+val.toLocaleString()+' 个</b></div>';}
+  function groupRows(g,title,icon){
+    const c=cnt[g],opts=SUP_STATUS[g].opts;
+    let h='<div class="ov-row head"><span>'+icon+' '+title+'</span><b class="blue">'+(g==='product'?productTotal:homemadeTotal).toLocaleString()+' 个</b></div>';
+    if(g==='product'){
+      // 成品：到货(细分) / 未到货 / 其他
+      const arriveOpts=opts.filter(function(o){return o!=='未到货';});
+      const arriveSum=arriveOpts.reduce(function(s,o){return s+(c[o]||0);},0);
+      h+='<div class="ov-row sub"><span>└ ✅ 到货</span><b class="ok">'+arriveSum.toLocaleString()+' 个</b></div>';
+      arriveOpts.forEach(function(o){if(c[o])h+=row('　　'+o,c[o],'ok',true);});
+      h+=row('└ ❌ 未到货',c['未到货']||0,'no');
+      h+=row('└ ⚠️ 其他（状态空/识别不出）',c['其他']||0,'warn');
+    }else{
+      const prep=c['已预制']||0;
+      h+='<div class="ov-row sub"><span>└ ✅ 已预制</span><b class="ok">'+prep.toLocaleString()+' 个</b></div>';
+      SUP_STATUS.homemade.opts.forEach(function(o){if(c[o]&&o!=='已预制')h+=row('　　'+o,c[o],'ok',true);});
+      h+=row('└ ⚠️ 其他（状态空/识别不出）',c['其他']||0,'warn');
+    }
+    return h;
+  }
+  return '<div class="overview">'+
+    '<div class="qtitle" style="margin-bottom:8px">🔧 支架总览</div>'+
+    '<div class="ov-card">'+
+      row('支架总览',total)+
+      groupRows('product','成品支架','📦')+
+      groupRows('homemade','自制支架','🔧')+
+    '</div></div>';
+}
+function queryPage(cfg){
+  const areaHTML=cfg.areaOpts.length?'<div class="frow"><span class="flabel">子项号：</span><select class="sel area"><option value="">全部</option>'+cfg.areaOpts.map(function(a){return '<option value="'+esc(a)+'">'+esc(a)+'</option>';}).join('')+'</select></div>':'';
+  let quickHTML='<div class="quick"><div class="qhead"><div class="qtitle">'+ICON.key+'快捷输入</div><button class="btn-clear">清空</button></div><div class="keys">'+KEYS.map(function(k){return '<div class="key">'+k+'</div>';}).join('')+'</div></div>';
+  let refreshText='刷新数据';
+  if(cfg.key==='support'){
+    const cnt={};S.rows.forEach(function(r){const m=String(r[11]||'').match(/^12600-(\d+)-SUP-/);if(m)cnt['12600-'+m[1]+'-SUP-']=(cnt['12600-'+m[1]+'-SUP-']||0)+1;});
+    const pre=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,4);
+    quickHTML='<div class="quick"><div class="prefkeys">'+pre.map(function(p){return '<div class="prefkey">'+p+'</div>';}).join('')+'</div></div>';
+    refreshText='刷新支架数据';
+  }
+  if(cfg.key==='valve'){refreshText='刷新阀门数据';quickHTML='';}
+  const overview=cfg.key==='support'?supportOverview():'';
+  const resultBar=cfg.key==='support'?'<div class="suphint"></div>':'';
+  const valveOv=cfg.key==='valve'?valveOverview():'';
+  const specHint=cfg.key==='valve'?'<div class="spec-hint">📋 按规格明细（已安装 / 已到货 / 未到货）</div>':'';
+  const formCard='<div class="formcard">'+areaHTML+
+      '<div class="frow"><div class="searchbox">'+ICON.search+'<input class="q" placeholder="'+cfg.placeholder+'" autocomplete="off"><button class="clr">×</button></div><button class="btn-query">'+(cfg.key==='support'?'查支架':(cfg.key==='valve'?'查询':'查询'))+'</button></div>'+
+      '<button class="btn-refresh">'+ICON.refresh+refreshText+'</button></div>';
+  let importHTML='';
+  if(['pipeline','support','valve'].indexOf(cfg.key)>-1){
+    importHTML='<div class="imp-box">'+
+      '<button class="imp-btn fill" data-imp="fill" data-k="'+cfg.key+'">➕ 补充空值 <span>· 只填空、不动已有内容（可多次导入）</span></button>'+
+      '<button class="imp-btn replace" data-imp="replace" data-k="'+cfg.key+'">🎁 整体替换 <span>· 用新表格覆盖全部'+cfg.title+'数据并同步</span></button>'+
+      '<input type="file" class="imp-file" data-k="'+cfg.key+'" accept=".xlsx,.xls,.csv" style="display:none">'+
+    '</div>';
+  }
+  const resultHTML='<div class="result"><div class="result-head"><span class="rb"></span><span class="ract"><button class="mini exp">'+ICON.export+'导出</button></span></div><div class="rlist"></div><div class="pager" style="display:none"></div></div>';
+  if(cfg.key==='valve'){
+    // 按截图布局：总览在最上 → 明细标题+搜索框 → 结果 → 导入入口(弱化放底部)
+    const valveForm='<div class="formcard" style="margin-top:0">'+areaHTML+
+      '<div class="frow"><div class="searchbox">'+ICON.search+'<input class="q" placeholder="'+cfg.placeholder+'" autocomplete="off"><button class="clr">×</button></div><button class="btn-query">查询</button></div>'+
+      '<button class="btn-refresh" style="display:none">'+ICON.refresh+'刷新阀门数据</button></div>';
+    return '<div class="page" data-k="valve">'+importHTML+valveForm+valveOv+
+      '<div class="spec-hint" style="margin-top:14px">📋 按规格明细（已安装 / 已到货 / 未到货）</div>'+
+      resultHTML+'</div>';
+  }
+  if(cfg.key==='wall'){return wallPageHTML();}
+  if(cfg.key==='support'){
+    // 支架页：总览在最上（截图同款），再搜索/导入/结果/快捷前缀
+    return '<div class="page" data-k="support">'+importHTML+formCard+quickHTML+overview+resultBar+resultHTML+'</div>';
+  }
+  return '<div class="page'+(cfg.key==='pipeline'?' active':'')+'" data-k="'+cfg.key+'">'+
+    formCard+importHTML+quickHTML+resultBar+resultHTML+overview+'</div>';
+}
+main.innerHTML=workHTML+deskHTML+Object.keys(CFG).map(function(k){return queryPage(CFG[k]);}).join('');
+
+/* ===== 查询 ===== */
+const state={};
+Object.keys(CFG).forEach(function(k){state[k]={q:'',area:'',page:1,size:20,match:CFG[k].list.slice()};});
+function doQuery(key){const cfg=CFG[key],st=state[key],q=st.q.trim().toLowerCase();st.match=cfg.list.filter(function(x){return cfg.filter(x,st.area,q);});st.page=1;renderResult(key);}
+function renderResult(key){
+  const cfg=CFG[key],st=state[key],page=$('.page[data-k="'+key+'"]'),list=st.match,total=list.length;
+  $('.rb',page).innerHTML=total?((key==='pipeline'?'📌 找到 ':'共 <b>')+total.toLocaleString()+(key==='pipeline'?' 条结果':'</b> 条结果')):'暂无结果';
+  // 搜焊口号时提示：点卡片里的焊口可精确定位到本管线
+  if(key==='pipeline'&&st.q.trim()&&/\d/.test(st.q)){
+    $('.rb',page).innerHTML+='<div style="font-size:11px;color:#999;margin-top:3px">点卡片内焊口号，只看本管线的该焊口</div>';
+  }
+  $('.exp',page).style.display=total?'flex':'none';
+  const rlist=$('.rlist',page),pager=$('.pager',page),hint=$('.suphint',page);
+  if(key==='support'){
+    if(hint)hint.classList.toggle('show',!!(st.q.trim()||st.area));
+    if(hint&&(st.q.trim()||st.area)){
+      const qs=st.q.trim();
+      const lines=new Set();list.forEach(function(x){if(x.line)lines.add(x.line);});
+      hint.innerHTML='🔧 支架 <b>"'+(qs||'筛选结果')+'"</b> 对应 '+lines.size+' 条管线';
+    }
+  }
+  if(!st.q.trim()&&!st.area&&key!=='valve'){
+    $('.rb',page).innerHTML='共 '+cfg.emptyTotal.toLocaleString()+' '+cfg.emptyUnit;
+    rlist.innerHTML='<div class="empty">'+(key==='support'?'<div style="font-size:44px">🔧</div>':ICON.empty)+'<div class="e1">输入'+cfg.title+'号开始查询</div><div class="e2">共 '+cfg.emptyTotal.toLocaleString()+' '+cfg.emptyUnit+'</div></div>';
+    const pg2=$('.pager',page);if(pg2)pg2.style.display='none';
+    const exp2=$('.exp',page);if(exp2)exp2.style.display='none';
+    return;
+  }
+  // 阀门页无搜索时显示空提示文案，但继续往下渲染全部规格卡片
+  if(!total){rlist.innerHTML='<div class="empty">'+ICON.empty+'<div class="e1">没有找到匹配的记录</div><div class="e2">换个关键词试试</div></div>';pager.style.display='none';return;}
+  const pages=Math.ceil(total/st.size);if(st.page>pages)st.page=pages;
+  const start=(st.page-1)*st.size,items=list.slice(start,start+st.size);
+  if(key==='pipeline'||key==='support'||key==='valve'){
+    rlist.innerHTML='<div class="pcards">'+items.map(function(x){return cfg.render(x);}).join('')+'</div>';
+  }else{
+    rlist.innerHTML=items.map(function(x){return '<div class="item" data-i="'+cfg.list.indexOf(x)+'">'+cfg.render(x)+'<span class="arrow">›</span></div>';}).join('');
+  }
+  pager.style.display='flex';
+  pager.innerHTML='<button class="pv"'+(st.page<=1?' disabled':'')+'>上一页</button><input class="pn" type="number" min="1" value="'+st.page+'"><span>/'+pages+' 页</span><button class="nx"'+(st.page>=pages?' disabled':'')+'>下一页</button><select class="ps"><option'+(st.size===20?' selected':'')+'>20</option><option'+(st.size===50?' selected':'')+'>50</option><option'+(st.size===100?' selected':'')+'>100</option></select>';
+}
+Object.keys(CFG).forEach(function(key){
+  if(key==='wall')return; // 壁厚页是独立布局，无搜索框
+  const cfg=CFG[key],st=state[key],page=$('.page[data-k="'+key+'"]'),qEl=$('.q',page),clr=$('.clr',page);
+  function updClr(){clr.classList.toggle('show',!!qEl.value);}
+  qEl.addEventListener('input',updClr);
+  $('.btn-query',page).addEventListener('click',function(){st.q=qEl.value;updClr();doQuery(key);});
+  qEl.addEventListener('keydown',function(e){if(e.key==='Enter'){st.q=qEl.value;updClr();doQuery(key);}});
+  clr.addEventListener('click',function(){qEl.value='';st.q='';updClr();doQuery(key);qEl.focus();});
+  const areaSel=$('.area',page);if(areaSel)areaSel.addEventListener('change',function(){st.area=areaSel.value;doQuery(key);});
+  $('.btn-refresh',page).addEventListener('click',function(){qEl.value='';st.q='';st.area='';if(areaSel)areaSel.value='';st.page=1;updClr();renderResult(key);toast('数据已刷新');});
+  const btnClear=$('.btn-clear',page);if(btnClear)btnClear.addEventListener('click',function(){qEl.value='';st.q='';updClr();doQuery(key);qEl.focus();});
+  $$('.key',page).forEach(function(k){k.addEventListener('click',function(){qEl.value+=k.textContent;st.q=qEl.value;updClr();doQuery(key);});});
+  $$('.prefkey',page).forEach(function(k){k.addEventListener('click',function(){qEl.value=k.textContent;st.q=qEl.value;updClr();doQuery(key);});});
+  $('.rlist',page).addEventListener('click',function(e){
+    if(key==='pipeline'){handlePipeAction(e,cfg,st);return;}
+    if(key==='support'){handleSupAction(e,cfg,st);return;}
+    if(key==='valve'){
+      const bn=e.target.closest('[data-act="valnote"]');
+      if(bn){const k=bn.dataset.key,old=getNote('val',k);const v=window.prompt('备注（'+k.replace(/\|/g,' ')+'）：',old);if(v!==null)setNote('val',k,v);return;}
+      const card=e.target.closest('.spec-card');if(card)openSpec(card.dataset.key);return;
+    }
+    const it=e.target.closest('.item');if(!it)return;const x=cfg.list[+it.dataset.i];if(x)cfg.onClick(x);
+  });
+  $('.pager',page).addEventListener('click',function(e){const t=e.target,pages=Math.ceil(st.match.length/st.size);if(t.classList.contains('pv')&&st.page>1){st.page--;renderResult(key);}if(t.classList.contains('nx')&&st.page<pages){st.page++;renderResult(key);}});
+  $('.pager',page).addEventListener('change',function(e){if(e.target.classList.contains('pn')){const n=parseInt(e.target.value,10)||1;st.page=Math.min(Math.max(1,n),Math.ceil(st.match.length/st.size));renderResult(key);}if(e.target.classList.contains('ps')){st.size=+e.target.value;st.page=1;renderResult(key);}});
+  $('.exp',page).addEventListener('click',function(){exportList(key);});
+});
+
+/* ===== 导航 ===== */
+function switchTo(key){
+  $$('.nv',nav).forEach(function(n){n.classList.toggle('on',n.dataset.k===key);});
+  $$('.page',main).forEach(function(p){p.classList.toggle('active',p.dataset.k===key);});
+  document.body.className='theme-'+key;
+  $('#htitle').textContent=(key==='desk'?'工作台':(CFG[key]?CFG[key].title:'工作量'));
+  window.scrollTo(0,0);
+}
+nav.addEventListener('click',function(e){const n=e.target.closest('.nv');if(n)switchTo(n.dataset.k);});
+switchTo('pipeline');
+
+/* ===== 阀门规格卡片展开 ===== */
+function openSpec(key){
+  const sp=SPECS.filter(function(s){return s.key===key;})[0];if(!sp)return;
+  curFields=null;
+  $('#dt').textContent=sp.name+' '+sp.code;
+  $('#ds').textContent=sp.dn+' · 共 '+sp.ids.length+' 台';
+  $('#drawer').classList.remove('slide');$('#drawer').classList.remove('has-foot');$('#dbody').className='dbody sub';
+  $('#dbody').innerHTML=sp.ids.map(function(i,j){
+    const r=V.rows[i];
+    const st=String(r[18])==='已安装'||r[19]||r[20]?'✅已安装':'❌未安装';
+    return '<div class="weld" data-vi="'+i+'"><div class="w1"><span class="wcode">'+(j+1)+'. '+(r[11]||r[13]||'阀')+'</span><span style="font-size:11px;color:'+(String(r[18])==='已安装'?'#07a653':'#999')+'">'+st+'</span></div>'+
+      '<div class="w2"><span>管线 '+esc(r[5]||'-')+'</span><span>'+esc(r[15]||'')+'</span><span>序列 '+esc(r[8]||'-')+'</span></div></div>';
+  }).join('');
+  showDrawer();
+}
+/* ===== 支架备注编辑弹窗（自定义输入 + 保存本机 + 有网上传） ===== */
+let _noteCode='',_noteVal='';
+function openNoteModal(code){
+  _noteCode=code;
+  const cur=getNote('sup',code);
+  _noteVal=cur;
+  $('#statusTitle').textContent='支架备注 · '+code;
+  $('#statusCustom').value=cur||'';
+  const note=$('#statusSyncNote');
+  if(note)note.textContent=cloudReady
+    ?'☁️ 已连接云端 · 保存后立即上传，多设备共享'
+    :'💾 先保存本机，有网时自动上传云端（手机/电脑共享）';
+  $('#statusModal').classList.add('show');
+  setTimeout(function(){$('#statusCustom').focus();},50);
+}
+(function bindNoteModal(){
+  const m=$('#statusModal');if(!m)return;
+  $('#statusCustom').addEventListener('input',function(){_noteVal=this.value.trim();});
+  $('#statusOk').addEventListener('click',function(){
+    if(_noteCode)setNote('sup',_noteCode,_noteVal);
+    m.classList.remove('show');
+  });
+  m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show');});
+})();
+/* ===== 阀门录入弹窗 ===== */
+let _veCode='';
+function openValEntry(code){
+  _veCode=code;
+  const e=getValveEntry(code);
+  $('#veTitle').textContent='阀门录入 · '+code;
+  $('#veW1').value=e.w1||'';$('#veW2').value=e.w2||'';$('#veSn').value=e.sn||'';$('#veDate').value=e.date||'';
+  $('#valEntryModal').classList.add('show');
+}
+(function bindValEntry(){
+  const m=$('#valEntryModal');if(!m)return;
+  $('#veSave').addEventListener('click',function(){
+    if(_veCode)setValveEntry(_veCode,{w1:$('#veW1').value.trim(),w2:$('#veW2').value.trim(),sn:$('#veSn').value.trim(),date:$('#veDate').value});
+    m.classList.remove('show');
+  });
+  m.addEventListener('click',function(ev){if(ev.target===m)m.classList.remove('show');});
+})();
+function handleSupAction(e,cfg,st){
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act;
+  if(act==='supcopy'){navigator.clipboard.writeText(el.dataset.v||'').then(function(){toast('图号已复制');}).catch(function(){toast('复制失败');});return;}
+  if(act==='suptail'){
+    openNoteModal(el.dataset.code);   // 自定义弹窗编辑备注
+    return;
+  }
+}
+
+/* ===== 管线卡片按钮联动 ===== */
+function handlePipeAction(e,cfg,st){
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act;
+  const card=el.closest('.pcard');
+  const code=el.dataset.code||(card?card.dataset.code:'');
+  if(act==='copy'){
+    navigator.clipboard.writeText(el.dataset.v||'').then(function(){toast('单线图号已复制');}).catch(function(){toast('复制失败');});return;
+  }
+  if(act==='sup'){
+    const key='support',target=state[key],tPage=$('.page[data-k="'+key+'"]');
+    target.q=code;target.area='';target.page=1;
+    $('.q',tPage).value=code;const sel=$('.area',tPage);if(sel)sel.value='';
+    doQuery(key);switchTo(key);toast('已筛选支架：'+code);return;
+  }
+  if(act==='val'){
+    // 该管线的所有阀门状态（截图样式）：已录序列号 / 未录入
+    const ids=VAL_BY_LINE[code]||[];
+    curFields=null;curWelds=null;
+    // 找图号、子项（从管线卡片对应对象取）
+    let drawing='',sub='';
+    cfg.list.forEach(function(o){if(o.short===code||o.code===code){drawing=o.drawing||'';sub=o.area||'';}});
+    $('#dt').textContent=code+' · 所有阀门状态';
+    $('#ds').textContent=drawing+(sub?' | 子项 '+sub:'')+' | 共 '+ids.length+' 个阀门';
+    $('#drawer').classList.remove('slide');$('#drawer').classList.remove('has-foot');$('#dbody').className='dbody sub';
+    // 统计序列号录入情况
+    const hasSn=ids.filter(function(i){return String(V.rows[i][8]||'').trim();});
+    const noSn=ids.length-hasSn.length;
+    const cards=ids.map(function(i,j){
+      const r=V.rows[i];
+      const sn=String(r[8]||'').trim();
+      const recorder=String(r[25]||'').trim();
+      return '<div class="vlv-card" data-vi="'+i+'">'+
+        '<div class="vlv-head"><span class="vlv-no">'+(j+1)+'. '+esc(r[11]||r[13]||'阀')+'</span><span class="vlv-badge '+(sn?'ok':'no')+'">'+(sn?'已录序列号':'未录入')+'</span></div>'+
+        '<div class="vlv-info">'+esc(r[10]||'')+' · '+esc(r[15]||'DN-')+' · '+esc(r[16]||'CL-')+' · '+esc(r[13]||'')+'</div>'+
+        (sn?'<div class="vlv-sn">序列号 '+esc(sn)+(recorder?' · 录入: '+esc(recorder):'')+'</div>':'')+
+        '<div class="vlv-link">点此查阅阀门 →</div>'+
+      '</div>';
+    }).join('');
+    const summary='<div class="vlv-summary">共 <b>'+ids.length+'</b> 个阀门，已录序列号 <b>'+hasSn.length+'</b> 个，未录入 <b>'+noSn+'</b> 个'+
+      '<div class="vlv-tags"><span class="vlv-badge ok">已录序列号 '+hasSn.length+'</span><span class="vlv-badge no">未录入 '+noSn+'</span></div></div>';
+    $('#dbody').innerHTML=(ids.length?summary+ cards:'<div class="empty">'+ICON.empty+'<div class="e1">该管线暂无阀门记录</div><div class="e2">阀门表中未录入 '+esc(code)+'</div></div>');
+    // 底部操作栏
+    let foot=$('#drawer .vlv-foot');
+    if(!foot){foot=document.createElement('div');foot.className='vlv-foot';$('#drawer').appendChild(foot);}
+    foot.innerHTML='<button class="vlv-copy">📋 复制全部</button><button class="vlv-refresh">🔄 刷新数据</button><span class="vlv-total">阀门库 '+V.rows.length.toLocaleString()+' 条</span>';
+    $('#drawer').classList.add('has-foot');
+    showDrawer();return;
+  }
+  if(act==='drawing'){
+    // 列出该管线下所有不同的单线图号
+    const x=cfg.list.filter(function(o){return o.code===code;})[0];
+    if(!x)return;
+    const dset={};x.ids.forEach(function(i){const d=P.rows[i][8];if(d)dset[d]=1;});
+    const ds=Object.keys(dset);
+    curFields=null;
+    $('#dt').textContent='单线图号';$('#ds').textContent=code+' · 共 '+ds.length+' 张';
+    $('#drawer').classList.remove('slide');$('#dbody').className='dbody';
+    $('#dbody').innerHTML=ds.map(function(d,j){return '<div class="frow2"><div class="fk">图号 '+(j+1)+'</div><div class="fv">'+esc(d)+'</div></div>';}).join('')||'<div class="empty">无图号</div>';
+    showDrawer();return;
+  }
+  if(act==='weld'){
+    const w=el.dataset.w;
+    const shortCode=card?card.dataset.short:'';
+    // 精确定位这条管线对象
+    let grp=null;
+    cfg.list.forEach(function(o){if(o.short===shortCode||o.code===code){grp=o;}});
+    if(!grp)return;
+    // 只在这条管线的焊口里，匹配该焊缝编号（完全相同，或去除字母后的数字号相同）
+    const num=String(w).replace(/\D/g,'');
+    const hits=grp.ids.filter(function(i){
+      const hw=String(P.rows[i][19]||'');
+      if(hw===w)return true;
+      return num&&hw.replace(/\D/g,'')===num;
+    });
+    if(!hits.length)return;
+    // 单条命中：直接展示完整字段
+    if(hits.length===1){
+      openFields(P.columns,P.rows[hits[0]],'焊口',code+' / '+w,'已限定本管线 · 共 1 条');
+      return;
+    }
+    // 多条命中：每条都直接展开完整字段，不用再点
+    curFields=null;curWelds=hits;
+    $('#dt').textContent=code+' / '+w;
+    $('#ds').textContent='本管线共 '+hits.length+' 条匹配记录（已限定管线号）';
+    $('#drawer').classList.remove('slide');$('#dbody').className='dbody';
+    $('#dbody').innerHTML=hits.map(function(i,j){
+      const r=P.rows[i];
+      const fields=P.columns.map(function(c,k){
+        if(!c)return '';
+        const v=r[k],empty=(v==null||v==='');
+        return '<div class="frow2"><div class="fk">'+esc(c)+'</div><div class="fv'+(empty?' none':'')+'">'+(empty?'—':esc(v))+'</div></div>';
+      }).join('');
+      return '<div class="weld-block"><div class="weld-block-title">记录 '+(j+1)+' · 焊缝 '+esc(r[19]||'-')+' · 管段 '+esc(r[18]||'-')+'</div>'+fields+'</div>';
+    }).join('');
+    showDrawer();return;
+  }
+  if(act==='tail'){
+    const old=getNote('pipe',code);
+    const v=window.prompt('添加尾项备注（'+code+'）：',old);
+    if(v!==null){setNote('pipe',code,v);}
+    return;
+  }
+}
+
+/* ===== 详情 ===== */
+let curFields=null,curWelds=null;
+function openFields(columns,row,label,title,sub){
+  curFields={columns:columns,row:row,label:label,title:title};
+  $('#dt').textContent=title||label+'详情';$('#ds').textContent=sub||'';
+  $('#drawer').classList.remove('slide');$('#drawer').classList.remove('has-foot');$('#dbody').className='dbody';
+  $('#dbody').innerHTML=columns.map(function(c,j){if(!c)return '';const v=row[j],empty=(v==null||v==='');return '<div class="frow2"><div class="fk">'+esc(c)+'</div><div class="fv'+(empty?' none':'')+'">'+(empty?'—':esc(v))+'</div></div>';}).join('');
+  showDrawer();
+}
+function openWelds(group){
+  const ids=group.ids;curFields=null;
+  $('#dt').textContent='焊口明细';$('#ds').textContent=group.code+' · 共 '+ids.length+' 道';
+  $('#drawer').classList.add('slide');$('#dbody').className='dbody sub';
+  $('#dbody').innerHTML=ids.map(function(i){const r=P.rows[i];return '<div class="weld" data-i="'+i+'"><div class="w1"><span class="wcode">'+esc(r[19]||'焊口')+'</span><span style="font-size:11px;background:'+(r[23]==='合格'?'#e8f0fe':'#f2f2f2')+';color:'+(r[23]==='合格'?'#1a73e8':'#888')+';padding:2px 7px;border-radius:4px">'+esc(r[23]||'-')+'</span></div><div class="w2"><span>管段 '+esc(r[18]||'-')+'</span><span>'+esc(r[2]||'')+'</span><span>焊接 '+esc(r[43]||'-')+'</span><span>焊工 '+esc(r[51]||'-')+'</span></div></div>';}).join('')||'<div class="empty">无记录</div>';
+  curWelds=ids;showDrawer();
+}
+// 阀门状态抽屉底部按钮
+$('#drawer').addEventListener('click',function(e){
+  if(e.target.closest('.vlv-copy')){
+    let txt=$('#dt').textContent+'\n'+$('#ds').textContent+'\n';
+    $$('#dbody .vlv-card').forEach(function(c){txt+=(c.querySelector('.vlv-no')?c.querySelector('.vlv-no').textContent:'')+' | '+(c.querySelector('.vlv-info')?c.querySelector('.vlv-info').textContent:'')+' | '+(c.querySelector('.vlv-sn')?c.querySelector('.vlv-sn').textContent:'')+'\n';});
+    navigator.clipboard.writeText(txt).then(function(){toast('已复制全部阀门');}).catch(function(){toast('复制失败');});
+    return;
+  }
+  if(e.target.closest('.vlv-refresh')){
+    const t=$('#dt').textContent;const code=String(t||'').split(' · ')[0];
+    doQuery('valve');toast('阀门数据已刷新');return;
+  }
+});
+$('#dbody').addEventListener('click',function(e){
+  const ve=e.target.closest('[data-act="valentry"]');
+  if(ve){openValEntry(ve.dataset.code);return;}
+  const w=e.target.closest('.weld');
+  if(w&&w.dataset.i!=null){const i=+w.dataset.i;openFields(P.columns,P.rows[i],'焊口',P.rows[i][12]+' / '+(P.rows[i][19]||''),'');return;}
+  const wr=e.target.closest('[data-act="weldrow"]');
+  if(wr){const i=+wr.dataset.i;openFields(P.columns,P.rows[i],'焊口',P.rows[i][12]+' / '+(P.rows[i][19]||''),'');return;}
+  const vi=e.target.closest('[data-vi]');
+  if(vi){const i=+vi.dataset.vi;openValDetail(i);}
+});
+function openValDetail(i){
+  const r=V.rows[i],code=r[11]||r[13]||'阀门';
+  curFields={columns:V.columns,row:r,label:'阀门',title:code};
+  $('#dt').textContent=code;$('#ds').textContent=(r[10]||'')+' · '+(r[15]||'');
+  $('#drawer').classList.remove('slide');$('#drawer').classList.remove('has-foot');$('#dbody').className='dbody';
+  const ent=getValveEntry(code);
+  const entHTML='<div class="valentry-box"><div class="qtitle" style="margin:6px 0">✏️ 阀门录入（焊口号/序列号/安装日期）</div>'+
+    '<div class="frow2"><div class="fk">焊口号1</div><div class="fv'+(ent.w1?'':' none')+'">'+(ent.w1?esc(ent.w1):'—')+'</div></div>'+
+    '<div class="frow2"><div class="fk">焊口号2</div><div class="fv'+(ent.w2?'':' none')+'">'+(ent.w2?esc(ent.w2):'—')+'</div></div>'+
+    '<div class="frow2"><div class="fk">阀门序列号</div><div class="fv'+(ent.sn?'':' none')+'">'+(ent.sn?esc(ent.sn):'—')+'</div></div>'+
+    '<div class="frow2"><div class="fk">安装日期</div><div class="fv'+(ent.date?'':' none')+'">'+(ent.date?esc(ent.date):'—')+'</div></div>'+
+    '<button class="btn-query" data-act="valentry" data-code="'+esc(code)+'" style="width:100%;margin-top:10px">✏️ '+(Object.keys(ent).some(function(k){return ent[k];})?'修改录入':'录入数据')+'</button></div>';
+  $('#dbody').innerHTML=entHTML+V.columns.map(function(c,j){if(!c)return '';const v=r[j],empty=(v==null||v==='');return '<div class="frow2"><div class="fk">'+esc(c)+'</div><div class="fv'+(empty?' none':'')+'">'+(empty?'—':esc(v))+'</div></div>';}).join('');
+  showDrawer();
+}
+function showDrawer(){$('#mask').classList.add('show');$('#drawer').classList.add('show');}
+function closeDrawer(){$('#mask').classList.remove('show');$('#drawer').classList.remove('show');}
+$('#dclose').addEventListener('click',closeDrawer);$('#mask').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+$('#dCopy').addEventListener('click',function(){
+  let txt='';
+  if(curFields)txt=curFields.columns.map(function(c,j){return (c||'列'+(j+1))+': '+(curFields.row[j]==null?'':curFields.row[j]);}).filter(function(_,j){return !!curFields.columns[j];}).join('\n');
+  else if(curWelds)txt=curWelds.map(function(i){return P.columns.map(function(c,j){return (c||'')+':'+(P.rows[i][j]==null?'':P.rows[i][j]);}).join('\n');}).join('\n----\n');
+  if(!txt){toast('无可复制内容');return;}
+  navigator.clipboard.writeText(txt).then(function(){toast('已复制到剪贴板');}).catch(function(){toast('复制失败');});
+});
+$('#dExport').addEventListener('click',function(){
+  if(curFields)exportRows([curFields.row],curFields.columns,curFields.label);
+  else if(curWelds)exportRows(curWelds.map(function(i){return P.rows[i];}),P.columns,'焊口明细');
+  else toast('无可导出内容');
+});
+
+/* ===== 导出 ===== */
+function exportRows(rows,cols,name){
+  if(!rows.length){toast('无数据');return;}
+  const head=cols.map(function(c,j){return c||('列'+(j+1));});
+  const csv=[head].concat(rows.map(function(r){return cols.map(function(_,j){return r[j]==null?'':r[j];});})).map(function(row){return row.map(function(v){const s=String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',');}).join('\r\n');
+  downloadCSV(csv,name+'_'+rows.length+'条.csv');
+}
+function exportList(key){
+  const cfg=CFG[key],st=state[key];if(!st.match.length){toast('无数据');return;}
+  if(key==='pipeline'||key==='wall'){
+    const ids=[];st.match.forEach(function(x){x.ids.forEach(function(i){if(ids.indexOf(i)<0)ids.push(i);});});exportRows(ids.map(function(i){return P.rows[i];}),P.columns,cfg.title+'明细');
+  }else if(key==='support')exportRows(st.match.map(function(x){return x.row;}),S.columns,'支架');
+  else if(key==='valve'){
+    const ids=[];st.match.forEach(function(x){x.ids.forEach(function(i){if(ids.indexOf(i)<0)ids.push(i);});});exportRows(ids.map(function(i){return V.rows[i];}),V.columns,'阀门');
+  }
+}
+function downloadCSV(csv,name){const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},800);}
+
+/* ===== 杂项 ===== */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1600);}
+const savedName=localStorage.getItem('pipe_name');
+if(savedName)$('#who').textContent='在线 · '+savedName;
+$('#setName').addEventListener('click',function(){$('#nameInput').value=savedName||'';$('#modal').classList.add('show');$('#nameInput').focus();});
+$('#nameCancel').addEventListener('click',function(){$('#modal').classList.remove('show');});
+$('#nameOk').addEventListener('click',function(){
+  const v=$('#nameInput').value.trim();
+  if(v){localStorage.setItem('pipe_name',v);$('#who').textContent='在线 · '+v;}else{localStorage.removeItem('pipe_name');$('#who').textContent='在线';}
+  $('#modal').classList.remove('show');toast('已保存');
+});
+$('#moreBtn').addEventListener('click',function(){manualSync();toast('正在同步云端数据…');});
+const syncDot=$('#syncDot');if(syncDot)syncDot.addEventListener('click',function(e){e.stopPropagation();manualSync();});
+
+/* ============================================================
+   数据导入模块：补充空值 / 整体替换
+   - 解析 Excel（SheetJS），按表头列名映射到 110 列数组
+   - 补充空值：按关键列匹配，只填目标行空字段
+   - 整体替换：全量替换数据，存 IndexedDB（本地大容量）+ 云 KV 分片
+   ============================================================ */
+const DS_MAP={
+  pipeline:{ds:P,name:'管线',keyCols:[12,19]},
+  support:{ds:S,name:'支架',keyCols:[11]},
+  valve:{ds:V,name:'阀门',keyCols:[11]}
+};
+const COLS={pipeline:P.columns,support:S.columns,valve:V.columns};
+// Excel 库按需加载：只有真正导入表格时才下载这 862KB，平时首屏不加载
+let _xlsxLoading=null;
+function loadXLSX(){
+  if(window.XLSX)return Promise.resolve();
+  if(_xlsxLoading)return _xlsxLoading;
+  _xlsxLoading=new Promise(function(res,rej){
+    const s=document.createElement('script');s.src='lib/xlsx.full.min.js';
+    s.onload=function(){res();};s.onerror=function(){_xlsxLoading=null;rej(new Error('Excel库加载失败'));};
+    document.head.appendChild(s);
+  });
+  return _xlsxLoading;
+}
+const DB_NAME='pipe_import_db';
+function openDB(){
+  return new Promise(function(res,rej){
+    if(!window.indexedDB)return rej(new Error('浏览器不支持 IndexedDB'));
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=function(){const db=req.result;if(!db.objectStoreNames.contains('data'))db.createObjectStore('data');};
+    req.onsuccess=function(){res(req.result);};req.onerror=function(){rej(req.error);};
+  });
+}
+async function idbGet(k){try{const db=await openDB();return await new Promise(function(res,rej){const tx=db.transaction('data','readonly');const r=tx.objectStore('data').get(k);r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}catch(e){return null;}}
+async function idbSet(k,v){const db=await openDB();return new Promise(function(res,rej){const tx=db.transaction('data','readwrite');tx.objectStore('data').put(v,k);tx.oncomplete=function(){res();};tx.onerror=function(){rej(tx.error);};});}
+// 从 Excel 解析出行数组（按现有 columns 表头顺序映射）
+function parseSheet(wb,sheetName){
+  const ws=wb.Sheets[sheetName];
+  if(!ws)throw new Error('找不到工作表 '+sheetName);
+  const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+  if(aoa.length<2)throw new Error('表格没有数据行');
+  const head=aoa[0].map(function(x){return String(x==null?'':x).trim();});
+  return {head:head,rows:aoa.slice(1)};
+}
+function mapRows(parsed,cols,key,partial){
+  const idx={};parsed.head.forEach(function(h,i){idx[h]=i;});
+  const miss=cols.filter(function(c){return c&&idx[c]==null;});
+  // 补充空值(partial)只需关键列；整体替换要求完整表头
+  const keyNames={pipeline:['管线号','焊缝编号'],support:['支架编号'],valve:['阀门识别代码']};
+  const must=(keyNames[key]||[]).filter(function(n){return cols.indexOf(n)>-1;});
+  const missingMust=must.filter(function(n){return idx[n]==null;});
+  if(missingMust.length)throw new Error('表格缺少关键列：'+missingMust.join('/'));
+  if(!partial&&miss.length>3)throw new Error('表头不匹配，缺少列：'+miss.slice(0,5).join('/'));
+  return parsed.rows.map(function(r){
+    const out=new Array(cols.length);
+    cols.forEach(function(c,i){out[i]=c!=null&&idx[c]!=null?(r[idx[c]]==null?'':String(r[idx[c]]).trim()):'';});
+    return out;
+  });
+}
+function keyOf(row,keyCols){return keyCols.map(function(c){return String(row[c]==null?'':row[c]).trim();}).join('||');}
+function isEmpty(v){return v==null||String(v).trim()==='';}
+// 补充空值：只填目标行里空的字段
+function fillEmpty(key,newRows){
+  const info=DS_MAP[key],rows=info.ds.rows,cols=COLS[key];
+  const index={};rows.forEach(function(r,i){index[keyOf(r,info.keyCols)]=i;});
+  let filled=0,added=0;
+  newRows.forEach(function(nr){
+    const k=keyOf(nr,info.keyCols);if(!k||k.indexOf('||')===0)return;
+    const i=index[k];
+    if(i==null){
+      // 关键列匹配不到 → 追加为新行
+      rows.push(nr);index[k]=rows.length-1;added++;
+    }else{
+      cols.forEach(function(c,j){if(isEmpty(rows[i][j])&&!isEmpty(nr[j])){rows[i][j]=nr[j];filled++;}});
+    }
+  });
+  return {filled:filled,added:added};
+}
+// 整体替换：splice 保持数组引用
+function replaceAll(key,newRows){
+  const info=DS_MAP[key],rows=info.ds.rows;
+  rows.splice(0,rows.length);
+  newRows.forEach(function(r){rows.push(r);});
+}
+function refreshAfterImport(){
+  rebuildAggregates();
+  // CFG.list 重新指向新数组，state.match 重置
+  CFG.pipeline.list=PIPE;CFG.support.list=SUP;CFG.valve.list=VAL;CFG.wall.list=WALL;
+  ['pipeline','support','valve','wall'].forEach(function(k){
+    if(k==='wall')return;
+    state[k].match=CFG[k].list.slice();state[k].page=1;
+  });
+  ['pipeline','support','valve'].forEach(function(k){renderResult(k);});
+  if(typeof renderWork==='function')renderWork('day');
+  const ap=$('.area',document.querySelector('.page[data-k="pipeline"]'));
+  if(ap)ap.innerHTML='<option value="">全部</option>'+AREA_PIPE.map(function(a){return '<option value="'+esc(a)+'">'+esc(a)+'</option>';}).join('');
+  toast('数据已更新，页面已刷新');
+}
+// 绑定两个按钮
+['pipeline','support','valve'].forEach(function(key){
+  const page=$('.page[data-k="'+key+'"]');
+  $$('.imp-btn',page).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const mode=btn.dataset.imp;
+      const file=$('.imp-file[data-k="'+key+'"]',page);
+      file.dataset.mode=mode;
+      file.click();
+    });
+  });
+  const file=$('.imp-file[data-k="'+key+'"]',page);
+  file.addEventListener('change',function(){
+    const f=file.files&&file.files[0];if(!f)return;
+    const mode=file.dataset.mode||'fill';
+    const rd=new FileReader();
+    rd.onload=async function(ev){
+      try{
+        await loadXLSX();toast('正在解析表格…');
+        let wb;
+        if(/\.csv$/i.test(f.name)){
+          wb=XLSX.read(ev.target.result,{type:'string'});
+        }else{
+          wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+        }
+        const sheet=wb.SheetNames[0];
+        const parsed=parseSheet(wb,sheet);
+        const newRows=mapRows(parsed,COLS[key],key,mode==='fill');
+        if(!newRows.length)throw new Error('没有可导入的数据');
+        if(mode==='fill'){
+          const res=fillEmpty(key,newRows);
+          // 补丁存本地（小）
+          try{localStorage.setItem('imp_patch_'+key,JSON.stringify(newRows));}catch(e){}
+          refreshAfterImport();
+          toast('补充完成：填空 '+res.filled+' 处，新增 '+res.added+' 行');
+        }else{
+          if(!window.confirm('确定用新表格覆盖全部'+DS_MAP[key].name+'数据吗？此操作不可撤销。')){file.value='';return;}
+          replaceAll(key,newRows);
+          idbSet(key,newRows).then(function(){toast('已保存到本机（'+newRows.length+' 行）');}).catch(function(){toast('本地保存失败，数据仅当前有效');});
+          refreshAfterImport();
+        }
+      }catch(e){toast('导入失败：'+(e&&e.message?e.message:e));}
+      file.value='';
+    };
+    if(/\.csv$/i.test(f.name))rd.readAsText(f,'utf-8');else rd.readAsArrayBuffer(f);
+  });
+});
+// 启动时从 IndexedDB 恢复整体替换的数据（串行链第一步，由 startupRestore 统一调度）
+async function restoreImported(){
+  for(const key of ['pipeline','support','valve']){
+    const saved=await idbGet(key);
+    if(saved&&saved.length){replaceAll(key,saved);}
+  }
+  ['pipeline','support','valve'].forEach(function(k){
+    try{const p=localStorage.getItem('imp_patch_'+k);if(p)fillEmpty(k,JSON.parse(p));}catch(e){}
+  });
+}
+
+/* ============================================================
+   云端主数据更新检查
+   - GET /api/data?op=meta 拿版本号，和本地记录比较
+   - 有新版：下载分片 → 拼 JSON → inflate → 缓存 IndexedDB → 替换数组 → 重聚合
+   - 启动时静默检查一次；顶部"更新"按钮手动检查（强制）
+   ============================================================ */
+const DATA_API_PATH='/api/data';
+const DS_NAME_MAP={pipeline:'pipeline',supports:'support',valves:'valve'};
+function dataApiGet(path){
+  const cfg=window.APP_CONFIG||{};
+  let base=cfg.API_BASE||'';
+  if(!base&&location.protocol==='file:')return '';
+  return base+path;
+}
+async function getCloudMeta(){
+  const url=dataApiGet(DATA_API_PATH+'?op=meta');
+  if(!url)return null;
+  const r=await fetch(url,{cache:'no-store'});
+  return r.json();
+}
+async function getCloudChunk(name,i){
+  const url=dataApiGet(DATA_API_PATH+'?op=chunk&name='+name+'&i='+i);
+  const r=await fetch(url,{cache:'no-store'});
+  const d=await r.json();
+  return d.ok?d.text:null;
+}
+function inflateCloud(c){
+  const cols=c.columns,dicts=c.dicts,data=c.data,lens=c.lens,rows=[];
+  for(let j=0;j<lens.length;j++){const row=new Array(lens[j]);for(let i=0;i<lens[j];i++)row[i]=dicts[i][data[i][j]];rows.push(row);}
+  return {columns:cols,rows:rows};
+}
+async function applyCloudData(meta,force){
+  // 比较版本
+  let local={};try{local=JSON.parse(localStorage.getItem('cloud_data_ver')||'{}');}catch(e){}
+  let changed=false;
+  for(const name of ['pipeline','supports','valves']){
+    const v=meta.version&&meta.version[name+'Ver'];
+    if(!v)continue;
+    if(!force&&local[name]===v)continue; // 版本相同跳过
+    const parts=meta.version[name+'Parts']||0;
+    let text='';
+    for(let i=0;i<parts;i++){
+      const chunk=await getCloudChunk(name,i);
+      if(chunk==null)throw new Error(name+' 第'+i+'片下载失败');
+      text+=chunk;
+    }
+    const packed=JSON.parse(text);
+    const data=inflateCloud(packed);
+    if(!data.rows||!data.rows.length)continue;
+    // 写入 IndexedDB 缓存（按前台 key）
+    const key=DS_NAME_MAP[name];
+    await idbSet('cloud_'+key,data.rows);
+    // 替换数组（保持引用）
+    const target=key==='pipeline'?P:(key==='support'?S:V);
+    target.rows.splice(0,target.rows.length);
+    data.rows.forEach(function(r){target.rows.push(r);});
+    local[name]=v;changed=true;
+  }
+  if(changed){
+    localStorage.setItem('cloud_data_ver',JSON.stringify(local));
+    rebuildAggregates();
+    CFG.pipeline.list=PIPE;CFG.support.list=SUP;CFG.valve.list=VAL;CFG.wall.list=WALL;
+    ['pipeline','support','valve'].forEach(function(k){state[k].match=CFG[k].list.slice();state[k].page=1;renderResult(k);});
+    if(typeof renderDesk==='function')renderDesk();
+    toast('云端数据已更新');
+  }
+  return changed;
+}
+async function checkDataUpdate(force){
+  const btn=$('#checkUpdate');
+  if(btn)btn.disabled=true;
+  try{
+    const meta=await getCloudMeta();
+    if(!meta||!meta.ok){if(force)toast('未连接云端，无法检查更新');return false;}
+    const hasNew=await applyCloudData(meta,force);
+    if(force&&!hasNew)toast('已是最新数据');
+    return hasNew;
+  }catch(e){
+    if(force)toast('检查更新失败：'+(e&&e.message?e.message:e));
+    return false;
+  }finally{if(btn)btn.disabled=false;}
+}
+// 启动时用 IndexedDB 缓存的云端数据恢复（离线也能用上次下载的新版）
+async function restoreCloudCache(){
+  let local={};try{local=JSON.parse(localStorage.getItem('cloud_data_ver')||'{}');}catch(e){}
+  for(const name of ['pipeline','supports','valves']){
+    if(!local[name])continue;
+    const key=DS_NAME_MAP[name];
+    const rows=await idbGet('cloud_'+key);
+    if(rows&&rows.length){
+      const target=key==='pipeline'?P:(key==='support'?S:V);
+      target.rows.splice(0,target.rows.length);
+      rows.forEach(function(r){target.rows.push(r);});
+    }
+  }
+}
+// 顶部按钮手动检查
+const _cu=$('#checkUpdate');if(_cu)_cu.addEventListener('click',function(){checkDataUpdate(true);});
+// 串行启动恢复：本地导入 → 云端缓存 → 检查云端新版。避免三者并发互相覆盖导致数据闪烁。
+(async function startupRestore(){
+  try{
+    await restoreImported();
+    await restoreCloudCache();
+    refreshAfterImport();          // 只在全部恢复完成后统一刷新一次
+    if(typeof loadStaticReports==='function')loadStaticReports(); // 加载静态库报表
+    await checkDataUpdate(false);  // 最后才检查云端新版（有网才生效）
+  }catch(e){console.warn('启动恢复异常',e);}
+})();
+
+/* ===== 壁厚页交互 ===== */
+(function initWall(){
+  const T=window.WALL_TABLE;
+  let table=T; // 当前壁厚表（可能被上传替换）
+  try{const saved=localStorage.getItem('wall_table');if(saved)table=JSON.parse(saved);}catch(e){}
+  let curDN=null,curSCH=null;
+
+  function findRow(dn){return table.rows.filter(function(r){return r.dn===dn;})[0];}
+  function codesFor(dn){const r=findRow(dn);return r?Object.keys(r.w):[];}
+
+  // 刷新壁厚代码可选状态
+  function refreshSchState(){
+    $$('.wt-sch').forEach(function(el){
+      const c=el.dataset.sch;
+      const avail=curDN?codesFor(curDN).indexOf(c)>-1:true;
+      el.classList.toggle('disabled',!avail);
+      el.classList.toggle('on',!!(curSCH===c&&avail));
+    });
+  }
+  function showResult(){
+    const r=curDN?findRow(curDN):null;
+    $('#wtDN').innerHTML=curDN?curDN+' <i>mm</i>':'<i style="font-size:14px">—</i>';
+    $('#wtOD').innerHTML=r?(r.od+' <i>mm</i>'):'<i style="font-size:14px">—</i>';
+    $('#wtSCH').textContent=curSCH||'—';
+    let th='<i style="font-size:14px">—</i>';
+    if(r&&curSCH&&r.w[curSCH]!=null)th=r.w[curSCH]+' <i>mm</i>';
+    $('#wtTH').innerHTML=th;
+  }
+  // DN 选择
+  $$('.wt-dn').forEach(function(el){el.addEventListener('click',function(){
+    curDN=el.dataset.dn;
+    if(curSCH&&codesFor(curDN).indexOf(curSCH)<0)curSCH=null;
+    $$('.wt-dn').forEach(function(x){x.classList.toggle('on',x===el);});
+    refreshSchState();showResult();
+  });});
+  // SCH 选择
+  $$('.wt-sch').forEach(function(el){el.addEventListener('click',function(){
+    if(el.classList.contains('disabled')){toast('该规格无此壁厚代码');return;}
+    curSCH=el.dataset.sch;refreshSchState();showResult();
+  });});
+
+  // 重置
+  $('#wtResetBtn').addEventListener('click',function(){
+    curDN=null;curSCH=null;
+    $$('.wt-dn').forEach(function(x){x.classList.remove('on');});
+    refreshSchState();showResult();toast('已重置');
+  });
+
+  // 上传壁厚表
+  $('#wtUploadBtn').addEventListener('click',function(){$('#wtFile').click();});
+  $('#wtFile').addEventListener('change',function(e){
+    const f=e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=function(ev){
+      try{
+        const txt=ev.target.result;
+        let obj=null;
+        if(/\.json$/i.test(f.name)){obj=JSON.parse(txt);}
+        else{obj=parseWallCSV(txt);}
+        if(!obj||!obj.rows||!obj.rows.length)throw new Error('未识别到有效数据');
+        table=normalizeTable(obj);
+        localStorage.setItem('wall_table',JSON.stringify(table));
+        // 重建 UI
+        rebuildWallUI();curDN=null;curSCH=null;showResult();
+        toast('壁厚表已更新：'+table.rows.length+' 条规格');
+      }catch(err){toast('识别失败：'+err.message);}
+      $('#wtFile').value='';
+    };
+    rd.readAsText(f,'utf-8');
+  });
+  function normalizeTable(obj){
+    const o={codes:obj.codes||table.codes||[],dnGroups:obj.dnGroups||table.dnGroups||[],rows:obj.rows||[]};
+    o.rows=o.rows.map(function(r){
+      const w=r.w||{};
+      return {dn:String(r.dn||''),nps:String(r.nps||''),od:Number(r.od)||0,w:w};
+    });
+    return o;
+  }
+  function parseWallCSV(txt){
+    const lines=txt.split(/\r?\n/).filter(function(l){return l.trim();});
+    if(lines.length<2)throw new Error('文件内容为空');
+    const sep=lines[0].indexOf('\t')>-1?'\t':',';
+    const head=lines[0].split(sep).map(function(s){return s.trim().replace(/^"|"$/g,'');});
+    const codes=head.slice(3).filter(Boolean);
+    const rows=lines.slice(1).map(function(l){
+      const cells=l.split(sep).map(function(s){return s.trim().replace(/^"|"$/g,'');});
+      const w={};
+      codes.forEach(function(c,i){const v=cells[i+3];if(v&&v!==''&&!isNaN(parseFloat(v)))w[c]=parseFloat(v);});
+      return {dn:cells[0],nps:cells[1],od:parseFloat(cells[2])||0,w:w};
+    });
+    // 按 DN 分组
+    const groups=[];
+    rows.forEach(function(r){
+      const num=parseInt(String(r.dn).replace(/\D/g,''),10)||0;
+      const label=num<65?'小口径 DN6–DN50':(num<250?'中口径 DN65–DN200':'大口径 DN250–DN1000');
+      let g=groups.filter(function(x){return x.label===label;})[0];
+      if(!g){g={label:label,items:[]};groups.push(g);}
+      g.items.push(r.dn);
+    });
+    return {codes:codes,dnGroups:groups,rows:rows};
+  }
+  function rebuildWallUI(){
+    const dns=table.dnGroups.map(function(g){
+      return '<div class="wt-group"><div class="wt-glabel">'+esc(g.label)+'</div><div class="wt-dns">'+
+        g.items.map(function(dn){return '<div class="wt-dn" data-dn="'+esc(dn)+'">'+esc(dn)+'</div>';}).join('')+'</div></div>';
+    }).join('');
+    const schs='<div class="wt-schs">'+table.codes.map(function(c){return '<div class="wt-sch" data-sch="'+esc(c)+'">'+esc(c)+'</div>';}).join('')+'</div>';
+    const fc=$('.page[data-k="wall"] .formcard');
+    fc.innerHTML='<div class="wt-glabel" style="margin-bottom:10px">公称直径选择</div>'+dns+
+      '<div class="wt-glabel" style="margin:12px 2px 8px">💡 选择壁厚代码</div>'+schs;
+    $$('.wt-dn').forEach(function(el){el.addEventListener('click',function(){
+      curDN=el.dataset.dn;
+      if(curSCH&&codesFor(curDN).indexOf(curSCH)<0)curSCH=null;
+      $$('.wt-dn').forEach(function(x){x.classList.toggle('on',x===el);});
+      refreshSchState();showResult();
+    });});
+    $$('.wt-sch').forEach(function(el){el.addEventListener('click',function(){
+      if(el.classList.contains('disabled')){toast('该规格无此壁厚代码');return;}
+      curSCH=el.dataset.sch;refreshSchState();showResult();
+    });});
+    refreshSchState();
+  }
+
+  // 弯头计算器（ASME B16.9）
+  function parseNps(s){
+    s=String(s||'').trim();if(!s)return NaN;
+    if(s.indexOf('/')>-1){const p=s.split('/');return parseFloat(p[0])/parseFloat(p[1]);}
+    if(s.indexOf('-')>-1){const p=s.split('-');return parseFloat(p[0])+parseFloat(p[1])/parseFloat(p[2]||1);}
+    return parseFloat(s);
+  }
+  function calcElbow(silent){
+    const nps=parseNps($('#elManual').value)||parseNps($('#elNps').value);
+    const angle=parseFloat($('#elAngle').value);
+    if(!nps||isNaN(nps)||nps<=0){if(!silent)toast('请选择或输入公称尺寸');return false;}
+    if(!angle||angle<=0||angle>180){if(!silent)toast('角度需在 1–180 之间');return false;}
+    const D=nps*25.4;          // 公称直径 mm
+    const R=1.5*D;             // 长半径曲率半径 1.5D
+    const rad=angle*Math.PI/180;
+    const A=R*Math.tan(rad/2); // 中心到端面
+    const L=R*rad;             // 弧长
+    $('#elR').textContent='R = '+R.toFixed(1)+' mm';
+    $('#elA').innerHTML=A.toFixed(1)+' <i>mm</i>';
+    $('#elL').innerHTML=L.toFixed(2)+' <i>mm</i>';
+    $('#elRes').classList.add('show');
+    return true;
+  }
+  $('#elCalc').addEventListener('click',function(){calcElbow(false);});
+  $('#elReset').addEventListener('click',function(){
+    $('#elNps').value='';$('#elManual').value='';$('#elAngle').value='90';
+    $('#elRes').classList.remove('show');
+  });
+  // 输入即自动出结果
+  $('#elNps').addEventListener('change',function(){if(this.value)$('#elManual').value='';calcElbow(true);});
+  $('#elManual').addEventListener('input',function(){if(this.value)$('#elNps').value='';calcElbow(true);});
+  $('#elAngle').addEventListener('input',function(){calcElbow(true);});
+
+  refreshSchState();showResult();
+})();
+
+// 工作量页初始化
+/* 工作台导出：按阀门数据库.xlsx 的 26 列格式，填入录入的阀门字段 */
+function exportDesk(){
+  const entries=collectEntries('vf','');
+  if(!entries.length){toast('没有阀门录入数据可导出');return;}
+  const codeIdx={};V.columns.forEach(function(c,i){codeIdx[c]=i;});
+  const iW1=6,iW2=7,iSn=8; // 焊口号1/焊口号2/阀门序列号
+  const iDateF=19,iDateW=20; // 法兰/焊接型安装日期
+  const rows=entries.map(function(x){
+    const e=x.val||{};
+    let base=null;
+    // 找到该阀门在原始表里的行，保留完整信息
+    for(let i=0;i<V.rows.length;i++){if((V.rows[i][11]||V.rows[i][13])===x.code){base=V.rows[i];break;}}
+    const r=base?base.slice():new Array(V.columns.length).fill('');
+    r[11]=x.code;
+    r[iW1]=e.w1||'';r[iW2]=e.w2||'';r[iSn]=e.sn||'';
+    if(e.date){r[iDateF]=e.date;r[iDateW]=e.date;}
+    return r;
+  });
+  exportRows(rows,V.columns,'阀门录入_工作台');
+}
+/* ===== 报工作量页逻辑 ===== */
+const WORKER_KEY='rep_workers';       // 管工/焊工/普工历史人名（保留兼容）
+const FIELD_HIST_KEY='rep_field_hist'; // 所有字段的输入历史：{字段名:[值...]}
+function getWorkerHistory(){
+  try{return JSON.parse(localStorage.getItem(WORKER_KEY)||'{}');}catch(e){return {};}
+}
+function getFieldHistory(){
+  try{return JSON.parse(localStorage.getItem(FIELD_HIST_KEY)||'{}');}catch(e){return {};}
+}
+function saveFieldHistory(fields){
+  // fields: [{字段索引或角色, 值}]，统一记入历史
+  const h=getFieldHistory();
+  Object.keys(fields).forEach(function(k){
+    const v=(fields[k]||'').trim();if(!v)return;
+    h[k]=h[k]||[];
+    if(h[k].indexOf(v)<0)h[k].unshift(v);
+    h[k]=h[k].slice(0,10);
+  });
+  try{localStorage.setItem(FIELD_HIST_KEY,JSON.stringify(h));}catch(e){}
+  refreshFieldDatalists();
+}
+function saveWorkerName(role,name){
+  name=(name||'').trim();if(!name)return;
+  const h=getWorkerHistory();h[role]=h[role]||[];
+  if(h[role].indexOf(name)<0)h[role].unshift(name);
+  h[role]=h[role].slice(0,8);
+  try{localStorage.setItem(WORKER_KEY,JSON.stringify(h));}catch(e){}
+}
+function refreshWorkerDatalists(){
+  const h=getWorkerHistory();
+  ['管工','焊工','普工'].forEach(function(role){
+    const dl=document.getElementById('dl'+role);
+    if(dl)dl.innerHTML=(h[role]||[]).map(function(n){return '<option value="'+esc(n)+'">';}).join('');
+  });
+}
+function refreshFieldDatalists(){
+  // 备注预设 + 历史
+  const dlN=document.getElementById('repdlNOTE');
+  if(dlN){
+    const h=getFieldHistory(),hist=(h['备注']||[]);
+    let html=NOTE_PRESETS.map(function(v){return '<option value="'+esc(v)+'">';}).join('');
+    hist.forEach(function(v){if(NOTE_PRESETS.indexOf(v)<0)html+='<option value="'+esc(v)+'">';});
+    dlN.innerHTML=html;
+  }
+  // 施工区域历史
+  const dlA=document.getElementById('repdlArea');
+  if(dlA){const h=getFieldHistory();dlA.innerHTML=(h['施工区域']||[]).map(function(v){return '<option value="'+esc(v)+'">';}).join('');}
+  const dlOD=document.getElementById('repdlOD');
+  if(dlOD)dlOD.innerHTML=OD_LIST.map(function(o){
+    const label=o.dn+' / '+o.nps;
+    return '<option value="'+o.od+'" label="'+esc(label)+'">'+esc(o.od+' ('+label+')')+'</option>';
+  }).join('');
+  const dlG=document.getElementById('repdlGRADE');
+  if(dlG)dlG.innerHTML=MAT_GRADES.map(function(g){return '<option value="'+esc(g)+'">';}).join('');
+  refreshMATList();
+  refreshWTList();
+}
+function refreshMATList(){
+  const dl=document.getElementById('repdlMAT');if(!dl)return;
+  const h=getFieldHistory();
+  const hist=(h['材料名称1']||[]).concat(h['材料名称2']||[]);
+  let html=MAT_PRESETS.map(function(p){return '<option value="'+esc(p[0])+'" label="'+esc(p[1])+'">'+esc(p[0]+' / '+p[1])+'</option>';}).join('');
+  hist.forEach(function(v){if(!MAT_PRESETS.some(function(p){return p[0]===v;}))html+='<option value="'+esc(v)+'">';});
+  dl.innerHTML=html;
+}
+function refreshWTList(od){
+  const dl=document.getElementById('repdlWT');if(!dl)return;
+  if(od==null||od===''){dl.innerHTML='';return;}
+  // 找到匹配外径的行（手输匹配也触发）
+  const s=String(od).trim();
+  const row=OD_LIST.filter(function(o){return String(o.od)===s||String(o.od)===parseFloat(s).toFixed(1);})[0];
+  if(!row){dl.innerHTML='';return;}
+  const vals=[];Object.keys(row.w).forEach(function(k){const v=row.w[k];if(v!=null&&vals.indexOf(v)<0)vals.push(v);});
+  vals.sort(function(a,b){return a-b;});
+  dl.innerHTML=vals.map(function(v){return '<option value="'+v+'">';}).join('');
+}
+function renumberRows(){
+  $$('#repRows .rep-row').forEach(function(row,i){
+    const b=row.querySelector('.rep-row-head b');
+    if(b)b.textContent='第 '+(i+1)+' 行 · '+({weld:'焊口',sup:'支架',valve:'阀门'}[row.dataset.type]||'焊口')+' · 序号 '+(i+1);
+  });
+  const c=$('#repRowCount');if(c)c.textContent=$$('#repRows .rep-row').length;
+  renderRepSummary();
+}
+function collectReport(){
+  const rows=collectRepRows();
+  const workers={};
+  $$('.rep-worker').forEach(function(inp){workers[inp.dataset.w]=inp.value.trim();});
+  const welderEl=$('#repWelder');
+  if(welderEl)workers['管工']=welderEl.value.trim();
+  return {
+    id:_editingReportId||('w'+Date.now()),
+    reportDate:($('#repDate').value||'').trim(),
+    area:($('#repArea')?$('#repArea').value:'').trim(),
+    workers:workers,
+    rows:rows,
+    totalNote:($('#repTotalNote')?$('#repTotalNote').value:'').trim(),
+    createdAt:_editingReportCreated||Date.now(),
+    updatedAt:Date.now()
+  };
+}
+let STATIC_REPORTS=[]; // 后台固化的静态库报表
+// 当前登录人（管工默认取登录姓名）；历史报表按此人名过滤
+function currentLoginName(){const u=getLoginUser();return u&&u.name?String(u.name).trim():'';}
+function reportBelongsToUser(r){
+  const name=currentLoginName();if(!name)return true; // 未登录不过滤
+  const w=(r&&r.workers)||{};
+  return [w['管工'],w['焊工'],w['普工']].some(function(v){return v&&String(v).trim()===name;});
+}
+async function loadStaticReports(){
+  try{
+    const meta=await getCloudMeta();
+    if(!meta||!meta.ok||!meta.version||!meta.version.staticDate)return;
+    const parts=meta.version.staticParts||0;
+    let text='';
+    for(let i=0;i<parts;i++){const c=await getCloudChunk('staticwork',i);if(c==null)return;text+=c;}
+    const arr=JSON.parse(text);
+    STATIC_REPORTS=Array.isArray(arr)?arr:[];
+    const box=$('#repHistory');if(box)renderRepHistory();
+    if(typeof updateHistoryDates==='function')updateHistoryDates();
+  }catch(e){}
+}
+function renderRepHistory(){
+  let list=[];
+  Object.keys(NOTES).forEach(function(k){
+    if(k.indexOf('work:')!==0)return;
+    let r={};try{r=JSON.parse(NOTES[k]);}catch(e){}
+    list.push(r);
+  });
+  // 合并静态库（按 id 去重，实时优先）
+  const ids={};list.forEach(function(r){ids[r.id]=1;});
+  STATIC_REPORTS.forEach(function(r){if(!ids[r.id])list.push(r);});
+  // 只显示当前登录人的报表
+  list=list.filter(reportBelongsToUser);
+  list.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+  const box=$('#repHistory');if(!box)return;
+  if(!list.length){box.innerHTML='<div class="empty" style="padding:24px"><div class="e1">暂无上报记录</div><div class="e2">填完表格点"上传报表"</div></div>';return;}
+  box.innerHTML=list.map(function(r){
+    const d=r.createdAt?new Date(r.createdAt):null;
+    const ds=d?(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')):'';
+    const line=(r.rows&&r.rows[0]&&r.rows[0].data&&r.rows[0].data['管线号'])?r.rows[0].data['管线号']:'—';
+    return '<div class="desk-item"><div class="di-head"><b>'+esc(r.reportDate||ds.slice(0,10)||'未填日期')+'</b><span class="di-type">'+(r.rows?r.rows.length:0)+' 行</span></div>'+
+      '<div class="di-row"><span>人员</span><span>'+esc([r.workers&&r.workers['管工'],r.workers&&r.workers['焊工'],r.workers&&r.workers['普工']].filter(Boolean).join(' / ')||'—')+'</span></div>'+
+      '<div class="di-row"><span>管线</span><span>'+esc(line)+'</span></div>'+
+      '<div class="di-row"><span>上传时间</span><span>'+ds+'</span></div></div>';
+  }).join('');
+}
+let _editingReportId='',_editingReportCreated=0,_reportReadonly=false,_todayReportId='';
+const LOGIN_KEY='rep_login_user';
+function getLoginUser(){try{return JSON.parse(localStorage.getItem(LOGIN_KEY)||'null');}catch(e){return null;}}
+let _accountsCache=null;
+async function getAccounts(){
+  if(_accountsCache)return _accountsCache;
+  try{const d=await dataGet('op=accounts');_accountsCache=(d&&d.ok&&d.accounts)?d.accounts:[];}catch(e){_accountsCache=[];}
+  return _accountsCache;
+}
+function requireLogin(){
+  const cur=getLoginUser();
+  // 若已有账号列表，校验当前登录人是否仍有效
+  if(cur&&_accountsCache&&_accountsCache.length){
+    const ok=_accountsCache.some(function(a){return a.name===cur.name;});
+    if(ok)return true;
+    try{localStorage.removeItem(LOGIN_KEY);}catch(e){}
+  }else if(cur){return true;}
+  const name=window.prompt('报工作量需登录。请输入你的姓名（须在后台账号名单中）：','');
+  if(!name||!name.trim()){toast('未登录，无法报工作量');return false;}
+  const nm=name.trim();
+  if(_accountsCache&&_accountsCache.length){
+    if(!_accountsCache.some(function(a){return a.name===nm;})){toast('姓名不在账号名单中，请联系管理员');return false;}
+  }
+  try{localStorage.setItem(LOGIN_KEY,JSON.stringify({name:nm}));}catch(e){}
+  toast('已登录：'+nm);return true;
+}
+function setReportReadonly(ro){
+  _reportReadonly=ro;
+  const box=$('#repRows');if(box)box.style.pointerEvents=ro?'none':'';
+  const sub=$('#repSubmit');if(sub)sub.disabled=ro;
+  ['repAddRow','repTotalNote','repArea','repChangeDate','repHistoryDate'].forEach(function(id){
+    const el=document.getElementById(id);if(el)el.disabled=ro;
+  });
+  const txt=$('#repSubmitTxt');if(txt)txt.textContent=ro?'历史报表 · 只读':(_editingReportId?'修改并上传':'上传报表');
+}
+function loadReportIntoForm(r){
+  _editingReportId=r.id||'';_editingReportCreated=r.createdAt||0;
+  const rowsBox=$('#repRows');rowsBox.innerHTML='';
+  (r.rows||[]).forEach(function(rr,i){
+    rowsBox.insertAdjacentHTML('beforeend',repNewRow(rr.type||'weld',false,i+1));
+    const row=rowsBox.lastElementChild;
+    row.querySelectorAll('[data-k]').forEach(function(inp){
+      const k=inp.dataset.k;
+      if(k==='序号')inp.value=i+1;
+      else if(rr.data&&rr.data[k]!=null)inp.value=rr.data[k];
+    });
+    if(rr.cat&&row.querySelector('.rep-select'))row.querySelector('.rep-select').value=rr.cat;
+  });
+  if(!(r.rows||[]).length)rowsBox.innerHTML=repNewRow('weld',false,1);
+  $('#repDate').value=r.reportDate||'';$('#repDateLabel').textContent=r.reportDate||'';
+  if($('#repArea'))$('#repArea').value=r.area||'';
+  if($('#repTotalNote'))$('#repTotalNote').value=r.totalNote||'';
+  $$('.rep-worker').forEach(function(inp){if(r.workers&&r.workers[inp.dataset.w])inp.value=r.workers[inp.dataset.w];});
+  if($('#repWelder')&&r.workers)$('#repWelder').value=r.workers['管工']||'';
+  renumberRows();refreshFieldDatalists();
+}
+function updateHistoryDates(){
+  const sel=$('#repHistoryDate');if(!sel)return;
+  const dates={};
+  STATIC_REPORTS.forEach(function(r){if(r.reportDate&&reportBelongsToUser(r))dates[r.reportDate]=1;});
+  Object.keys(NOTES).forEach(function(k){if(k.indexOf('work:')!==0)return;try{const r=JSON.parse(NOTES[k]);if(r.reportDate&&reportBelongsToUser(r))dates[r.reportDate]=1;}catch(e){}});
+  const arr=Object.keys(dates).sort().reverse();
+  sel.innerHTML='<option value="">— 选历史日期查看 —</option>'+arr.map(function(d){return '<option value="'+esc(d)+'">'+esc(d)+'</option>';}).join('');
+}
+(function initReport(){
+  const page=$('.page[data-k="work"]');if(!page)return;
+  const rowsBox=$('#repRows',page);
+  rowsBox.innerHTML=repNewRow('weld');
+  renumberRows();
+  const today=new Date().toISOString().slice(0,10);
+  $('#repDate',page).value=today;$('#repDateLabel',page).textContent=today;
+  // 登录人 -> 管工只读
+  getAccounts();
+  const user=getLoginUser();
+  if($('#repWelder'))$('#repWelder').value=user?user.name:'';
+  // 记住的人名
+  const h=getWorkerHistory();
+  $$('.rep-worker').forEach(function(inp){const v=h[inp.dataset.w]&&h[inp.dataset.w][0];if(v)inp.value=v;});
+  try{const a=getFieldHistory()['施工区域'];if(a&&a[0]&&$('#repArea'))$('#repArea').value=a[0];}catch(e){}
+  refreshWorkerDatalists();refreshFieldDatalists();updateHistoryDates();
+  // 日期
+  $('#repChangeDate',page).addEventListener('click',function(){
+    const di=$('#repDate',page);
+    if(di.type==='date'){di.type='text';di.style.display='';di.value=$('#repDateLabel',page).textContent;di.focus();}
+  });
+  function applyDate(){const v=$('#repDate',page).value.trim();if(v){$('#repDateLabel',page).textContent=v;$('#repDate',page).type='date';$('#repDate',page).style.display='none';renderRepSummary();}}
+  $('#repDate',page).addEventListener('change',applyDate);
+  $('#repDate',page).addEventListener('blur',applyDate);
+  // 历史日期查看（只读）
+  $('#repHistoryDate',page).addEventListener('change',function(){
+    const d=this.value;if(!d){setReportReadonly(false);loadReportIntoForm({reportDate:today});_editingReportId='';return;}
+    const all=STATIC_REPORTS.concat(Object.keys(NOTES).filter(function(k){return k.indexOf('work:')===0;}).map(function(k){try{return JSON.parse(NOTES[k]);}catch(e){return null};}).filter(Boolean));
+    const found=all.filter(function(r){return r.reportDate===d&&reportBelongsToUser(r);})[0];
+    if(found){loadReportIntoForm(found);setReportReadonly(true);toast('历史报表只读');}
+    else{loadReportIntoForm({reportDate:d});setReportReadonly(false);}
+  });
+  // 三个加行按钮
+  $$('[data-add]',page).forEach(function(b){b.addEventListener('click',function(){
+    rowsBox.insertAdjacentHTML('beforeend',repNewRow(b.dataset.add,true));renumberRows();refreshFieldDatalists();rowsBox.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});
+  });});
+  // 输入联动
+  rowsBox.addEventListener('input',function(e){const inp=e.target;if(inp.dataset.k==='管径')refreshWTList(inp.value);if(inp.dataset.k==='备注'||inp.dataset.k==='重量kg'||inp.dataset.k==='管径')renderRepSummary();});
+  rowsBox.addEventListener('change',function(e){const inp=e.target;if(inp.dataset.k==='管径')refreshWTList(inp.value);if(inp.tagName==='SELECT')renderRepSummary();});
+  $('#repTotalNote').addEventListener('input',renderRepSummary);
+  rowsBox.addEventListener('click',function(e){
+    const del=e.target.closest('.rep-del');
+    if(del){const row=del.closest('.rep-row');if($$('#repRows .rep-row').length<=1){toast('至少保留一行');return;}row.remove();renumberRows();return;}
+    const tg=e.target.closest('.rep-toggle');
+    if(tg){const row=tg.closest('.rep-row');row.classList.remove('folded');tg.outerHTML='<button class="rep-del" title="删除此行">删除</button>';}
+  });
+  // 上传 / 修改并上传
+  $('#repSubmit',page).addEventListener('click',function(){
+    if(_reportReadonly){toast('历史报表只读，不可修改');return;}
+    if(!requireLogin())return;
+    const rep=collectReport();
+    if(!rep.rows.length){toast('请至少填写一行数据');return;}
+    if(!rep.area){toast('请填写施工区域');$('#repArea').focus();return;}
+    const user=getLoginUser();
+    rep.reporter=user?user.name:'';
+    rep.workers['管工']=user?user.name:'';
+    // 重复上传提示
+    const payload=JSON.stringify({rows:rep.rows,area:rep.area,date:rep.reportDate,note:rep.totalNote,workers:rep.workers});
+    if(_editingReportId){
+      const prev=NOTES['work:'+_editingReportId];
+      if(prev){try{const p=JSON.parse(prev);const p2=JSON.stringify({rows:p.rows,area:p.area,date:p.reportDate,note:p.totalNote,workers:p.workers});if(p2===payload){toast('内容没有变化，无需重复上传');return;}}catch(e){}}
+    }
+    // 记住历史
+    const fieldVals={'施工区域':rep.area};
+    $$('#repRows .rep-row').forEach(function(row){
+      row.querySelectorAll('[data-k]').forEach(function(inp){
+        const k=inp.dataset.k,v=(inp.value||'').trim();
+        if(v&&k!=='序号'&&k!=='管径'&&k!=='壁厚')fieldVals[k]=v;
+      });
+    });
+    if(rep.totalNote)fieldVals['备注']=rep.totalNote;
+    saveFieldHistory(fieldVals);
+    $$('.rep-worker').forEach(function(inp){saveWorkerName(inp.dataset.w,inp.value);});
+    refreshWorkerDatalists();refreshFieldDatalists();updateHistoryDates();
+    NOTES['work:'+rep.id]=JSON.stringify(rep);
+    NOTE_TS['work:'+rep.id]=Date.now();
+    saveNotesLocal();pending=true;
+    setSyncUI('local','有 '+Object.keys(NOTE_TS).length+' 条待同步');
+    _editingReportId=rep.id;_editingReportCreated=rep.createdAt;
+    $('#repSubmitTxt').textContent='修改并上传';
+    renderRepHistory();toast('已保存，有网后上传');
+    if(cloudReady)syncToCloud();
+  });
+  window.addEventListener('deskrefresh',function(){renderRepHistory();updateHistoryDates();});
+  renderRepHistory();renderRepSummary();
+})();
+(function initDesk(){
+  const page=$('.page[data-k="desk"]');if(!page)return;
+  $$('.tm',page).forEach(function(t){t.addEventListener('click',function(){
+    $$('.tm',page).forEach(function(x){x.classList.toggle('on',x===t);});
+    deskTab=t.dataset.t;renderDesk();
+  });});
+  const q=$('#deskQ',page);if(q)q.addEventListener('input',renderDesk);
+  const clr=$('#deskClr',page);if(clr)clr.addEventListener('click',function(){q.value='';renderDesk();});
+  const ex=$('#deskExport',page);if(ex)ex.addEventListener('click',exportDesk);
+  // 云同步/录入后刷新工作台
+  window.addEventListener('deskrefresh',renderDesk);
+  renderDesk();
+})();
+(function initWork(){
+  const page=$('.page[data-k="work"]');
+  const wf=$('.wfrom',page),wt=$('.wto',page);
+  if(wf)wf.value=DEFAULT_DATE;if(wt)wt.value=DEFAULT_DATE;
+  $$('.wtab',page).forEach(function(t){t.addEventListener('click',function(){
+    $$('.wtab',page).forEach(function(x){x.classList.toggle('on',x===t);});
+    renderWork(t.dataset.wtab);
+  });});
+  const q=$('.wquery',page);if(q)q.addEventListener('click',function(){renderWork('day');});
+  const fab=$('#workFab');if(fab)fab.addEventListener('click',function(){$('#setName').click();});
+  renderWork('day');
+})();
+Object.keys(CFG).forEach(function(k){if(k!=='wall')renderResult(k);});
+// 启动云同步（未配置env时自动保持本地模式）
+setSyncUI('local','未配置云，数据仅存本机');
+initCloud();
+// 网络恢复时自动同步
+// 网络恢复：先拉取合并（保住其他设备的新备注），再上传本地积压
+window.addEventListener('online',function(){
+  if(!CFG_CLOUD.CLOUD_ENABLED||!apiUrl())return;
+  initCloud().then(function(){if(cloudReady&&pending)syncToCloud();});
+});
+// 页面隐藏/关闭前若有待同步，尝试上传
+window.addEventListener('beforeunload',function(){if(cloudReady&&pending)navigator.sendBeacon&&navigator.sendBeacon(apiUrl(),new Blob([JSON.stringify({notes:NOTES,ts:NOTE_TS,updatedBy:localStorage.getItem('pipe_name')||'匿名'})],{type:'application/json'}));});
+})();
+</script>
 </body>
 </html>
