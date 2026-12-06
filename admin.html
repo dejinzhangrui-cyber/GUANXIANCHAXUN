@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>工作台 · 管道数据管理后台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f9;color:#333;font-size:14px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:20px}
+header{background:linear-gradient(135deg,#1a73e8,#1557b0);color:#fff;border-radius:14px;padding:20px 24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 12px rgba(26,115,232,.2)}
+header h1{font-size:20px;font-weight:700}
+header .sub{font-size:12px;opacity:.85;margin-top:3px}
+header button{background:rgba(255,255,255,.2);border:0;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px}
+.card{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{font-size:16px;margin-bottom:4px;color:#222;display:flex;align-items:center;gap:8px}
+.card .desc{font-size:12px;color:#888;margin-bottom:16px}
+/* 登录 */
+#login{position:fixed;inset:0;background:#f4f6f9;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+#login .box{background:#fff;border-radius:16px;padding:32px;max-width:360px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.1);text-align:center}
+#login h2{font-size:20px;margin-bottom:8px}
+#login p{color:#888;font-size:13px;margin-bottom:20px}
+#login input{width:100%;height:44px;border:1px solid #ddd;border-radius:9px;padding:0 14px;font-size:15px;outline:none;text-align:center}
+#login input:focus{border-color:#1a73e8}
+#login button{width:100%;height:44px;background:#1a73e8;color:#fff;border:0;border-radius:9px;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px}
+#login .err{color:#f5222d;font-size:13px;margin-top:10px;min-height:20px}
+/* 上传 */
+.drop-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.drop{border:2px dashed #c8d6e5;border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;transition:.2s;background:#fafcff}
+.drop:hover,.drop.over{border-color:#1a73e8;background:#f0f7ff}
+.drop .ic{font-size:30px;margin-bottom:8px}
+.drop .nm{font-weight:600;color:#333}
+.drop .hint{font-size:11px;color:#999;margin-top:6px}
+.drop input{display:none}
+.fileline{margin-top:10px;font-size:12px;color:#555;background:#f7f9fc;border-radius:7px;padding:8px 10px;display:none}
+.fileline .ok{color:#07c160}
+.status{margin-top:14px;padding:11px 14px;border-radius:8px;font-size:13px;display:none}
+.status.info{background:#e8f0fe;color:#1a73e8;display:block}
+.status.ok{background:#eafaf0;color:#07a653;display:block}
+.status.err{background:#fff0f0;color:#f5222d;display:block}
+.btn{background:#1a73e8;color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.green{background:#07c160}
+.btn.gray{background:#f0f0f0;color:#666}
+.btn-row{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ver{font-size:12px;color:#999}
+/* 表格 */
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.tools input{border:1px solid #ddd;border-radius:8px;padding:9px 12px;font-size:13px;flex:1;min-width:180px;outline:none}
+.tools input:focus{border-color:#1a73e8}
+.tbl-wrap{overflow-x:auto;border:1px solid #eee;border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{border-bottom:1px solid #f0f0f0;padding:10px 12px;text-align:left}
+th{background:#f7f9fc;color:#666;font-weight:600;position:sticky;top:0}
+tbody tr:hover{background:#fafcff}
+.empty{padding:36px;text-align:center;color:#bbb}
+.badge{font-size:11px;padding:2px 8px;border-radius:5px;background:#eafaf0;color:#07a653}
+.cnt{font-size:12px;color:#999;margin-left:auto}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:11px 20px;border-radius:9px;font-size:14px;z-index:200;display:none}
+.tools select{border:1px solid #ddd;border-radius:8px;padding:9px 12px;font-size:13px;outline:none;background:#fff}
+.link{color:#1a73e8;cursor:pointer;font-size:13px;border:0;background:none;padding:2px 6px}
+.link:hover{text-decoration:underline}
+.sum-txt{color:#07a653;font-size:12px;white-space:normal;max-width:320px}
+.note-txt{color:#888;font-size:12px;white-space:normal;max-width:220px}
+/* 明细弹窗 */
+#repModal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150;display:none;align-items:center;justify-content:center;padding:20px}
+#repModal .box{background:#fff;border-radius:14px;max-width:1100px;width:100%;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+#repModal .mh{padding:16px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+#repModal .mh h3{font-size:16px}
+#repModal .mb{padding:16px 20px;overflow:auto;flex:1}
+#repModal table{font-size:12px;white-space:nowrap}
+#repModal th,#repModal td{padding:8px 10px}
+@media(max-width:640px){.drop-row{grid-template-columns:1fr}.wrap{padding:12px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="box">
+    <h2>🔐 工作台后台</h2>
+    <p>请输入管理密码</p>
+    <input type="password" id="pwd" placeholder="管理密码" autocomplete="off">
+    <button id="loginBtn">进入</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<div class="wrap" id="main" style="display:none">
+  <header>
+    <div><h1>📁 工作台后台</h1><div class="sub">主数据更新 · 录入数据汇总导出</div></div>
+    <button id="logout">退出</button>
+  </header>
+
+  <!-- 账号管理 -->
+  <div class="card">
+    <h2>👤 普通账号管理</h2>
+    <div class="desc">手机端报工作量需登录。在这里添加允许上报的人员姓名（管工默认取登录姓名）。</div>
+    <div class="tools">
+      <input id="acctName" placeholder="输入姓名">
+      <input id="acctPwd" type="password" placeholder="密码（可选）" style="max-width:160px">
+      <button class="btn" id="acctAdd">＋ 添加</button>
+    </div>
+    <div id="acctList" style="margin-top:12px"></div>
+  </div>
+
+  <!-- 工作量报表 -->
+  <div class="card">
+    <h2>📋 工作量报表 <span class="cnt" id="repCnt"></span></h2>
+    <div class="desc">手机端上报的焊接工作记录。可按来源/人名/日期筛选查看历史、看明细、导出。</div>
+    <div class="tools">
+      <select id="repSource" style="width:auto">
+        <option value="local">本地库（实时上报）</option>
+        <option value="static">静态库（历史固化）</option>
+        <option value="all">全部（本地+静态）</option>
+      </select>
+      <input id="repFilterUser" placeholder="按人名筛选（管/焊/普）">
+      <input type="date" id="repFilterDate" style="width:auto;border:1px solid #ddd;border-radius:8px;padding:9px 12px">
+      <button class="btn gray" id="repFilterAll">全部</button>
+      <button class="btn" id="repExport">📥 导出 Excel</button>
+    </div>
+    <div class="tbl-wrap"><table id="repTable"></table></div>
+    <div class="btn-row" style="border-top:1px solid #eee;padding-top:14px;margin-top:14px">
+      <button class="btn green" id="repFreeze">📦 今天报表写入静态库</button>
+      <button class="btn" id="repClear" style="background:#f5222d">🗑️ 清除当天报表</button>
+      <span class="ver" id="repStaticInfo"></span>
+    </div>
+    <div class="status" id="repStatus"></div>
+  </div>
+
+  <!-- 报表明细弹窗 -->
+  <div id="repModal">
+    <div class="box">
+      <div class="mh"><h3 id="repModalTitle">报表明细</h3><button class="link" id="repModalClose" style="font-size:20px">✕</button></div>
+      <div class="mb" id="repModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 数据更新 -->
+  <div class="card">
+    <h2>📤 主数据更新</h2>
+    <div class="desc">拖拽新版 Excel 到下方，解析后点"发布到云端"。手机前台下次打开自动用新数据。</div>
+    <div class="drop-row" id="dropRow">
+      <div class="drop" data-name="pipeline"><div class="ic">🛢️</div><div class="nm">管线数据</div><div class="hint">管线.xlsx</div><input type="file" accept=".xlsx,.xls"></div>
+      <div class="drop" data-name="supports"><div class="ic">🔧</div><div class="nm">支架数据</div><div class="hint">支架.xlsx</div><input type="file" accept=".xlsx,.xls"></div>
+      <div class="drop" data-name="valves"><div class="ic">🚪</div><div class="nm">阀门数据</div><div class="hint">阀门数据库.xlsx</div><input type="file" accept=".xlsx,.xls"></div>
+    </div>
+    <div class="fileline" id="fileline"></div>
+    <div class="btn-row">
+      <button class="btn green" id="publishBtn">🚀 发布到云端</button>
+      <button class="btn gray" id="refreshVer">刷新版本</button>
+      <span class="ver" id="verInfo">版本加载中…</span>
+    </div>
+    <div class="status" id="pubStatus"></div>
+  </div>
+
+  <!-- 阀门录入 -->
+  <div class="card">
+    <h2>🚪 阀门录入汇总 <span class="cnt" id="vfCnt"></span></h2>
+    <div class="desc">手机端录入的焊口号 / 序列号 / 安装日期，按阀门数据库.xlsx 格式导出。</div>
+    <div class="tools">
+      <input id="vfSearch" placeholder="搜索阀门代码/序列号/焊口号">
+      <button class="btn" id="vfExport">📥 导出 Excel</button>
+    </div>
+    <div class="tbl-wrap"><table id="vfTable"></table></div>
+  </div>
+
+  <!-- 支架备注 -->
+  <div class="card">
+    <h2>🔧 支架备注汇总 <span class="cnt" id="supCnt"></span></h2>
+    <div class="desc">手机端写的支架备注，可导出 Excel。</div>
+    <div class="tools">
+      <input id="supSearch" placeholder="搜索支架号/备注内容">
+      <button class="btn" id="supExport">📥 导出 Excel</button>
+    </div>
+    <div class="tbl-wrap"><table id="supTable"></table></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="data/walltable.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
