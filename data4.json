@@ -1,65 +1,72 @@
 {
   "list": [
     {
-      "area": "11",
-      "total": 3876.5,
-      "welded": -13186.0,
-      "unwelded": 17008.5,
+      "area": "12600-14",
+      "total": 3444.25,
+      "welded": 3181.75,
+      "unwelded": 262.5,
       "note": ""
     },
     {
-      "area": "12",
-      "total": 3526.75,
-      "welded": 3526.75,
-      "unwelded": 0.0,
+      "area": "12600-19",
+      "total": 12503.0,
+      "welded": 10446.25,
+      "unwelded": 2056.75,
       "note": ""
     },
     {
-      "area": "13",
-      "total": 6088.5,
-      "welded": 6088.5,
-      "unwelded": 0.0,
+      "area": "12600-21",
+      "total": 6342.75,
+      "welded": 5433.25,
+      "unwelded": 909.5,
       "note": ""
     },
     {
-      "area": "15",
-      "total": 4313.25,
-      "welded": 4313.25,
-      "unwelded": -224.0,
-      "note": "消防224寸"
-    },
-    {
-      "area": "16",
-      "total": 809,
-      "welded": 809.0,
-      "unwelded": -222.0,
-      "note": "消防186寸"
-    },
-    {
-      "area": "20",
-      "total": 16528.5,
-      "welded": 16528.5,
-      "unwelded": -800.25,
-      "note": "消防800寸"
-    },
-    {
-      "area": "28",
-      "total": 668,
-      "welded": 668.0,
-      "unwelded": 0.0,
+      "area": "12600-23",
+      "total": 1666.5,
+      "welded": 1447.5,
+      "unwelded": 219.0,
       "note": ""
     },
     {
-      "area": "35",
-      "total": 232.5,
-      "welded": 232.5,
-      "unwelded": 0.0,
+      "area": "12600-25",
+      "total": 12670.25,
+      "welded": 10508.0,
+      "unwelded": 2162.25,
+      "note": ""
+    },
+    {
+      "area": "12600-29",
+      "total": 7378.5,
+      "welded": 7025.75,
+      "unwelded": 352.75,
+      "note": ""
+    },
+    {
+      "area": "12600-38",
+      "total": 10141.5,
+      "welded": 9764.0,
+      "unwelded": 377.5,
+      "note": ""
+    },
+    {
+      "area": "13240-11",
+      "total": 12617.0,
+      "welded": 5373.0,
+      "unwelded": 7244.0,
+      "note": ""
+    },
+    {
+      "area": "13260-11",
+      "total": 25579.0,
+      "welded": 15760.5,
+      "unwelded": 9818.5,
       "note": ""
     }
   ],
   "summary": {
-    "total": 36043.0,
-    "welded": 18980.5,
-    "unwelded": 15762.25
+    "total": 92342.75,
+    "welded": 68940.0,
+    "unwelded": 23402.75
   }
 }
