@@ -1,8 +1,8 @@
 {
-    "version": "Z2.2.9",
-    "code": 22,
+    "version": "Z2.3.0",
+    "code": 23,
     "date": "2026-12-09",
-    "log": "更换应用图标（清新职业女性形象）；保留自动更新提醒、委托/报工作量、云同步",
+    "log": "报工作量完整版：施工人员+当天汇总+焊口明细卡片(17字段可搜索下拉，数据取自你的台账)+总备注+草稿/上传",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
