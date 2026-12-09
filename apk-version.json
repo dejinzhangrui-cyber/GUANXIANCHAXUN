@@ -1,8 +1,8 @@
 {
-    "version": "Z2.2.8",
-    "code": 21,
+    "version": "Z2.2.9",
+    "code": 22,
     "date": "2026-12-09",
-    "log": "新增APP自动更新提醒（发现新版弹窗，一键下载）；保留委托/报工作量、云同步",
+    "log": "更换应用图标（清新职业女性形象）；保留自动更新提醒、委托/报工作量、云同步",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
