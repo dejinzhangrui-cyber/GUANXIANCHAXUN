@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.7",
-    "code": 32,
+    "version": "Z2.6.0",
+    "code": 33,
     "date": "2026-12-10",
-    "log": "委托单接入桌面 commission.json 静态库，手机可直接查看桌面导入的 783 条委托",
+    "log": "委托页补齐桌面管理能力：编辑字段/新增行/标返修/删除/导出未返修",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
