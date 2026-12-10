@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.5",
-    "code": 30,
+    "version": "Z2.5.6",
+    "code": 31,
     "date": "2026-12-10",
-    "log": "新增返修台账查询：桌面EXE导入后一键推送，手机底部「返修」Tab可搜同一份数据",
+    "log": "返修台账并入委托单→RT返修页，与云委托单一起显示（撤掉独立返修Tab）",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
