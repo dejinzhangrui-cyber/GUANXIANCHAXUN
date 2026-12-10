@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.2",
-    "code": 27,
+    "version": "Z2.5.3",
+    "code": 28,
     "date": "2026-12-10",
-    "log": "报工作量：页码、焊口号改为可直接手输（带候选提示，不再强制选择）",
+    "log": "报工作量：页码、焊口号改为纯手输文本框，无候选提示、不强制选择",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
