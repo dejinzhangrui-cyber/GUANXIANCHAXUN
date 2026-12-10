@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.1",
-    "code": 26,
+    "version": "Z2.5.2",
+    "code": 27,
     "date": "2026-12-10",
-    "log": "修复报工作量字段无法录入：选择弹层调用错误导致点击无反应，现已可正常选择/自定义输入并保存草稿",
+    "log": "报工作量：页码、焊口号改为可直接手输（带候选提示，不再强制选择）",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
