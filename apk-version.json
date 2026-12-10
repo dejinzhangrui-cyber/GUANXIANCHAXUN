@@ -1,8 +1,8 @@
 {
-    "version": "Z2.3.0",
-    "code": 23,
-    "date": "2026-12-09",
-    "log": "报工作量完整版：施工人员+当天汇总+焊口明细卡片(17字段可搜索下拉，数据取自你的台账)+总备注+草稿/上传",
+    "version": "Z2.4.0",
+    "code": 24,
+    "date": "2026-12-10",
+    "log": "新增本地图纸搜索：图纸解压到手机一次，APP内按图纸号搜索并直接打开PDF（不上传云端、不耗流量）；保留报工作量完整版",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
