@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.0",
-    "code": 25,
+    "version": "Z2.5.1",
+    "code": 26,
     "date": "2026-12-10",
-    "log": "修复手机报送404：动态接口(报送/委托/备注/账号)改走桥接通道，不再误打到CDN静态服务器",
+    "log": "修复报工作量字段无法录入：选择弹层调用错误导致点击无反应，现已可正常选择/自定义输入并保存草稿",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
