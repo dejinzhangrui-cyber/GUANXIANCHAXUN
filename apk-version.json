@@ -1,8 +1,8 @@
 {
-    "version": "Z2.4.0",
-    "code": 24,
+    "version": "Z2.5.0",
+    "code": 25,
     "date": "2026-12-10",
-    "log": "新增本地图纸搜索：图纸解压到手机一次，APP内按图纸号搜索并直接打开PDF（不上传云端、不耗流量）；保留报工作量完整版",
+    "log": "修复手机报送404：动态接口(报送/委托/备注/账号)改走桥接通道，不再误打到CDN静态服务器",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
