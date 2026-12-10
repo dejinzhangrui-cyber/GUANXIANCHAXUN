@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.3",
-    "code": 28,
+    "version": "Z2.5.4",
+    "code": 29,
     "date": "2026-12-10",
-    "log": "报工作量：页码、焊口号改为纯手输文本框，无候选提示、不强制选择",
+    "log": "APK内置完整台账快照，登录/首次启动即见数据，不再等待下载9MB；后台仍自动检查更新",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
