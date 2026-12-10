@@ -1,8 +1,8 @@
 {
-    "version": "Z2.5.6",
-    "code": 31,
+    "version": "Z2.5.7",
+    "code": 32,
     "date": "2026-12-10",
-    "log": "返修台账并入委托单→RT返修页，与云委托单一起显示（撤掉独立返修Tab）",
+    "log": "委托单接入桌面 commission.json 静态库，手机可直接查看桌面导入的 783 条委托",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
