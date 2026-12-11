@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.13",
-    "code": 46,
+    "version": "Z2.6.14",
+    "code": 47,
     "date": "2026-12-11",
-    "log": "恢复GitHub通道：改用系统授权的长期token，彻底免生成；EdgeOne中转已部署为备胎",
+    "log": "换永久token：Contents读写、永不过期，恢复手机备注与账号同步",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
