@@ -83,6 +83,15 @@ export async function onRequest(context) {
     }
   }
 
+  if (url.pathname.indexOf('/debug') !== -1) {
+    var dbg = {};
+    Object.keys(env || {}).forEach(function (k) {
+      var v = env[k];
+      dbg[k] = (v && typeof v.get === 'function' && typeof v.put === 'function') ? 'KV' : typeof v;
+    });
+    return json({ ok: true, envKeys: dbg, foundKV: !!kv });
+  }
+
   if (url.pathname === '/' || url.pathname === '/health' || url.pathname.indexOf('/api/health') !== -1) {
     return json({ ok: true, service: 'pipe-sync', kv: !!kv, ts: Date.now() });
   }
