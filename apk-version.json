@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.3",
-    "code": 36,
+    "version": "Z2.6.4",
+    "code": 37,
     "date": "2026-12-11",
-    "log": "启动秒开：静态数据全部本地直读；去掉无plus环境8秒空等与串行延迟；数据仍在后台静默同步",
+    "log": "版本号自动更新：一处配置自动生成并同步全部版本信息，打包上线一次完成",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
