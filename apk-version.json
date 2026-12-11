@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.4",
-    "code": 37,
+    "version": "Z2.6.5",
+    "code": 38,
     "date": "2026-12-11",
-    "log": "版本号自动更新：一处配置自动生成并同步全部版本信息，打包上线一次完成",
+    "log": "委托未返修入口可输入返修人姓名，确认后标为已返修并自动标注日期",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
