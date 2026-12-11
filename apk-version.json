@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.15",
-    "code": 48,
+    "version": "Z2.6.17",
+    "code": 50,
     "date": "2026-12-11",
-    "log": "token加密存储：仓库内无明文，避免GitHub扫描吊销，恢复同步",
+    "log": "修复手机报表上传：施工区域/焊工/普工取值id缺失导致提示请填写施工区域无法上传",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
