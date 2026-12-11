@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.10",
-    "code": 43,
+    "version": "Z2.6.11",
+    "code": 44,
     "date": "2026-12-11",
-    "log": "全面切换GitHub通道：弃用欠费CloudBase，动态数据改走仓库notes.json，桌面手机双向实时同步",
+    "log": "修复GitHub写入token：换成有效fine-grained token，恢复桌面与手机账号同步",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
