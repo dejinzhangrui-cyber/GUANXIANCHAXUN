@@ -33,17 +33,34 @@ function findKV(env) {
   return null;
 }
 
-// 按 key 时间戳合并，避免两端并发写互相覆盖
+// 按 key 时间戳合并，避免两端并发写互相覆盖。
+// 删除 = ts 有更新时间但 notes 里没有该 key（两端 jdel 都是这么做的）：
+// 服务端必须真的删掉，并保留删除时间戳，否则旧值会被其它端的旧缓存复活。
 function mergeNotes(cur, incoming) {
   var notes = Object.assign({}, (cur && cur.notes) || {});
   var ts = Object.assign({}, (cur && cur.ts) || {});
   var incNotes = (incoming && incoming.notes) || {};
   var incTs = (incoming && incoming.ts) || {};
-  Object.keys(incNotes).forEach(function (k) {
-    var t = Number(incTs[k] || 0);
-    if (t >= Number(ts[k] || 0) && incNotes[k] !== '' && incNotes[k] != null) {
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var keys = {};
+  Object.keys(incTs).forEach(function (k) { keys[k] = 1; });
+  Object.keys(incNotes).forEach(function (k) { keys[k] = 1; });
+  Object.keys(keys).forEach(function (k) {
+    var incT = Number(incTs[k] || 0);
+    var curT = Number(ts[k] || 0);
+    var hasVal = has(incNotes, k) && incNotes[k] !== '' && incNotes[k] != null;
+    if (has(incTs, k) && incT > curT) {
+      if (hasVal) {
+        notes[k] = incNotes[k];
+        ts[k] = incT;
+      } else {
+        delete notes[k];
+        ts[k] = incT;   // 墓碑：保留删除时间，阻止旧缓存写回
+      }
+    } else if (!has(incTs, k) && hasVal && !has(notes, k)) {
+      // 兼容只发 notes 不带 ts 的老客户端
       notes[k] = incNotes[k];
-      ts[k] = t;
+      ts[k] = curT || Date.now();
     }
   });
   return { notes: notes, ts: ts, updatedBy: (incoming && incoming.updatedBy) || 'sync', serverTs: Date.now() };
@@ -67,6 +84,7 @@ export async function onRequest(context) {
       try {
         var raw = await kv.get('data');
         var obj = raw ? JSON.parse(raw) : { notes: {}, ts: {}, updatedBy: '' };
+        obj.fn = 'del-v2';   // 部署版本号：用于验证新函数已生效
         return json(obj, { 'Cache-Control': 'no-store' });
       } catch (e) {
         return json({ error: String(e) }, { status: 500 });
@@ -96,8 +114,10 @@ export async function onRequest(context) {
   }
 
   if (url.pathname === '/' || url.pathname === '/health' || url.pathname.indexOf('/api/health') !== -1) {
-    return json({ ok: true, service: 'pipe-sync', kv: !!kv, ts: Date.now() });
+    return json({ ok: true, service: 'pipe-sync', kv: !!kv, ts: Date.now(), fn: 'del-v2' });
   }
 
   return json({ error: 'not found' }, { status: 404 });
 }
+
+// redeploy to pick up MY_KV binding (global region)
