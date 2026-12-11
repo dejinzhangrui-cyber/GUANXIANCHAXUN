@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.9",
-    "code": 42,
+    "version": "Z2.6.10",
+    "code": 43,
     "date": "2026-12-11",
-    "log": "账号管理照参考版EXE重做：超管专属、卡片式账号列表(账号/姓名/角色/状态/最后登录)、新增/修改/改角色/禁用启用/重置密码/删除全套操作",
+    "log": "全面切换GitHub通道：弃用欠费CloudBase，动态数据改走仓库notes.json，桌面手机双向实时同步",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
