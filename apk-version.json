@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.1",
-    "code": 34,
+    "version": "Z2.6.2",
+    "code": 35,
     "date": "2026-12-11",
-    "log": "修复数据同步后页面弹回第一页：记住并恢复当前页，合并重复同步定时器降频",
+    "log": "修复壁厚/弯头数据：补全SCH5S等壁厚值，修复库加载通道(线上+本地兜底+同步)",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
