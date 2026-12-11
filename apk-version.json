@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.0",
-    "code": 33,
-    "date": "2026-12-10",
-    "log": "委托页补齐桌面管理能力：编辑字段/新增行/标返修/删除/导出未返修",
+    "version": "Z2.6.1",
+    "code": 34,
+    "date": "2026-12-11",
+    "log": "修复数据同步后页面弹回第一页：记住并恢复当前页，合并重复同步定时器降频",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
