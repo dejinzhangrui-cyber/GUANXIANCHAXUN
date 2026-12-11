@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.6",
-    "code": 39,
+    "version": "Z2.6.7",
+    "code": 40,
     "date": "2026-12-11",
-    "log": "委托卡片去掉点口/编辑/删除按钮，只保留未返修入口，与参考版一致",
+    "log": "委托页对齐参考版：顶部份数+多选打印+刷新，卡片分区配色，RT返修也能标已返修",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
