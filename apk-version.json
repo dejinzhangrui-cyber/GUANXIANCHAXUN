@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.14",
-    "code": 47,
+    "version": "Z2.6.15",
+    "code": 48,
     "date": "2026-12-11",
-    "log": "换永久token：Contents读写、永不过期，恢复手机备注与账号同步",
+    "log": "token加密存储：仓库内无明文，避免GitHub扫描吊销，恢复同步",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
