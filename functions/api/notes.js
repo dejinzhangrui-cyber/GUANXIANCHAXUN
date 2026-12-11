@@ -15,17 +15,20 @@ function json(obj, extra) {
   });
 }
 
-// 自动找到绑定的 KV 命名空间（绑定到项目时的变量名随意）
+// 自动找到绑定的 KV 命名空间
+// EdgeOne Pages 把 KV 绑定作为全局常量注入（变量名 = 绑定时填的），
+// 部分版本也放进 context.env，两种都兼容。
 function findKV(env) {
-  var names = ['NOTES', 'NOTES_KV', 'MY_KV', 'KV'];
-  for (var i = 0; i < names.length; i++) {
-    var kv = env && env[names[i]];
+  var candidates = [];
+  // 全局变量（EdgeOne 官方模板用法）
+  ['MY_KV', 'NOTES', 'NOTES_KV', 'KV', 'my_kv'].forEach(function (n) {
+    try { if (typeof globalThis[n] !== 'undefined') candidates.push(globalThis[n]); } catch (e) {}
+  });
+  // context.env
+  Object.keys(env || {}).forEach(function (k) { candidates.push(env[k]); });
+  for (var i = 0; i < candidates.length; i++) {
+    var kv = candidates[i];
     if (kv && typeof kv.get === 'function' && typeof kv.put === 'function') return kv;
-  }
-  var keys = Object.keys(env || {});
-  for (var j = 0; j < keys.length; j++) {
-    var k = env[keys[j]];
-    if (k && typeof k.get === 'function' && typeof k.put === 'function') return k;
   }
   return null;
 }
