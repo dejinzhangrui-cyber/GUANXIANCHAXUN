@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.2",
-    "code": 35,
+    "version": "Z2.6.3",
+    "code": 36,
     "date": "2026-12-11",
-    "log": "修复壁厚/弯头数据：补全SCH5S等壁厚值，修复库加载通道(线上+本地兜底+同步)",
+    "log": "启动秒开：静态数据全部本地直读；去掉无plus环境8秒空等与串行延迟；数据仍在后台静默同步",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
