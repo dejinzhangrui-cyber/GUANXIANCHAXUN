@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.7",
-    "code": 40,
+    "version": "Z2.6.8",
+    "code": 41,
     "date": "2026-12-11",
-    "log": "委托页对齐参考版：顶部份数+多选打印+刷新，卡片分区配色，RT返修也能标已返修",
+    "log": "修复桌面/手机账号管理：补齐新增/列表/改角色/禁用/重置密码/改信息/删除全部接口，账号补id与旧数据兼容",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
