@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.18",
-    "code": 51,
+    "version": "Z2.6.19",
+    "code": 52,
     "date": "2026-12-12",
-    "log": "手机端账号管理密码框输入修复：登录/新增/重置密码框补 autocomplete，全局补 user-select:text，移动端可正常输入",
+    "log": "手机端委托单管理对齐桌面版：统计栏(共X/已点/未点/待返修)、日期点口返修三下拉筛选、卡片补点口人返修历史来源字段、分页",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
