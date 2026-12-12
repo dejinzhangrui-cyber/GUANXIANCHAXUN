@@ -2,71 +2,71 @@
   "list": [
     {
       "area": "12600-14",
-      "total": 3205.75,
+      "total": 3444.25,
       "welded": 3205.75,
-      "unwelded": 0.0,
+      "unwelded": 238.5,
       "note": ""
     },
     {
       "area": "12600-19",
-      "total": 10499.25,
+      "total": 12513.5,
       "welded": 10499.25,
-      "unwelded": 0.0,
+      "unwelded": 2014.25,
       "note": ""
     },
     {
       "area": "12600-21",
-      "total": 5466.25,
+      "total": 6352.75,
       "welded": 5466.25,
-      "unwelded": 0.0,
+      "unwelded": 886.5,
       "note": ""
     },
     {
       "area": "12600-23",
-      "total": 1447.5,
+      "total": 1666.5,
       "welded": 1447.5,
-      "unwelded": 0.0,
+      "unwelded": 219.0,
       "note": ""
     },
     {
       "area": "12600-25",
-      "total": 10513.0,
+      "total": 12672.25,
       "welded": 10513.0,
-      "unwelded": 0.0,
+      "unwelded": 2159.25,
       "note": ""
     },
     {
       "area": "12600-29",
-      "total": 7043.75,
+      "total": 7378.5,
       "welded": 7043.75,
-      "unwelded": 0.0,
+      "unwelded": 334.75,
       "note": ""
     },
     {
       "area": "12600-38",
-      "total": 9766.0,
+      "total": 10141.5,
       "welded": 9766.0,
-      "unwelded": 0.0,
+      "unwelded": 375.5,
       "note": ""
     },
     {
       "area": "13240-11",
-      "total": 5373.0,
+      "total": 12617.0,
       "welded": 5373.0,
-      "unwelded": 0.0,
+      "unwelded": 7244.0,
       "note": ""
     },
     {
       "area": "13260-11",
-      "total": 14764.25,
+      "total": 19706.5,
       "welded": 14764.25,
-      "unwelded": 0.0,
+      "unwelded": 4942.25,
       "note": ""
     }
   ],
   "summary": {
-    "total": 68078.75,
+    "total": 86492.75,
     "welded": 68078.75,
-    "unwelded": 0.0
+    "unwelded": 18414.0
   }
 }
