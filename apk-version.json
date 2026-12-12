@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.20",
-    "code": 53,
+    "version": "Z2.6.21",
+    "code": 54,
     "date": "2026-12-12",
-    "log": "回退手机端委托页改动（恢复原委托页，改桌面端）",
+    "log": "全通道体检修复：点口英文字段桌面可识别、report-delete/clear后端补齐、report-list双端格式统一、静态数据双源竞速防jsDelivr旧缓存",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
