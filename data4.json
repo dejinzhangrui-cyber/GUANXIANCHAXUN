@@ -2,71 +2,71 @@
   "list": [
     {
       "area": "12600-14",
-      "total": 3444.25,
-      "welded": 3181.75,
-      "unwelded": 262.5,
+      "total": 3205.75,
+      "welded": 3205.75,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "12600-19",
-      "total": 12503.0,
-      "welded": 10446.25,
-      "unwelded": 2056.75,
+      "total": 10499.25,
+      "welded": 10499.25,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "12600-21",
-      "total": 6342.75,
-      "welded": 5433.25,
-      "unwelded": 909.5,
+      "total": 5466.25,
+      "welded": 5466.25,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "12600-23",
-      "total": 1666.5,
+      "total": 1447.5,
       "welded": 1447.5,
-      "unwelded": 219.0,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "12600-25",
-      "total": 12670.25,
-      "welded": 10508.0,
-      "unwelded": 2162.25,
+      "total": 10513.0,
+      "welded": 10513.0,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "12600-29",
-      "total": 7378.5,
-      "welded": 7025.75,
-      "unwelded": 352.75,
+      "total": 7043.75,
+      "welded": 7043.75,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "12600-38",
-      "total": 10141.5,
-      "welded": 9764.0,
-      "unwelded": 377.5,
+      "total": 9766.0,
+      "welded": 9766.0,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "13240-11",
-      "total": 12617.0,
+      "total": 5373.0,
       "welded": 5373.0,
-      "unwelded": 7244.0,
+      "unwelded": 0.0,
       "note": ""
     },
     {
       "area": "13260-11",
-      "total": 25579.0,
-      "welded": 15760.5,
-      "unwelded": 9818.5,
+      "total": 14764.25,
+      "welded": 14764.25,
+      "unwelded": 0.0,
       "note": ""
     }
   ],
   "summary": {
-    "total": 92342.75,
-    "welded": 68940.0,
-    "unwelded": 23402.75
+    "total": 68078.75,
+    "welded": 68078.75,
+    "unwelded": 0.0
   }
 }

@@ -211,16 +211,6 @@
     },
     {
         "subItem": "12600-14-3312",
-        "isoNo": "GCC-DLM-DDD-12600-14-3312-TKM-ISO-00010",
-        "version": "3",
-        "lineNo": "3312/552-HS-0057",
-        "welds": "",
-        "brackets": "12600-14-SUP-30139 12600-14-SUP-30140 12600-14-SUP-30141 12600-14-SUP-30142 12600-14-SUP-30194",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-14-3312",
         "isoNo": "GCC-DLM-DDD-12600-14-3312-TKM-ISO-00012",
         "version": "5",
         "lineNo": "3312/552-LC-0050",
@@ -384,7 +374,7 @@
         "isoNo": "GCC-DLM-DDD-12600-14-3312-TKM-ISO-00004",
         "version": "2",
         "lineNo": "3312/558-FL-0010",
-        "welds": "F01 S02 F03 S04 S05 S06 S07 F09",
+        "welds": "F01 S02 F03 S04 S05 S06 S07 F08 F09",
         "brackets": "12600-14-SUP-00150 12600-14-SUP-30143 12600-14-SUP-30170 12600-14-SUP-30171 12600-14-SUP-30172 12600-14-SUP-30173 12600-14-SUP-30174 12600-14-SUP-30175 12600-14-SUP-30176",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -671,31 +661,11 @@
     },
     {
         "subItem": "12600-14-3313",
-        "isoNo": "GCC-DLM-DDD-12600-14-3313-TKM-ISO-00007",
-        "version": "2",
-        "lineNo": "3313/551-H-0117",
-        "welds": "",
-        "brackets": "12600-14-SUP-00016 12600-14-SUP-00023 12600-14-SUP-00024 12600-14-SUP-00025 12600-14-SUP-00026 12600-14-SUP-00027 12600-14-SUP-08044 12600-14-SUP-30018 12600-14-SUP-30028 12600-14-SUP-50001 12600-14-SUP-50110 12600-14-SUP-50113 12600-14-SUP-50117 12600-14-SUP-70067 12600-14-SUP-70085 12600-38-SUP-00123 12600-38-SUP-00124 12600-38-SUP-00128 12600-38-SUP-00130 12600-38-SUP-00269 12600-38-SUP-00270 12600-38-SUP-00299 12600-38-SUP-00302 12600-38-SUP-30054",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-14-3313",
         "isoNo": "GCC-DLM-DDD-12600-14-3313-TKM-ISO-00025",
         "version": "2",
         "lineNo": "3313/551-OLY-0181",
         "welds": "S01 S02 F03 F04 F05",
         "brackets": "12600-14-SUP-30167 12600-14-SUP-50007 12600-14-SUP-50008 12600-14-SUP-50010 12600-14-SUP-50047 12600-14-SUP-50050 12600-14-SUP-50052 12600-14-SUP-50091 12600-14-SUP-50092 12600-14-SUP-50093 12600-14-SUP-50143 12600-14-SUP-50144 12600-14-SUP-50145 12600-14-SUP-50146 12600-14-SUP-50147 12600-14-SUP-50148 12600-14-SUP-51008 12600-14-SUP-51009 12600-14-SUP-70087",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-14-3313",
-        "isoNo": "GCC-DLM-DDD-12600-14-3313-TKM-ISO-00027",
-        "version": "5",
-        "lineNo": "3313/551-P20-0116",
-        "welds": "",
-        "brackets": "12600-14-SUP-50004 12600-14-SUP-50005 12600-14-SUP-50006 12600-14-SUP-50009 12600-14-SUP-50018 12600-14-SUP-50038 12600-14-SUP-50049 12600-14-SUP-50051 12600-38-SUP-00309 12600-38-SUP-00341 12600-38-SUP-50004 12600-38-SUP-50005",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -1074,7 +1044,7 @@
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00111",
         "version": "3",
         "lineNo": "3313-554-CWR-0037",
-        "welds": "F01 S02 S03 S06 S07 S10 F11 S12 S13 S14 F15 S16 S17 S18 S19 S20 S21 S22 S23",
+        "welds": "F01 S02 S03 F04 S05 S06 S07 S10 F11 S12 S13 S14 F15 S16 S17 S18 S19 S20 S21 S22 S23",
         "brackets": "12600-19-SUP-00281 12600-19-SUP-00284 12600-19-SUP-00406 12600-19-SUP-00407 12600-19-SUP-00408 12600-19-SUP-00411 12600-19-SUP-00412 12600-19-SUP-00951 12600-19-SUP-00952 12600-19-SUP-00953",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -1104,7 +1074,7 @@
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00110",
         "version": "3",
         "lineNo": "3313-554-CWS-0037",
-        "welds": "F01 S02 S03 F04 S05 S06 S07 S08 F09 S10 S11 F12 S15 S16 S19 S20 S21 S22 S23",
+        "welds": "F01 S02 S03 F04 S05 S06 S07 S08 F09 S10 S11 F12 S15 S16 F17 S18 S19 S20 S21 S22 S23",
         "brackets": "12600-19-SUP-00274 12600-19-SUP-00277 12600-19-SUP-00409 12600-19-SUP-00410 12600-19-SUP-00950",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -1136,26 +1106,6 @@
         "lineNo": "3313-554-UW-0270",
         "welds": "F01 S02 S03 S04 S05 F06 S07 S08 S09 S10 S32 S33 F11 S12 S13 S14 S15 F16 S17 S18 S19 F20 S21 S22 F23",
         "brackets": "12600-19-SUP-00347 12600-19-SUP-00354 12600-19-SUP-00360 12600-19-SUP-00369 12600-19-SUP-00381 12600-19-SUP-00390 12600-19-SUP-01072 12600-19-SUP-30011",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00088",
-        "version": "2",
-        "lineNo": "3313-554-UW-0313",
-        "welds": "",
-        "brackets": "12600-19-SUP-00176 12600-19-SUP-00324 12600-19-SUP-00331 12600-19-SUP-00332 12600-19-SUP-00333 12600-19-SUP-00342 12600-19-SUP-00461 12600-19-SUP-00524",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00089",
-        "version": "4",
-        "lineNo": "3313-554-UW-0314",
-        "welds": "",
-        "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -1321,16 +1271,6 @@
     },
     {
         "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00122",
-        "version": "1",
-        "lineNo": "3313-555-LI-0337",
-        "welds": "",
-        "brackets": "12600-19-SUP-00789 12600-19-SUP-00790 12600-19-SUP-00816",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00083",
         "version": "2",
         "lineNo": "3313-555-PA-0270",
@@ -1376,26 +1316,6 @@
         "lineNo": "3313-556-CD-0025",
         "welds": "F01 S02 S03 S04",
         "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00001",
-        "version": "1",
-        "lineNo": "3313-556-CD-0296",
-        "welds": "",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00002",
-        "version": "2",
-        "lineNo": "3313-556-CD-0297",
-        "welds": "",
-        "brackets": "12600-19-SUP-00435 12600-19-SUP-00436",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -1616,16 +1536,6 @@
         "lineNo": "3313-566-ATM-0040",
         "welds": "S02 S03 S04 S05 S12 S13 S20 S21 S22 S23",
         "brackets": "12600-19-SUP-00612 12600-19-SUP-00613 12600-19-SUP-00794 12600-19-SUP-00865 12600-19-SUP-00986 12600-19-SUP-01211 12600-19-SUP-01214 12600-19-SUP-01216 12600-19-SUP-01218 12600-19-SUP-01220 12600-19-SUP-01222 12600-19-SUP-01224 12600-19-SUP-01242",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00022",
-        "version": "2",
-        "lineNo": "3313-566-ATM-0041",
-        "welds": "",
-        "brackets": "12600-19-3313-SPS-00044 12600-19-SUP-00614 12600-19-SUP-00616 12600-19-SUP-00862 12600-19-SUP-01200 12600-19-SUP-01201 12600-19-SUP-01203 12600-19-SUP-01205 12600-19-SUP-01207 12600-19-SUP-01237 12600-19-SUP-01245 12600-19-SUP-01247",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -2191,16 +2101,6 @@
     },
     {
         "subItem": "12600-19-3313",
-        "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00115",
-        "version": "1",
-        "lineNo": "3313-566-P84-0308",
-        "welds": "",
-        "brackets": "12600-19-SUP-00856 12600-19-SUP-00857",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-19-3313",
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00128",
         "version": "3",
         "lineNo": "3313-566-P84-0309",
@@ -2344,7 +2244,7 @@
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00099",
         "version": "2",
         "lineNo": "3313/566-P82-0305",
-        "welds": "S01 S02 S03 S04 S05 F06 S07 S08 S09 F10 S11 S12 S13 F14 S15 S31",
+        "welds": "S01 S02 S03 S04 S05 F06 S07 S08 S09 F10 S11 S12 S13 F14 S15 F24 S25 S26 S28 S29 S31",
         "brackets": "12600-19-SUP-00485 12600-19-SUP-00494 12600-19-SUP-00608 12600-19-SUP-00637 12600-19-SUP-00719 12600-19-SUP-00720 12600-19-SUP-00721 12600-19-SUP-00722 12600-19-SUP-00723 12600-19-SUP-00724 12600-19-SUP-00726 12600-19-SUP-00727 12600-19-SUP-00728 12600-19-SUP-00729",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -2354,7 +2254,7 @@
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00100",
         "version": "3",
         "lineNo": "3313/566-P82-0306",
-        "welds": "S15 S18 F19 S20 F21 S22 S23 S24 S25 S01 S02 S03 S03CW S04 S05 S06 F07 S07A S08 S09 S09CW S10 S10CW F11 S12",
+        "welds": "S14 S15 S18 F19 S20 F21 S22 S23 S24 S25 S26 S27 S01 S02 S03 S03CW S04 S05 S06 F07 S07A S08 S09 S09CW S10 S10CW F11 S12",
         "brackets": "12600-19-SUP-00173 12600-19-SUP-00491 12600-19-SUP-00492 12600-19-SUP-00673 12600-19-SUP-00674 12600-19-SUP-00675 12600-19-SUP-00676 12600-19-SUP-00677 12600-19-SUP-00678 12600-19-SUP-00679 12600-19-SUP-00680 12600-19-SUP-00681 12600-19-SUP-00717 12600-19-SUP-00718",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -2364,7 +2264,7 @@
         "isoNo": "GCC-DLM-DDD-12600-19-3313-TKM-ISO-00101",
         "version": "3",
         "lineNo": "3313/566-P82-0307",
-        "welds": "S01 S02 S03 S04 S05 S06 S07 F08 S09 S10 S11 S12 F17 S18 S20 S22 S23 S24 S25 S26 S27",
+        "welds": "S01 S02 S03 S04 S05 S06 S07 F08 S09 S10 S11 S12 S14 S15 S16 F17 S18 S20 F21 S22 S23 S24 S25 S26 S27",
         "brackets": "12600-19-SUP-00117 12600-19-SUP-00493 12600-19-SUP-00682 12600-19-SUP-00683 12600-19-SUP-00684 12600-19-SUP-00685 12600-19-SUP-00686 12600-19-SUP-00687 12600-19-SUP-00688 12600-19-SUP-00689 12600-19-SUP-00690 12600-19-SUP-00691 12600-19-SUP-00692",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -2374,7 +2274,7 @@
         "isoNo": "GCC-PELAO-DLM-18146SBWPR02-F05-00213",
         "version": "0",
         "lineNo": "566-CL-0500-50-ACB2B02SN59-HE",
-        "welds": "F06 F03 F04 F05 F06 F01 F01 F02 F03 F06 F04 F05 F03 F04 F05 F06 F04 F05 F06 F07 F04 F05 F06 F07 F01 F02 F04 F05 F06 F07 F01 F03 F04 F05 F06 F01 F02 F03 F01 F02 F03 F02 F03 F05 F06 F07 F01 F02 F03 F04 F05 F06 F02 F03 F02 F03",
+        "welds": "F01 F02 F03 F04 F05 F06 F03 F04 F05 F06 F01 F01 F02 F02 F03 F04 F05 F01 F03 F06 F04 F05 F01 F03 F04 F05 F06 F04 F05 F06 F07 F04 F05 F06 F07 F01 F02 F03 F04 F05 F06 F07 F01 F02 F03 F04 F05 F06 F01 F02 F03 F01 F02 F03 F02 F03 F05 F06 F07 F01 F02 F03 F04 F05 F06 F01 F02 F03 F01 F02 F03",
         "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -2394,7 +2294,7 @@
         "isoNo": "GCC-DLM-DDD-12600-21-3310-PT3-ISO-30001",
         "version": "1",
         "lineNo": "3310-532-FW-0404",
-        "welds": "S02 S03 S07 S08 S12 S13 S14 S15 S16 S17 S18 S43 S21 S28 S29 S33 S34 S35 S36 S37 S38 S39",
+        "welds": "S02 S03 S07 S08 S12 S13 S14 S15 S16 S17 S18 S43 S21 S22 S23 S24 S25 S40 S28 S29 S33 S34 S35 S36 S37 S38 S39",
         "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -2531,16 +2431,6 @@
     },
     {
         "subItem": "12600-21-3310",
-        "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00142",
-        "version": "1",
-        "lineNo": "3310-555-PA-0013",
-        "welds": "",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-21-3310",
         "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00005",
         "version": "1",
         "lineNo": "3310-556-CD-0271",
@@ -2655,16 +2545,6 @@
         "version": "1",
         "lineNo": "3310-563-EH-0023",
         "welds": "S01 S02 S04 S05 S06",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-21-3310",
-        "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00001",
-        "version": "2",
-        "lineNo": "3310-563-EH-0024",
-        "welds": "",
         "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -3361,20 +3241,10 @@
     },
     {
         "subItem": "12600-21-3310",
-        "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00049",
-        "version": "1",
-        "lineNo": "3310/556-CD-0047",
-        "welds": "",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-21-3310",
         "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00004",
         "version": "2",
         "lineNo": "3310/556-CD-0145",
-        "welds": "S01 S04 S04CW S05 S05CW S06 F07 F08 F09 F10 S26 S30 S34 S38 S13 S15 S16 S19 S21 S22",
+        "welds": "S01 S04 S04CW S05 S05CW S06 F07 F08 F09 F10 S26 S30 S34 S38 S13 S13CW S14 S15 S15CW S16 S16CW S17 S18 S19 S19CW S20 S21 S22",
         "brackets": "12600-21-SUP-00176 12600-21-SUP-00240 12600-21-SUP-00259 12600-21-SUP-00260 12600-21-SUP-00261 12600-21-SUP-00262",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -3454,7 +3324,7 @@
         "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00040",
         "version": "2",
         "lineNo": "3310/558-FL-0067",
-        "welds": "S01 S03 S06 S07 S08 F09 F10 F11 F12 S13 S29 S31 S33 S35 S37 S39 S41 S42 S45 S14 S15 S20 S24 S27",
+        "welds": "S01 S03 S06 S07 S08 F09 F10 F11 F12 S13 S29 S31 S33 S35 S37 S39 S41 S42 S45 S14 S15 S20 S24 S24CW S27",
         "brackets": "12600-21-SUP-00263 12600-21-SUP-00264 12600-21-SUP-00265 12600-21-SUP-00266 12600-21-SUP-02004 12600-21-SUP-02005 12600-21-SUP-30167 12600-21-SUP-30169 12600-21-SUP-30170",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -3544,7 +3414,7 @@
         "isoNo": "GCC-DLM-DDD-12600-21-3310-TKM-ISO-00033",
         "version": "2",
         "lineNo": "3310/563-EH-0016",
-        "welds": "S01 S02 S03 F04 S05 F06 S07 S08 F09 S10 S10CW S11",
+        "welds": "S01 S02 S03 F04 S05 F06 S07 S08 F09 S10 S10CW S11 S11R",
         "brackets": "12600-21-SUP-00471 12600-21-SUP-00473 12600-21-SUP-50006 12600-21-SUP-50007",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -3701,16 +3571,6 @@
     },
     {
         "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00034",
-        "version": "3",
-        "lineNo": "3313-558-FL-0102",
-        "welds": "",
-        "brackets": "12600-23-SUP-00024 12600-23-SUP-00028 12600-23-SUP-00040 12600-23-SUP-00041 12600-23-SUP-00042 12600-23-SUP-00067 12600-23-SUP-00068 12600-23-SUP-00069 12600-23-SUP-00070 12600-23-SUP-00071 12600-23-SUP-00072 12600-23-SUP-00073 12600-23-SUP-00074 12600-23-SUP-00075 12600-23-SUP-00076 12600-23-SUP-00078 12600-23-SUP-00079 12600-23-SUP-00080 12600-23-SUP-00081 12600-23-SUP-00082 12600-23-SUP-00084 12600-23-SUP-00087 12600-23-SUP-00088 12600-23-SUP-00089 12600-23-SUP-00090 12600-23-SUP-00091 12600-23-SUP-00092 12600-23-SUP-00093 12600-38-SUP-00508",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
         "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00017",
         "version": "2",
         "lineNo": "3313-559-MFG-0018",
@@ -3745,16 +3605,6 @@
         "version": "1",
         "lineNo": "3313-587-FW-0203",
         "welds": "S07 S08",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-PT2-ISO-20004",
-        "version": "1",
-        "lineNo": "3313-587-FW-0204",
-        "welds": "",
         "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -3811,26 +3661,6 @@
     },
     {
         "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00014",
-        "version": "1",
-        "lineNo": "3313/555-LI-0172",
-        "welds": "",
-        "brackets": "12600-23-SUP-10001 12600-23-SUP-30055 12600-38-SUP-00262 12600-38-SUP-00800 12600-38-SUP-10013 12600-38-SUP-30002 12600-38-SUP-30012 12600-38-SUP-30013 12600-38-SUP-30067 12600-38-SUP-30068 12600-38-SUP-30069 12600-38-SUP-30070 12600-38-SUP-30071 12600-38-SUP-30072 12600-38-SUP-30073",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00015",
-        "version": "2",
-        "lineNo": "3313/555-LI-0208",
-        "welds": "",
-        "brackets": "12600-23-SUP-00027 12600-23-SUP-00029 12600-38-SUP-00074 12600-38-SUP-00103 12600-38-SUP-00117 12600-38-SUP-00150 12600-38-SUP-00217 12600-38-SUP-00220 12600-38-SUP-00236 12600-38-SUP-00237 12600-38-SUP-00238 12600-38-SUP-00239 12600-38-SUP-00241 12600-38-SUP-30005",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
         "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00032",
         "version": "4",
         "lineNo": "3313/555-PA-0008",
@@ -3856,16 +3686,6 @@
         "lineNo": "3313/566-P82-0031",
         "welds": "F01 S02 F03 S04 S05 S06 S06A S07 S08 S09",
         "brackets": "12600-14-SUP-00008 12600-14-SUP-00011 12600-14-SUP-30169 12600-23-SUP-00014 12600-23-SUP-00015 12600-23-SUP-00016 12600-23-SUP-00032 12600-23-SUP-00033 12600-23-SUP-00034 12600-38-SUP-00191 12600-38-SUP-00396 12600-38-SUP-00397 12600-38-SUP-00449 12600-38-SUP-00450 12600-38-SUP-00451 12600-38-SUP-00452 12600-38-SUP-00453",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00020",
-        "version": "2",
-        "lineNo": "3313/566-P82-0071",
-        "welds": "",
-        "brackets": "12600-23-SUP-00051 12600-23-SUP-00052 12600-23-SUP-00053 12600-23-SUP-00054 12600-29-SUP-00004 12600-29-SUP-00006 12600-29-SUP-00041 12600-29-SUP-00057 12600-29-SUP-30204 12600-38-SUP-00003 12600-38-SUP-00004 12600-38-SUP-00053 12600-38-SUP-00681 12600-38-SUP-00682 12600-38-SUP-07062 12600-38-SUP-07063",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -3921,16 +3741,6 @@
     },
     {
         "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00026",
-        "version": "1",
-        "lineNo": "3313/566-P82-0337",
-        "welds": "",
-        "brackets": "12600-23-SUP-00050 12600-38-SUP-00135 12600-38-SUP-00136 12600-38-SUP-00249 12600-38-SUP-00250 12600-38-SUP-00255 12600-38-SUP-00282 12600-38-SUP-00286 12600-38-SUP-00287 12600-38-SUP-00288",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
         "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00027",
         "version": "2",
         "lineNo": "3313/566-P82-0338",
@@ -3951,36 +3761,6 @@
     },
     {
         "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00029",
-        "version": "4",
-        "lineNo": "3313/566-P82-0383",
-        "welds": "",
-        "brackets": "12600-19-SUP-00203 12600-19-SUP-00214 12600-19-SUP-00217 12600-19-SUP-00222 12600-19-SUP-00265 12600-19-SUP-00267 12600-19-SUP-00320 12600-19-SUP-00805 12600-19-SUP-30002 12600-19-SUP-30003 12600-19-SUP-30004 12600-19-SUP-30005 12600-19-SUP-30007 12600-19-SUP-30008 12600-19-SUP-80015 12600-19-SUP-80020",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00030",
-        "version": "4",
-        "lineNo": "3313/566-P82-0389",
-        "welds": "",
-        "brackets": "12600-19-SUP-00044 12600-19-SUP-00051 12600-19-SUP-00108 12600-19-SUP-00144 12600-19-SUP-00228 12600-19-SUP-00240 12600-19-SUP-00270 12600-19-SUP-00271 12600-19-SUP-00806 12600-19-SUP-00808 12600-19-SUP-00809 12600-19-SUP-00810 12600-19-SUP-30094 12600-19-SUP-30096 12600-19-SUP-80017 12600-19-SUP-80018 12600-23-3313-SPS-00001 12600-23-3313-SPS-00002 12600-23-SUP-00021",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
-        "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00031",
-        "version": "2",
-        "lineNo": "3313/566-P82-0395",
-        "welds": "",
-        "brackets": "12600-19-SUP-00101 12600-19-SUP-00121 12600-19-SUP-00137 12600-19-SUP-00138 12600-19-SUP-00257 12600-19-SUP-01049 12600-19-SUP-08104 12600-19-SUP-80001 12600-19-SUP-80004",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-23-3313",
         "isoNo": "GCC-DLM-DDD-12600-23-3313-TKM-ISO-00018",
         "version": "1",
         "lineNo": "3313/567-OLY-0186",
@@ -3994,7 +3774,7 @@
         "isoNo": "GCC-DLM-DDD-12600-25-3312-PT3-ISO-30001",
         "version": "1",
         "lineNo": "3312-532-FW-0406",
-        "welds": "S02 S03 S07 S08 S13 S14 S16 S20 S21 S28A S28 S30",
+        "welds": "S02 S03 S07 S08 S13 S14 S16 S20 S21 S28A S28 S29 S30",
         "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -4281,16 +4061,6 @@
     },
     {
         "subItem": "12600-25-3312",
-        "isoNo": "GCC-DLM-DDD-12600-25-3312-TKM-ISO-00177",
-        "version": "0",
-        "lineNo": "3312-552-LSS-0340",
-        "welds": "",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-25-3312",
         "isoNo": "GCC-DLM-DDD-12600-25-3312-TKM-ISO-00072",
         "version": "1",
         "lineNo": "3312-552-MS-0058",
@@ -4306,16 +4076,6 @@
         "lineNo": "3312-552-MS-0080",
         "welds": "F01 S02 S03 S04 S05 S06 S09 S10 S11 S12",
         "brackets": "12600-25-SUP-00247 12600-25-SUP-00249 12600-25-SUP-05296 12600-25-SUP-05297",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-25-3312",
-        "isoNo": "GCC-DLM-DDD-12600-25-3312-TKM-ISO-00176",
-        "version": "0",
-        "lineNo": "3312-552-MS-0082",
-        "welds": "",
-        "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -4366,26 +4126,6 @@
         "lineNo": "3312-552-MSS-0071",
         "welds": "F01 S02 S02R S03 S03CW S04 F05",
         "brackets": "12600-14-SUP-00069 12600-14-SUP-00070 12600-14-SUP-00071 12600-14-SUP-00072 12600-14-SUP-00073 12600-14-SUP-00074 12600-14-SUP-00075 12600-14-SUP-00076 12600-14-SUP-00086 12600-14-SUP-00087 12600-14-SUP-00088 12600-25-SUP-00301 12600-25-SUP-00309",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-25-3312",
-        "isoNo": "GCC-DLM-DDD-12600-25-3312-TKM-ISO-00174",
-        "version": "0",
-        "lineNo": "3312-552-MSS-0080",
-        "welds": "",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-25-3312",
-        "isoNo": "GCC-DLM-DDD-12600-25-3312-TKM-ISO-00175",
-        "version": "0",
-        "lineNo": "3312-552-MSS-0081",
-        "welds": "",
-        "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
     },
@@ -5014,7 +4754,7 @@
         "isoNo": "GCC-DLM-DDD-12600-25-3312-TKM-ISO-00132",
         "version": "2",
         "lineNo": "3312/552-LC-0015",
-        "welds": "F01 S02 S03 S04 F05 S06 F07 S08 F09 S10 S11 S12 S13 S14 S15 F16 S17 S18 S19",
+        "welds": "F01 S02 S02RW S03 S04 F05 S06 F07 S08 F09 S10 S11 S12 S13 S14 S15 F16 S17 S18 S19",
         "brackets": "12600-25-SUP-00171 12600-25-SUP-00179 12600-25-SUP-00193 12600-25-SUP-00194 12600-25-SUP-00195 12600-25-SUP-00206 12600-25-SUP-00236 12600-25-SUP-30274",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -6624,7 +6364,7 @@
         "isoNo": "GCC-DLM-DDD-12600-29-3313-TKM-ISO-00052",
         "version": "1",
         "lineNo": "3313/566-P82-0069",
-        "welds": "S02 S03 S05 S07 S08",
+        "welds": "S01 S02 S03 S05 S07 S08",
         "brackets": "12600-29-SUP-00046",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -6644,7 +6384,7 @@
         "isoNo": "GCC-DLM-DDD-12600-29-3313-TKM-ISO-00056",
         "version": "2",
         "lineNo": "3313/566-P82-0335",
-        "welds": "S02 S04 S05 F08 S09 S12 S13 S14 F15 S16 S17 S18 F20 S21 S21CW S22 S22CW F23 S24 S25 S26 S27 F28 F29 S30",
+        "welds": "S01 S02 F03 S04 S05 F08 S09 S12 S13 S14 F15 S16 S17 S18 F20 S21 S21CW S22 S22CW F23 S24 S25 S26 S27 F28 F29 S30",
         "brackets": "12600-29-SUP-00011 12600-29-SUP-00013 12600-29-SUP-00017 12600-29-SUP-00018 12600-29-SUP-00019 12600-29-SUP-00026 12600-29-SUP-00027 12600-29-SUP-00028 12600-29-SUP-30228 12600-29-SUP-44050 12600-29-SUP-44051 12600-29-SUP-44052",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -7701,16 +7441,6 @@
     },
     {
         "subItem": "12600-38-3313",
-        "isoNo": "GCC-DLM-DDD-12600-38-3313-TKM-ISO-00117",
-        "version": "1",
-        "lineNo": "3313-566-V-014-XT",
-        "welds": "",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "12600-38-3313",
         "isoNo": "GCC-DLM-DDD-12600-38-3313-TKM-ISO-00066",
         "version": "1",
         "lineNo": "3313-567-OLY-0186",
@@ -7854,7 +7584,7 @@
         "isoNo": "GCC-DLM-DDD-12600-38-3313-TKM-ISO-00110",
         "version": "2",
         "lineNo": "3313/554-UW-0312",
-        "welds": "F01 S02 S03 S04 F05 S06 S07 F08 S09 S10 S11 S12 F13 S14 S15 F16 S17 S17CW S18 S18CW S19 S19CW S22 S22CW S23 S23CW S24 S25 S26 S27",
+        "welds": "F01 S02 S03 S04 F05 S06 S07 F08 S09 S10 S11 S12 F13 S14 S15 F16 S17 S17CW S18 S18CW S19 S19CW S20 S21 S22 S22CW S23 S23CW S24 S25 S26 S27",
         "brackets": "12600-38-SUP-00474 12600-38-SUP-00478 12600-38-SUP-00541 12600-38-SUP-00546 12600-38-SUP-00551 12600-38-SUP-00555 12600-38-SUP-30090 12600-38-SUP-30093 12600-38-SUP-30193 12600-38-SUP-55018 12600-38-SUP-55019",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
@@ -8163,7 +7893,7 @@
         "subItem": "13240-11-1100",
         "isoNo": "GCC-PGZ-DDD-13240-11-1100-PT1-ISO-00001",
         "version": "1",
-        "lineNo": "040-FW-0001-GCA0B01BN-01",
+        "lineNo": "044-W19-0001-GCA0B01BN-01",
         "welds": "F01 F05 S06 S07 F08 S09 S10 S11 F17 S18 S19 F25 S26 S27 F28 S29 S30 S31 F37 S38 S39 S40 S46 S47 F48 S49 S50 S107 F56 S57 S58 F64 S65 S66 F67 S68 S69 S70 F74 S75 S76 S83 S84 S85 F86 S87 S88 S89 F93 S94 S96 S97 S98 F99 S100 S04 S02 S07 S09 S10 S11 S12 S14 F35 S36 S37 S43 S44 S45 F46 S47 S48 S49 S55 S56 S57 F63 S64 S65 F66 S67 S68 F69 S70 S71 S72 F85 S86 S87 F88 S89 S90 S91 S92 S93 S94 S04 F107 S108 S109 F110 S111 S112 F113 S114 S115 S116 S05 S129 S130 S131 S132 S133 S134 S135 S143 S144 S145 S152 S153 S155 S156 S157 S06 S08 S09 F15 S16 S17 S18 S19 S22 S23 S24 S02A S04 S03 S02 S02 S02 S01 S01A S02 S02A S03A S03 S04 S04A S01 S123 S124 S125 S126 S127 F40 S41 S42 F43 S44 S45 S02 S03 S114 S01 F56 S57 S72 S01 S31A S44A S62A S70A S92A S104A S01 S19A S27A S47A S55A S77A S85A S99A S111A S01 S19A S21A S37A S41A S02 S63A S67A S79A S87A S20A S28A S48A S56A S80A S86A S03 S108A S116A S01 S21A S29A S47A S55A S02 S01 F29A F41A S69A F79A S02 S99A S119A S01 S18A S28A S46A S56A S02 S125 S126 S03 S127 S128 S09A S124 S125 S126 S50A S127 S02 S128 S129 S130 S131 S01 S112 S113 S114 S115 S02 S116 S117 S118 S119 S01 S92 S93 S94 S95 S02 S96 S97 S98 S99 S01 S92 S93 S02 S01 S116 S117 S118 S119 S120 S04 S04 S05 S10 S11A S12 S13 S15 S16 S16A S20A S55A F87A S40A S27A S63A S13 S14 S15 S16 S16A S54 S55 S04A S29A S52A S03A S23A S45A S66A S03A S24A S57A S29A S72 S72A F74A S12A S14 S16 S22 S31 S41A S57A S66A S68 S71 F86A S103A F113A S125A S01A S04 S19A F25A S31 S41A S43A S47A F68 S49 S59A S62A S72A S75A S03 S08A S10A S14 S14A S15 S16 S21 S28A F34 S37A S40A S01 S02 S02A F07 F17A S32A F35 F45A S59A S66A S68 S79A S93A S03A S66A F09A S29A S42A S64A S72A S94A S96A S119A S03A S09A S30A S37A S58A S59A S66A S87A S93A S116A S03A S09A S31A S37A S59A S60A S66A S88A S94A S117A S03A S09A S31A S38A S59A S60A S73A S82A S95A S105A S03A S16A S25A S38A S47A S48A S60A S70A S77A S87A S02A S10A S19A S27A S37A S46A S55A S63A S73A S09A S18A S19A S26A S36A S44A S54A",
         "brackets": "",
         "testRatio": "待补充",
@@ -8215,16 +7945,6 @@
         "version": "14",
         "lineNo": "GCC-13260-11-VK-OD-0001",
         "welds": "S07 S08 S10 S11 F11CW F12 F12CW S13 S14 F15 S16 S17 F18 S20 F21 S22 S24 S25 F26 S27 S28 S30 S32 S34 S35 F36 S37 S38 S39 S40 S43 S44 S45 F47 S48 S49 S51 F52 S53 S54 S55",
-        "brackets": "",
-        "testRatio": "待补充",
-        "insulationThickness": "待补充"
-    },
-    {
-        "subItem": "13260-11-2100",
-        "isoNo": "GCC-PGZ-DDD-13260-11-2100-OVK-SHM-00002",
-        "version": "3",
-        "lineNo": "HWR1-0002",
-        "welds": "F115 S116 S117 F118 S120 S121 F101 S102 F105 S106 F107 F108 S04 F234A F234B F12 S678 F21 F22 F23 F24 S29 S30 S31 S32 S33 S34 F35 S37 F38 S39 S40 F41 S43 S44 F45 S46 S47 S50 F51 F51A F205A S769 F56 F58A S59 F292A S60 S61 S62 S63 F64 S74 S75 S76 S77 S78 S106 S107 S108 F109 S111 S112 F112A F160 S161 S162 S163 S164 S165 S166 S167 F169A S170 S171 S173 S174 S175 S27 S28 F375B S37 S38 S66 S67 S68 S69 S70 S71 F295A F295B F295C F295D S72 S73 S74 S77 S78 F104A F105 S106 S110 S111 S129 F157 S158 S159 F160 S167 F169 S170 S171 S172 F287 S175 S176 S193 S199 S205 S207 S209 S217 S218 S219 S220 S221 S222 S223 S223A S224 S225 S226 S227 S228 S229 S230 S231 S232 S289 S290 S291 S292 S293 S294 S295 S296 S297 S298 S299 F301A S332 S333 F333A S307 S308 S334 S365 S338 S339 S366 S367 S368 S369 S370 S371 S372 S373 S374 S375 F375A S408 S409 F409A S381 S382 S415 S416 F109 F93 S94 S95 F96 S98 S99 F09 S10 S13 F14 F15 F16 F495 S20 F199A F199B F29 F728A F728B S24 S25 S26 S27 S28 S29 S30 F31 S671 S57 S58 S59 F60 S62 S63 F64 S65 S66 S67 S68 S69 S70 F78A F79 S780 F117 S122 S165 F166 S167 F175A S215 S216 S217 F218 F219 S290 S291 S292 S293 S294 S295 S339 S340 S341 F342 F344A S345 F345A F567 S568 S569 S570 S571 S572 S573 S616 S618 S619 S620 S644 S645 S27 S28 S37 S38 S66 S67 S68 S69 S70 S71 S72 S73 S74 S77 S78 F104A S105 F106 S110 S111 S129 F157 F160 F167 F168 F169 S171 S172 S173 F287 S175 S176 S193 S199 S205 S207 S209 S217 S218 S219 S220 S221 S222 S223 S223A S224 S225 S226 S227 S228 S229 S230 S231 S232 S289 S291 S292 S293 S294 S295 F295A F295B F295C F295D S296 S297 S298 S299 F301A S332 S333 F333A S307 S308 S334 S365 S338 S339 S366 S367 F368 S369 S370 S371 S372 S373 S374 S375 F375A F375B S408 S409 F409A S381 S382 S415 S416",
         "brackets": "",
         "testRatio": "待补充",
         "insulationThickness": "待补充"
