@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.21",
-    "code": 54,
+    "version": "Z2.6.22",
+    "code": 55,
     "date": "2026-12-12",
-    "log": "全通道体检修复：点口英文字段桌面可识别、report-delete/clear后端补齐、report-list双端格式统一、静态数据双源竞速防jsDelivr旧缓存",
+    "log": "修复阀门待上传标记卡住：上传成功立即刷新界面、等云端真实回执再清标记、失败4秒自动补推",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
