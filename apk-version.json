@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.19",
-    "code": 52,
+    "version": "Z2.6.20",
+    "code": 53,
     "date": "2026-12-12",
-    "log": "手机端委托单管理对齐桌面版：统计栏(共X/已点/未点/待返修)、日期点口返修三下拉筛选、卡片补点口人返修历史来源字段、分页",
+    "log": "回退手机端委托页改动（恢复原委托页，改桌面端）",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
