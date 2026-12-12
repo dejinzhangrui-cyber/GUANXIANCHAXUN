@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.17",
-    "code": 50,
-    "date": "2026-12-11",
-    "log": "修复手机报表上传：施工区域/焊工/普工取值id缺失导致提示请填写施工区域无法上传",
+    "version": "Z2.6.18",
+    "code": 51,
+    "date": "2026-12-12",
+    "log": "手机端账号管理密码框输入修复：登录/新增/重置密码框补 autocomplete，全局补 user-select:text，移动端可正常输入",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
