@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.22",
-    "code": 55,
-    "date": "2026-12-12",
-    "log": "修复阀门待上传标记卡住：上传成功立即刷新界面、等云端真实回执再清标记、失败4秒自动补推",
+    "version": "Z2.6.23",
+    "code": 56,
+    "date": "2026-12-14",
+    "log": "修正支架号跨子项串号：按Excel权威映射重建data.json的brackets（清理1112处错误挂载，121条记录）",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
