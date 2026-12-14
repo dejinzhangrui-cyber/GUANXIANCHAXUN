@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.24",
-    "code": 57,
+    "version": "Z2.6.25",
+    "code": 58,
     "date": "2026-12-14",
-    "log": "焊接表回填：data.json支架号改由焊接数据.xlsx按图号生成，探伤比例/保温厚度同步落地",
+    "log": "修复静态同步循环刷新：选源与跳过判断统一为最大时间戳源，消除jsDelivr旧缓存导致的反复reload",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
