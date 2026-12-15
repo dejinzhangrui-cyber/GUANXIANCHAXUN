@@ -1,8 +1,8 @@
 {
-    "version": "Z2.6.25",
-    "code": 58,
-    "date": "2026-12-14",
-    "log": "修复静态同步循环刷新：选源与跳过判断统一为最大时间戳源，消除jsDelivr旧缓存导致的反复reload",
+    "version": "Z2.6.26",
+    "code": 59,
+    "date": "2026-12-15",
+    "log": "新增网页热更新能力：引擎版可免重装更新界面，坏包自动回退内置",
     "url": "https://cdn.jsdelivr.net/gh/dejinzhangrui-cyber/GUANXIANCHAXUN@main/app.apk",
     "urlBackup": "https://raw.githubusercontent.com/dejinzhangrui-cyber/GUANXIANCHAXUN/main/app.apk"
 }
