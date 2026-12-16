@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>管道数据查询</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:#e8f0f2}
+  .wrap{width:100%;max-width:680px}
+  .hd{text-align:center;margin-bottom:38px}
+  .hd h1{font-size:26px;letter-spacing:2px;font-weight:600}
+  .hd p{margin-top:10px;font-size:13px;color:#9fc0c9;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:30px 24px;text-decoration:none;color:inherit;transition:.2s;backdrop-filter:blur(8px)}
+  .card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px);border-color:rgba(120,220,200,.5)}
+  .card .ic{font-size:40px;line-height:1}
+  .card h2{font-size:19px;margin:18px 0 10px;font-weight:600}
+  .card p{font-size:13px;color:#a8c4cc;line-height:1.7}
+  .card .go{display:inline-block;margin-top:18px;font-size:13px;color:#7fe0c0;font-weight:600}
+  .ft{text-align:center;margin-top:36px;font-size:12px;color:#6f929c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <h1>管道数据查询</h1>
+    <p>焊口 · 管线 · 支架 · 阀门 · 委托 · 工作量</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="/pages/index.html">
+      <div class="ic">🔍</div>
+      <h2>数据查询</h2>
+      <p>手机同款查询界面。查焊口、管线、支架、阀门、壁厚、委托、工作量，支持备注。</p>
+      <span class="go">进入查询 →</span>
+    </a>
+    <a class="card" href="/desktop.html">
+      <div class="ic">🗂️</div>
+      <h2>管理后台</h2>
+      <p>桌面同款后台界面。多标签大表格，焊接报表、委托单管理、账号与设置。</p>
+      <span class="go">进入后台 →</span>
+    </a>
+  </div>
+  <div class="ft">数据版本 <span id="dv">—</span> · 支持热更新</div>
+</div>
+<script>
+fetch('/data/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){document.getElementById('dv').textContent=j.dataUpdateTime||'—'}).catch(function(){});
+</script>
+</body>
+</html>
